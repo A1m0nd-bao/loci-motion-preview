@@ -1,4 +1,12 @@
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261201-index";
 import { SERIES_ORDER, entryMatchesQuery, libraryHrefForEntry, seriesKey } from "./motion-numbers.js?v=20261201";
+import {
+  placeholderLabel,
+  previewMediaKind,
+  relativePreviewHref,
+  rowPreviewsActive,
+  videoPlaybackHref,
+} from "./motion-index-preview.js?v=20261201-theme";
 
 const SERIES_LABELS = {
   W1: "W1 Web v1",
@@ -20,6 +28,7 @@ const statusFilters = document.querySelector("#statusFilters");
 const summary = document.querySelector("#summary");
 const results = document.querySelector("#results");
 const indexError = document.querySelector("#indexError");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const params = new URLSearchParams(location.search);
 const state = {
@@ -29,11 +38,15 @@ const state = {
   status: params.get("status") || "all",
 };
 
+let previewObserver = null;
+let inputTimer = 0;
+
 queryInput.value = state.query;
 queryInput.addEventListener("input", () => {
   state.query = queryInput.value;
   syncUrl();
-  render();
+  window.clearTimeout(inputTimer);
+  inputTimer = window.setTimeout(render, 160);
 });
 
 try {
@@ -70,8 +83,10 @@ function render() {
     if (state.status !== "all" && entry.status !== state.status) return false;
     return entryMatchesQuery(entry, state.query);
   });
+  const showPreviews = rowPreviewsActive(state);
   const uniqueNumbers = new Set(entries.map((entry) => entry.number)).size;
   summary.textContent = `${entries.length} 条记录 · ${uniqueNumbers} 个冻结编号 · 当前 ${visible.length} 条。L1-19 的别名不另占 L2 编号。`;
+  releasePreviews();
   results.replaceChildren();
   if (!visible.length) {
     const empty = document.createElement("p");
@@ -80,12 +95,17 @@ function render() {
     results.append(empty);
     return;
   }
-  for (const entry of visible) results.append(renderEntry(entry));
+  const observer = showPreviews ? ensurePreviewObserver() : null;
+  for (const entry of visible) {
+    const row = renderEntry(entry, showPreviews);
+    results.append(row);
+    if (observer) observer.observe(row.querySelector(".row-preview"));
+  }
 }
 
-function renderEntry(entry) {
+function renderEntry(entry, showPreview) {
   const row = document.createElement("article");
-  row.className = `result${entry.status === "已下线" ? " is-retired" : ""}`;
+  row.className = `result${entry.status === "已下线" ? " is-retired" : ""}${showPreview ? " has-preview" : ""}`;
 
   const identity = document.createElement("div");
   identity.className = "identity";
@@ -101,6 +121,7 @@ function renderEntry(entry) {
   const meta = document.createElement("p");
   meta.className = "meta";
   meta.textContent = [entry.window, entry.id].filter(Boolean).join(" · ");
+  if (showPreview) copy.append(identity);
   copy.append(title, meta);
   if (entry.notes) {
     const notes = document.createElement("p");
@@ -111,13 +132,162 @@ function renderEntry(entry) {
 
   const links = document.createElement("div");
   links.className = "result-links";
-  const preview = previewHref(entry);
-  if (preview) links.append(anchor(preview, "打开预览"));
+  const href = relativePreviewHref(entry.preview_url);
+  if (href) links.append(anchor(href, "打开预览"));
   const library = libraryHrefForEntry(entry);
   if (library) links.append(anchor(library, "在库中查看"));
 
-  row.append(identity, copy, links);
+  if (showPreview) {
+    const preview = document.createElement("div");
+    preview.className = "row-preview";
+    const kind = previewMediaKind(entry.preview_url);
+    preview.dataset.kind = kind;
+    preview.dataset.href = kind === "video" ? videoPlaybackHref(href) : href;
+    preview.dataset.entryId = entry.id || "";
+    preview.dataset.label = placeholderLabel(entry, kind);
+    preview.append(placeholderNode(kind === "missing" ? preview.dataset.label : "加载预览"));
+    row.append(preview, copy, links);
+  } else {
+    row.append(identity, copy, links);
+  }
   return row;
+}
+
+function ensurePreviewObserver() {
+  if (previewObserver) return previewObserver;
+  previewObserver = new IntersectionObserver((records) => {
+    for (const record of records) {
+      if (record.isIntersecting) startRowPreview(record.target);
+      else stopRowPreview(record.target);
+    }
+  }, { rootMargin: "180px 0px" });
+  return previewObserver;
+}
+
+function releasePreviews() {
+  previewObserver?.disconnect();
+  for (const host of results.querySelectorAll(".row-preview")) stopRowPreview(host);
+}
+
+function startRowPreview(host) {
+  if (!host?.isConnected || host.dataset.mounted) return;
+  const token = `${Date.now()}-${Math.random()}`;
+  host.dataset.token = token;
+  host.dataset.mounted = "pending";
+  const kind = host.dataset.kind;
+  const href = host.dataset.href;
+  if (kind === "missing" || !href) {
+    paintPlaceholder(host, host.dataset.label || "暂无预览");
+    host.dataset.mounted = "ready";
+    return;
+  }
+  reachable(href).then((ok) => {
+    if (!host.isConnected || host.dataset.token !== token) return;
+    if (!ok) {
+      paintPlaceholder(host, "预览不可用");
+      host.dataset.mounted = "ready";
+      return;
+    }
+    host._stop = attachPreview(host, kind, href);
+    host.dataset.mounted = "ready";
+  });
+}
+
+function stopRowPreview(host) {
+  if (!host) return;
+  host.dataset.token = "";
+  host.dataset.mounted = "";
+  host._stop?.();
+  host._stop = null;
+  host.classList.remove("is-page-fit");
+  host.replaceChildren(placeholderNode(host.dataset.kind === "missing" ? host.dataset.label || "暂无预览" : "加载预览"));
+}
+
+function attachPreview(host, kind, href) {
+  host.replaceChildren();
+  if (kind === "html") return attachHtml(host, href);
+  if (kind === "lottie" || kind === "dotlottie") return attachLottie(host, href, kind === "dotlottie");
+  if (kind === "gif") return attachImage(host, href);
+  if (kind === "video") return attachVideo(host, href);
+  paintPlaceholder(host, "暂无预览");
+  return () => {};
+}
+
+function attachHtml(host, href) {
+  const frame = document.createElement("iframe");
+  frame.className = "web-component-frame";
+  frame.title = "动效预览";
+  frame.tabIndex = -1;
+  frame.setAttribute("referrerpolicy", "no-referrer");
+  host.append(frame);
+  const scene = pageSceneSize(host.dataset.entryId);
+  const release = fitWebFrame(frame, host, { scene, detail: false });
+  frame.src = pagePreviewURL(href, false);
+  return () => {
+    release?.();
+    frame.removeAttribute("src");
+  };
+}
+
+function attachLottie(host, href, dot) {
+  const player = document.createElement(dot ? "dotlottie-wc" : "lottie-player");
+  player.setAttribute("src", new URL(href, document.baseURI).href);
+  if (!reduceMotion) player.setAttribute("autoplay", "");
+  player.setAttribute("loop", "");
+  if (!dot) player.setAttribute("background", "transparent");
+  player.addEventListener("error", () => paintPlaceholder(host, "预览不可用"));
+  host.append(player);
+  return () => player.pause?.();
+}
+
+function attachImage(host, href) {
+  const image = document.createElement("img");
+  image.alt = "";
+  image.decoding = "async";
+  image.src = href;
+  image.addEventListener("error", () => paintPlaceholder(host, "预览不可用"));
+  host.append(image);
+  return () => { image.removeAttribute("src"); };
+}
+
+function attachVideo(host, href) {
+  const video = document.createElement("video");
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.loop = !reduceMotion;
+  video.autoplay = !reduceMotion;
+  video.preload = "metadata";
+  video.controls = false;
+  video.src = href;
+  video.addEventListener("error", () => paintPlaceholder(host, "预览不可用"));
+  host.append(video);
+  if (!reduceMotion) video.play?.().catch(() => {});
+  return () => { video.pause(); video.removeAttribute("src"); };
+}
+
+function paintPlaceholder(host, text) {
+  host._stop?.();
+  host._stop = null;
+  host.classList.remove("is-page-fit");
+  host.replaceChildren(placeholderNode(text));
+}
+
+function placeholderNode(text) {
+  const node = document.createElement("p");
+  node.className = "placeholder";
+  node.textContent = text;
+  return node;
+}
+
+async function reachable(href) {
+  try {
+    const url = new URL(href, document.baseURI);
+    const response = await fetch(url, { method: "HEAD" });
+    return response.ok;
+  } catch {
+    return false;
+  }
 }
 
 function paintFilters(container, options, selected, onSelect) {
@@ -145,11 +315,6 @@ function anchor(href, text) {
   link.href = href;
   link.textContent = text;
   return link;
-}
-
-function previewHref(entry) {
-  if (!entry.preview_url) return "";
-  return entry.preview_url.replace(/^https?:\/\/[^/]+\/loci-motion-preview\//, "./");
 }
 
 function seriesChip(series, entries) {
