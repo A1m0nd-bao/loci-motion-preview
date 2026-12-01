@@ -1,7 +1,7 @@
 import { motionMotions } from "./motion/catalog.js?v=20261029-release-v1";
 import { renderFamilyPanel } from "./lottie-families.js?v=20261030-isolated";
-import { setupConvertedWindow, showConvertedEntry } from "./motion-lottie-window.js?v=20261201-numbers";
-import { entriesForNumber, motionCatalogReady, motionRecord, motionSearchTokens, setMotionCatalog } from "./motion-numbers.js?v=20261201";
+import { setupConvertedWindow, showConvertedEntry } from "./motion-lottie-window.js?v=20261201-quiet";
+import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCatalog } from "./motion-numbers.js?v=20261201";
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
@@ -880,37 +880,6 @@ function matchesQuery(item, query) {
   return haystack.includes(query);
 }
 
-function numberTag(record) {
-  const tag = document.createElement("span");
-  tag.className = "motion-number";
-  tag.textContent = record.number;
-  tag.title = `${record.number} · ${record.window}`;
-  return tag;
-}
-
-function statusChip(text, className, title = "") {
-  const chip = document.createElement("span");
-  chip.className = `motion-status ${className}`;
-  chip.textContent = text;
-  if (title) chip.title = title;
-  return chip;
-}
-
-function appendNumberTags(container, motion) {
-  const record = motionRecord(motion);
-  if (!record?.number) return;
-  container.append(numberTag(record));
-  if (record.alias_of) container.append(statusChip("别名", "is-alias", `沿用 ${record.alias_of}，不另编号`));
-  if (record.status === "已下线") container.append(statusChip("已下线", "is-retired"));
-}
-
-function decorateTitle(node, motion, name) {
-  node.replaceChildren();
-  appendNumberTags(node, motion);
-  if (node.childNodes.length) node.append(document.createTextNode(" "));
-  node.append(document.createTextNode(name));
-}
-
 function render() {
   const isHome = currentView === "home";
   const query = search.value.trim().toLowerCase();
@@ -1034,7 +1003,7 @@ function render() {
 }
 
 function renderVideoSpotlight(motion) {
-  decorateTitle(videoSpotlightTitle, motion, motion.fileName || motion.name || filenameToName(motion.file));
+  videoSpotlightTitle.textContent = motion.fileName || motion.name || filenameToName(motion.file);
   videoSpotlightMeta.textContent = [motion.category, motion.interactionType, "MOV / MP4 / HEVC / Alpha"]
     .filter(Boolean)
     .join("  /  ");
@@ -1133,10 +1102,8 @@ function createQuickCard(motion) {
   const label = node.querySelector("span");
 
   setupPreviewHost(host, motion);
-  const quickTitle = getMotionTitle(motion);
-  decorateTitle(label, motion, quickTitle);
-  const quickNumber = motionRecord(motion)?.number;
-  node.title = `${quickNumber ? `${quickNumber} ` : ""}${quickTitle} - ${motion.kindLabel} - ${motion.category || "未分类"}`;
+  label.textContent = getMotionTitle(motion);
+  node.title = `${label.textContent} - ${motion.kindLabel} - ${motion.category || "未分类"}`;
   node.addEventListener("click", () => openDetail(motion));
 
   return node;
@@ -1155,10 +1122,7 @@ function createCard(motion) {
 
   setupPreviewHost(host, motion);
 
-  const cardTitle = getMotionTitle(motion);
-  decorateTitle(title, motion, cardTitle);
-  const cardNumber = motionRecord(motion)?.number;
-  if (cardNumber) node.dataset.motionNumber = cardNumber;
+  title.textContent = getMotionTitle(motion);
   path.textContent = motion.file;
   path.title = motion.file;
   resolution.textContent = motion.width && motion.height ? `${motion.width} × ${motion.height}` : "规格 --";
@@ -1328,7 +1292,7 @@ async function openDetail(motion, family = motion.variants ? motion : null) {
   if (family && motion.variants) motion = family.variants.find(v => v.file === family.file) || family.variants[0];
   activeMotion = motion;
   const title = family ? family.name : getMotionTitle(motion);
-  decorateTitle(detailTitle, motion, title);
+  detailTitle.textContent = title;
   detailPath.textContent = motion.file;
   detailPath.title = motion.file;
   stopTimelineLoop();
@@ -1347,7 +1311,6 @@ async function openDetail(motion, family = motion.variants ? motion : null) {
   setupDotLottieActions(motion);
   if (family) detailLoop.checked = motion.playbackSegment === "loop" || motion.sourceComponent === "sipplay-voice-wave";
   detailTags.replaceChildren();
-  appendNumberTags(detailTags, motion);
 
   const tags = (isInteractiveKind(motion.kind) ? [motion.category, motion.interactionType] : [motion.kindLabel || labelForKind(motion.kind), motion.category, motion.interactionType, ...(motion.tags || [])]).filter(Boolean);
   for (const tag of tags) {

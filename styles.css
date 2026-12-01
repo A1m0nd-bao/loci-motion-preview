@@ -2729,53 +2729,6 @@ code {
   text-decoration: underline;
 }
 
-.motion-number,
-.motion-status {
-  display: inline-flex;
-  align-items: center;
-  margin: 0 6px 0 0;
-  padding: 1px 6px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 760;
-  letter-spacing: 0.02em;
-  line-height: 1.5;
-  text-transform: none;
-  vertical-align: 1px;
-  white-space: nowrap;
-}
-
-.motion-number {
-  background: #f6d7a8;
-  color: #2a1c12;
-  -webkit-text-fill-color: #2a1c12;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-.motion-status.is-alias,
-.tags span.motion-status.is-alias {
-  background: rgba(246, 215, 168, 0.16);
-  color: #f6d7a8;
-  -webkit-text-fill-color: #f6d7a8;
-}
-
-.motion-status.is-retired,
-.tags span.motion-status.is-retired {
-  background: #5a3d46;
-  color: #f8e4e8;
-  -webkit-text-fill-color: #f8e4e8;
-}
-
-.tags span.motion-number,
-.quick-card .motion-number,
-.detail-header .motion-number,
-.video-spotlight-copy .motion-number {
-  background: #f6d7a8;
-  color: #2a1c12;
-  -webkit-text-fill-color: #2a1c12;
-  border-color: transparent;
-}
-
 @media (max-width: 820px) {
   .topbar-tools {
     margin-left: 0;

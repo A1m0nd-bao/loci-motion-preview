@@ -25,11 +25,7 @@ export function setupConvertedWindow(items,onOpen){
   for(const family of families){
     const b=document.createElement('button');b.type='button';b.className='converted-family';
     const record=motionRecord(family);
-    if(record?.number){
-      b.dataset.number=record.number;
-      const tag=document.createElement('span');tag.className='motion-number';tag.textContent=record.number;tag.title=`${record.number} · ${record.window}`;
-      b.append(tag);
-    }
+    if(record?.number) b.dataset.number=record.number;
     const title=document.createElement('strong');title.textContent=family.name;
     const sub=document.createElement('span');sub.textContent=family.variants.map(segmentLabel).join(' / ');
     b.append(title,sub);b.onclick=()=>{
