@@ -1,6 +1,7 @@
 import { motionMotions } from "./motion/catalog.js?v=20261029-release-v1";
 import { renderFamilyPanel } from "./lottie-families.js?v=20261030-isolated";
-import { setupConvertedWindow, showConvertedEntry } from "./motion-lottie-window.js?v=20261030-isolated";
+import { setupConvertedWindow, showConvertedEntry } from "./motion-lottie-window.js?v=20261201-numbers";
+import { entriesForNumber, motionCatalogReady, motionRecord, motionSearchTokens, setMotionCatalog } from "./motion-numbers.js?v=20261201";
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
@@ -597,16 +598,33 @@ applyPreviewBackground(localStorage.getItem(previewBackgroundKey) || defaultPrev
 });
 startHomeOpening({ returning: false });
 
+async function loadMotionCatalog() {
+  if (motionCatalogReady()) return;
+  try {
+    const response = await fetch("./motion-catalog.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(String(response.status));
+    setMotionCatalog(await response.json());
+  } catch (error) {
+    console.warn("motion-catalog.json did not load; number tags stay hidden.", error);
+  }
+}
+
 async function loadManifest() {
+  const hadCatalog = motionCatalogReady();
+  const catalogPromise = loadMotionCatalog();
   try {
     const response = await fetch(`./manifest.json?time=${Date.now()}`);
+    await catalogPromise;
     if (!response.ok) throw new Error("manifest not found");
     const data = await response.json();
     const remoteLabels = data.kindLabels && typeof data.kindLabels === "object" ? data.kindLabels : {};
     Object.assign(kindLabels, remoteLabels);
     const items = Array.isArray(data.items) ? data.items : [];
     const signature = JSON.stringify([items, remoteLabels]);
-    if (signature === manifestSignature) return;
+    if (signature === manifestSignature) {
+      if (!hadCatalog && motionCatalogReady()) render();
+      return;
+    }
     manifestSignature = signature;
     motions = items.map(normalizeMotion);
     try {
@@ -614,7 +632,11 @@ async function loadManifest() {
       if (convertedResponse.ok) setupConvertedWindow((await convertedResponse.json()).items.map(normalizeMotion), openDetail);
     } catch { /* The original library remains available if this separate collection cannot load. */ }
   } catch {
-    if (motions.length) return;
+    await catalogPromise;
+    if (motions.length) {
+      if (!hadCatalog && motionCatalogReady()) render();
+      return;
+    }
     motions = [];
   }
 
@@ -848,6 +870,47 @@ function populateCategories() {
   category.value = categories.includes(selected) ? selected : "all";
 }
 
+function matchesQuery(item, query) {
+  if (!query) return true;
+  const tags = Array.isArray(item.tags) ? item.tags : String(item.tags || "").split(/\s+/);
+  const haystack = [item.name, item.id, item.file, item.fileName, item.kindLabel, item.description, item.category, item.interactionType, item.note, ...tags, ...motionSearchTokens(item)]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  return haystack.includes(query);
+}
+
+function numberTag(record) {
+  const tag = document.createElement("span");
+  tag.className = "motion-number";
+  tag.textContent = record.number;
+  tag.title = `${record.number} · ${record.window}`;
+  return tag;
+}
+
+function statusChip(text, className, title = "") {
+  const chip = document.createElement("span");
+  chip.className = `motion-status ${className}`;
+  chip.textContent = text;
+  if (title) chip.title = title;
+  return chip;
+}
+
+function appendNumberTags(container, motion) {
+  const record = motionRecord(motion);
+  if (!record?.number) return;
+  container.append(numberTag(record));
+  if (record.alias_of) container.append(statusChip("别名", "is-alias", `沿用 ${record.alias_of}，不另编号`));
+  if (record.status === "已下线") container.append(statusChip("已下线", "is-retired"));
+}
+
+function decorateTitle(node, motion, name) {
+  node.replaceChildren();
+  appendNumberTags(node, motion);
+  if (node.childNodes.length) node.append(document.createTextNode(" "));
+  node.append(document.createTextNode(name));
+}
+
 function render() {
   const isHome = currentView === "home";
   const query = search.value.trim().toLowerCase();
@@ -884,25 +947,12 @@ function render() {
   if (isHome) {
     visibleMotions = deliveryMotions;
   } else if (selectedKind === "web") {
-    visibleMotions = webVersionItems().filter((item) => {
-      const haystack = [item.name, item.id, item.file, item.description, item.category, ...(item.tags || [])].join(" ").toLowerCase();
-      return (!query || haystack.includes(query)) && (selectedCategory === "all" || item.category === selectedCategory);
-    });
+    visibleMotions = webVersionItems().filter((item) => matchesQuery(item, query) && (selectedCategory === "all" || item.category === selectedCategory));
   } else if (selectedKind === "all") {
-    visibleMotions = deliveryMotions.filter((item) => {
-      const haystack = [item.name, item.id, item.file, item.kindLabel, item.description, item.category, item.interactionType, ...(item.tags || [])]
-        .join(" ")
-        .toLowerCase();
-      const matchesSearch = !query || haystack.includes(query);
-      const matchesCategory = selectedCategory === "all" || item.category === selectedCategory;
-      return matchesSearch && matchesCategory;
-    });
+    visibleMotions = deliveryMotions.filter((item) => matchesQuery(item, query) && (selectedCategory === "all" || item.category === selectedCategory));
   } else {
     visibleMotions = motions.filter((item) => {
-      const haystack = [item.name, item.file, item.kindLabel, item.category, item.interactionType, ...(item.tags || [])]
-        .join(" ")
-        .toLowerCase();
-      const matchesSearch = !query || haystack.includes(query);
+      const matchesSearch = matchesQuery(item, query);
       const matchesKind = item.kind === selectedKind;
       const matchesCategory = selectedCategory === "all" || item.category === selectedCategory;
 
@@ -984,7 +1034,7 @@ function render() {
 }
 
 function renderVideoSpotlight(motion) {
-  videoSpotlightTitle.textContent = motion.fileName || motion.name || filenameToName(motion.file);
+  decorateTitle(videoSpotlightTitle, motion, motion.fileName || motion.name || filenameToName(motion.file));
   videoSpotlightMeta.textContent = [motion.category, motion.interactionType, "MOV / MP4 / HEVC / Alpha"]
     .filter(Boolean)
     .join("  /  ");
@@ -1083,8 +1133,10 @@ function createQuickCard(motion) {
   const label = node.querySelector("span");
 
   setupPreviewHost(host, motion);
-  label.textContent = getMotionTitle(motion);
-  node.title = `${label.textContent} - ${motion.kindLabel} - ${motion.category || "未分类"}`;
+  const quickTitle = getMotionTitle(motion);
+  decorateTitle(label, motion, quickTitle);
+  const quickNumber = motionRecord(motion)?.number;
+  node.title = `${quickNumber ? `${quickNumber} ` : ""}${quickTitle} - ${motion.kindLabel} - ${motion.category || "未分类"}`;
   node.addEventListener("click", () => openDetail(motion));
 
   return node;
@@ -1103,7 +1155,10 @@ function createCard(motion) {
 
   setupPreviewHost(host, motion);
 
-  title.textContent = getMotionTitle(motion);
+  const cardTitle = getMotionTitle(motion);
+  decorateTitle(title, motion, cardTitle);
+  const cardNumber = motionRecord(motion)?.number;
+  if (cardNumber) node.dataset.motionNumber = cardNumber;
   path.textContent = motion.file;
   path.title = motion.file;
   resolution.textContent = motion.width && motion.height ? `${motion.width} × ${motion.height}` : "规格 --";
@@ -1273,7 +1328,7 @@ async function openDetail(motion, family = motion.variants ? motion : null) {
   if (family && motion.variants) motion = family.variants.find(v => v.file === family.file) || family.variants[0];
   activeMotion = motion;
   const title = family ? family.name : getMotionTitle(motion);
-  detailTitle.textContent = title;
+  decorateTitle(detailTitle, motion, title);
   detailPath.textContent = motion.file;
   detailPath.title = motion.file;
   stopTimelineLoop();
@@ -1292,6 +1347,7 @@ async function openDetail(motion, family = motion.variants ? motion : null) {
   setupDotLottieActions(motion);
   if (family) detailLoop.checked = motion.playbackSegment === "loop" || motion.sourceComponent === "sipplay-voice-wave";
   detailTags.replaceChildren();
+  appendNumberTags(detailTags, motion);
 
   const tags = (isInteractiveKind(motion.kind) ? [motion.category, motion.interactionType] : [motion.kindLabel || labelForKind(motion.kind), motion.category, motion.interactionType, ...(motion.tags || [])]).filter(Boolean);
   for (const tag of tags) {
@@ -2107,12 +2163,76 @@ document.querySelectorAll("[data-ref-filter]").forEach((btn) => {
 });
 
 loadManifest().then(() => {
-  const webHash = location.hash.match(/^#web(?:-(v1|v2|v3))?$/);
-  if (webHash) { selectedWebRelease = webHash[1] || "all"; enterModule("web"); }
-  else if (location.hash === '#lottie-reference' || location.hash === '#reference') { selectedLottieColumn = 'reference'; enterModule('lottie'); }
-  else if (location.hash === '#lottie' || location.hash === '#lottie-product') { selectedLottieColumn = 'product'; enterModule('lottie'); }
-  else if (location.hash === "#motion") enterModule("motion");
+  routeFromLocation();
 });
+
+function routeFromLocation() {
+  const params = new URLSearchParams(location.search);
+  const query = (params.get("q") || "").trim();
+  const hash = location.hash;
+  const numbered = entriesForNumber(query);
+  const l1Window = "Lottie 动效 v1（当前产品转换稿）";
+  const record = numbered.find((entry) => entry.alias_of) || numbered.find((entry) => entry.window !== l1Window) || numbered[0] || null;
+  const webHash = hash.match(/^#web(?:-(v1|v2|v3))?$/);
+  if (webHash) selectedWebRelease = webHash[1] || "all";
+  else if (!hash && record?.window === "Web v2") selectedWebRelease = "v2";
+  else if (!hash && record?.window === "Web v3") selectedWebRelease = "v3";
+  else if (!hash && record?.window === "Web 组件 v1") selectedWebRelease = "v1";
+
+  if (hash === "#lottie-reference" || hash === "#reference" || (!hash && record?.window === "参考库")) selectedLottieColumn = "reference";
+  else if (hash === "#lottie" || hash === "#lottie-product" || hash === "#lottie-v1") selectedLottieColumn = "product";
+
+  const kind = kindFromRoute(hash, record);
+  if (kind) enterModule(kind);
+  else if (query) enterModule("all");
+
+  const openL1 = hash === "#lottie-v1" || (!hash && record?.window === l1Window);
+  if (openL1) {
+    search.value = "";
+    render();
+    history.replaceState(null, "", `${location.pathname}${location.search}#lottie-v1`);
+    document.querySelector("#convertedLottieDialog")?.showModal();
+    highlightConvertedNumber(query);
+    return;
+  }
+
+  if (query) {
+    search.value = query;
+    render();
+  }
+  if (kind === "lottie" || kind === "video" || kind === "gif" || kind === "practice") {
+    const nextHash = hash && hash !== "#lottie-v1" ? hash : "";
+    if (nextHash) history.replaceState(null, "", `${location.pathname}${location.search}${nextHash}`);
+  }
+}
+
+function kindFromRoute(hash, record) {
+  if (/^#web(?:-v[123])?$/.test(hash)) return "web";
+  if (["#lottie-reference", "#reference", "#lottie", "#lottie-product", "#lottie-v1"].includes(hash)) return "lottie";
+  if (["#motion", "#video", "#gif", "#practice"].includes(hash)) return hash.slice(1);
+  if (!record) return "";
+  if (record.window.startsWith("Web")) return "web";
+  if (record.window === "Motion 原生示例") return "motion";
+  if (record.window === "视频动效") return "video";
+  if (record.window === "GIF") return "gif";
+  if (record.window === "实践型动效") return "practice";
+  if (record.window.includes("Lottie") || record.window === "参考库" || record.window.startsWith("产品")) return "lottie";
+  return "all";
+}
+
+function highlightConvertedNumber(number) {
+  const wanted = String(number || "").trim().toUpperCase();
+  const grid = document.querySelector("#convertedLottieGrid");
+  if (!grid || !wanted) return;
+  for (const button of grid.querySelectorAll("[data-number]")) {
+    const selected = button.dataset.number.toUpperCase() === wanted;
+    button.classList.toggle("is-numbered-current", selected);
+    if (selected) {
+      button.scrollIntoView({ block: "nearest" });
+      button.focus({ preventScroll: true });
+    }
+  }
+}
 window.setInterval(loadManifest, 30000);
 
 const releaseCanvasObserver = new ResizeObserver(entries => {

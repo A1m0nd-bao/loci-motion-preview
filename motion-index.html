@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>动效编号索引 · SipPlay Motion</title>
+    <link rel="stylesheet" href="./motion-index.css?v=20261201" />
+  </head>
+  <body>
+    <header class="index-top">
+      <div class="index-top-copy">
+        <a class="back-link" href="./index.html">← Motion Library</a>
+        <p class="eyebrow">Stable Motion Numbers</p>
+        <h1>动效编号索引</h1>
+        <p class="lede">按冻结编号浏览全部动效。各格式窗口仍分开，这里只是另一条入口。</p>
+      </div>
+      <a class="catalog-file" href="./motion-catalog.json">motion-catalog.json</a>
+    </header>
+
+    <section class="index-tools" aria-label="搜索和筛选">
+      <label class="search-field">
+        <span>搜索</span>
+        <input id="query" type="search" placeholder="编号、标题或技术 ID，例如 W2-21" autocomplete="off" />
+      </label>
+      <div id="seriesFilters" class="filter-row" role="group" aria-label="编号系列"></div>
+      <div id="statusFilters" class="filter-row" role="group" aria-label="状态"></div>
+      <p id="summary" class="summary" aria-live="polite"></p>
+    </section>
+
+    <main id="results" class="results" aria-label="编号列表"></main>
+    <p id="indexError" class="index-error" hidden>编号目录没有加载。请确认 motion-catalog.json 可以访问。</p>
+
+    <script type="module" src="./motion-index.js?v=20261201"></script>
+  </body>
+</html>
