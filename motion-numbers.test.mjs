@@ -4,7 +4,9 @@ import { createMotionIndex, extractCatalogPaths, libraryHrefForEntry, normalizeP
 
 const root = new URL("./", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
-const catalog = JSON.parse(read("motion-catalog.json"));
+const catalogText = read("motion-catalog.json");
+const catalog = JSON.parse(catalogText);
+assert.equal(read("motion-index.json"), catalogText, "motion-index.json must stay identical to motion-catalog.json");
 const manifest = JSON.parse(read("manifest.json"));
 const l1 = JSON.parse(read("motion-lottie-v1.json"));
 const app = read("app.js");
