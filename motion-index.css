@@ -357,10 +357,22 @@ h1 {
 
 .index-error { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
 
+.row-preview[data-scene="phone"] {
+  width: 252px;
+  height: 532px;
+}
+
+.result.has-preview:has(.row-preview[data-scene="phone"]) {
+  grid-template-columns: 252px minmax(0, 1fr) auto;
+  contain-intrinsic-size: auto 560px;
+}
+
 @media (max-width: 980px) {
   .result.has-preview { grid-template-columns: minmax(0, 1fr); }
   .result.has-preview .result-links { grid-column: 1 / -1; justify-content: flex-start; }
   .row-preview { width: min(520px, 100%); height: 364px; }
+  .row-preview[data-scene="phone"] { width: 252px; height: 532px; }
+  .result.has-preview:has(.row-preview[data-scene="phone"]) { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 760px) {
@@ -368,5 +380,6 @@ h1 {
   .result { grid-template-columns: 132px minmax(0, 1fr); }
   .result.has-preview { grid-template-columns: minmax(0, 1fr); }
   .row-preview { width: 100%; height: 364px; }
+  .row-preview[data-scene="phone"] { width: 252px; height: 532px; }
   .result-links { grid-column: 1 / -1; justify-content: flex-start; }
 }

@@ -5,7 +5,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261201-fluency";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261201-phone";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 

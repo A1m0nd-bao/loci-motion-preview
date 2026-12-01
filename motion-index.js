@@ -1,4 +1,4 @@
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261201-fluency";
+import { fitWebFrame, indexRowScene, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261201-phone";
 import { SERIES_ORDER, libraryHrefForEntry, searchResultPlan, seriesKey } from "./motion-numbers.js?v=20261201-fluency";
 import {
   placeholderLabel,
@@ -160,6 +160,7 @@ function renderEntry(entry, showPreview, matchKind = "") {
     preview.className = "row-preview";
     const kind = previewMediaKind(entry.preview_url);
     preview.dataset.kind = kind;
+    preview.dataset.scene = indexRowScene(entry.id);
     preview.dataset.href = kind === "video" ? videoPlaybackHref(href) : href;
     preview.dataset.entryId = entry.id || "";
     preview.dataset.label = placeholderLabel(entry, kind);

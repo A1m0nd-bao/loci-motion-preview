@@ -806,12 +806,16 @@ body.is-home-view.home-opening.is-returning-home .home-waves {
 }
 
 .quick-card span {
+  align-self: center;
   display: -webkit-box;
+  box-sizing: border-box;
+  height: 32px;
+  max-height: 32px;
   overflow: hidden;
   color: var(--ink);
-  font-size: 13px;
-  font-weight: 720;
-  line-height: 1.25;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 16px;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -911,10 +915,11 @@ input[type="color"]::-webkit-color-swatch {
 }
 
 .color-row output {
-  overflow: hidden;
+  min-width: 0;
   color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
   text-align: left;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -942,6 +947,11 @@ output {
   width: 18px;
   height: 18px;
   accent-color: var(--accent);
+}
+
+.toggle span {
+  line-height: 20px;
+  white-space: nowrap;
 }
 
 .dropzone {
@@ -1537,9 +1547,15 @@ output {
   border-bottom: 1px solid var(--line);
 }
 
+.detail-header > div {
+  min-width: 0;
+}
+
 .detail-header h2 {
   margin-bottom: 6px;
   font-size: 22px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .detail-body {
@@ -1591,11 +1607,16 @@ output {
 .detail-controls {
   align-self: start;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 13px;
   padding: 15px;
   background: #0b0e13;
   border: 1px solid var(--line);
   border-radius: 8px;
+}
+
+.detail-controls > * {
+  grid-area: auto;
 }
 
 .detail-controls button,
@@ -1611,7 +1632,9 @@ output {
   border-radius: 6px;
   font-size: 14px;
   font-weight: 740;
+  line-height: 1.3;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 

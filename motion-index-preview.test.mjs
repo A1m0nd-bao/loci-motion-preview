@@ -41,5 +41,7 @@ assert.match(css, /\.match-group/);
 assert.equal(css.includes("-webkit-line-clamp"), false);
 assert.match(css, /width:\s*520px/);
 assert.match(css, /height:\s*364px/);
+assert.match(css, /\.row-preview\[data-scene="phone"\]\s*\{[^}]*width:\s*252px;/);
+assert.match(css, /\.row-preview\[data-scene="phone"\]\s*\{[^}]*height:\s*532px;/);
 
 console.log("index preview helpers ok");
