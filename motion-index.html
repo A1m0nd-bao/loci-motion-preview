@@ -5,7 +5,8 @@
     <link rel="icon" href="data:," />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>动效编号索引 · SipPlay Motion</title>
-    <link rel="stylesheet" href="./motion-index.css?v=20261201-theme" />
+    <link rel="preload" href="./motion-catalog.json" as="fetch" />
+    <link rel="stylesheet" href="./motion-index.css?v=20261201-fluency" />
   </head>
   <body>
     <header class="index-top">
@@ -28,11 +29,14 @@
       <p id="summary" class="summary" aria-live="polite"></p>
     </section>
 
-    <main id="results" class="results" aria-label="编号列表"></main>
+    <main id="results" class="results" aria-busy="true" aria-label="编号列表">
+      <article class="result has-preview is-skeleton" aria-hidden="true"><div class="row-preview"><p class="placeholder is-skeleton">加载预览</p></div><div class="copy"><h2>正在读取编号</h2><p class="meta"> </p></div></article>
+      <article class="result has-preview is-skeleton" aria-hidden="true"><div class="row-preview"><p class="placeholder is-skeleton">加载预览</p></div><div class="copy"><h2>正在读取编号</h2><p class="meta"> </p></div></article>
+    </main>
     <p id="indexError" class="index-error" hidden>编号目录没有加载。请确认 motion-catalog.json 可以访问。</p>
 
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
+    <script defer src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
     <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
-    <script type="module" src="./motion-index.js?v=20261201-theme"></script>
+    <script type="module" src="./motion-index.js?v=20261201-fluency"></script>
   </body>
 </html>

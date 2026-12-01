@@ -87,14 +87,73 @@ export function seriesKey(entry) {
   return String(entry?.number || "").split("-")[0];
 }
 
-export function entryMatchesQuery(entry, query) {
+const SERIES_PREFIXES = ["w1", "w2", "w3", "l1", "lp", "l2", "r", "v", "g", "m", "p"];
+
+/** `W2-21`, `w2 21`, and `w221` all become `w2-21`. Empty when it is not a number. */
+export function normalizeMotionNumber(value) {
+  const compact = String(value || "").trim().toLowerCase().replace(/[\s_]+/g, "");
+  if (!compact) return "";
+  const prefixes = [...SERIES_PREFIXES].sort((a, b) => b.length - a.length);
+  for (const prefix of prefixes) {
+    if (!compact.startsWith(prefix)) continue;
+    let rest = compact.slice(prefix.length);
+    if (rest.startsWith("-")) rest = rest.slice(1);
+    if (/^\d+$/.test(rest)) return `${prefix}-${rest}`;
+  }
+  return "";
+}
+
+export function classifyEntryQuery(entry, query) {
   const q = String(query || "").trim().toLowerCase();
-  if (!q) return true;
-  return [entry.number, entry.title, entry.id, entry.window, entry.status, entry.alias_of, entry.file, entry.preview_url, entry.notes, entry.related]
+  if (!q) return { matched: true, rank: 0, kind: "all" };
+  const number = String(entry?.number || "").toLowerCase();
+  const wanted = normalizeMotionNumber(q);
+  if (wanted && wanted === normalizeMotionNumber(number)) {
+    return { matched: true, rank: 0, kind: "exact-number" };
+  }
+  const ids = [entry?.id, ...splitIds(entry?.id)]
+    .map((id) => String(id || "").trim().toLowerCase())
+    .filter(Boolean);
+  if (ids.some((id) => id === q)) return { matched: true, rank: 1, kind: "exact-id" };
+  const title = String(entry?.title || "").toLowerCase();
+  if (title.includes(q)) return { matched: true, rank: 2, kind: "title" };
+  if (number.includes(q)) return { matched: true, rank: 3, kind: "number" };
+  if (ids.some((id) => id.includes(q))) return { matched: true, rank: 4, kind: "id" };
+  const loose = [entry?.window, entry?.status, entry?.alias_of, entry?.file, entry?.preview_url, entry?.notes, entry?.related]
     .filter(Boolean)
     .join("\n")
-    .toLowerCase()
-    .includes(q);
+    .toLowerCase();
+  if (loose.includes(q)) return { matched: true, rank: 5, kind: "mention" };
+  return { matched: false, rank: 99, kind: "none" };
+}
+
+export function entryMatchesQuery(entry, query) {
+  return classifyEntryQuery(entry, query).matched;
+}
+
+export function searchResultPlan(entries, query) {
+  const ranked = entries
+    .map((entry, index) => ({ entry, index, match: classifyEntryQuery(entry, query) }))
+    .filter((item) => item.match.matched)
+    .sort((a, b) => a.match.rank - b.match.rank || a.index - b.index);
+  const hasExact = ranked.some((item) => item.match.kind === "exact-number");
+  const hasOther = ranked.some((item) => item.match.kind !== "exact-number" && item.match.kind !== "all");
+  const plan = [];
+  let markedExact = false;
+  let markedOther = false;
+  for (const item of ranked) {
+    const exact = item.match.kind === "exact-number";
+    if (exact && hasOther && !markedExact) {
+      plan.push({ type: "heading", id: "exact", label: "精确编号" });
+      markedExact = true;
+    }
+    if (!exact && hasExact && !markedOther) {
+      plan.push({ type: "heading", id: "mention", label: "其他提及" });
+      markedOther = true;
+    }
+    plan.push({ type: "entry", entry: item.entry, match: item.match });
+  }
+  return plan;
 }
 
 export function libraryHashForEntry(entry) {

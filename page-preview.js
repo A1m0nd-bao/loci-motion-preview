@@ -242,7 +242,8 @@ export function fitWebFrame(frame, host, { scene, detail = false, fluid = false,
 
   const onLoad = () => {
     if (!frame.getAttribute("src") || frame.src === "about:blank") return;
-    settle();
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(settle);
   };
   const onResize = () => {
     cancelAnimationFrame(raf);
