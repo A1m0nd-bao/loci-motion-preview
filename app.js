@@ -1646,6 +1646,10 @@ function createVideoController(host, motion, options = {}) {
 
 function canPlayOriginalVideo(video, motion) {
   if (!motion.previewFile) return true;
+  const original = String(motion.file || "").split(/[?#]/)[0];
+  // Only Safari attempts `file`, and only as an HEVC / QuickTime original.
+  // VP9 WebM alpha stays on previewFile so the gallery is not handed qtrle or WebM.
+  if (!/\.(mov|mp4|m4v)$/i.test(original)) return false;
   const userAgent = navigator.userAgent || "";
   const isSafari = /Safari/i.test(userAgent) && !/Chrome|Chromium|CriOS|Android/i.test(userAgent);
   if (!isSafari) return false;
