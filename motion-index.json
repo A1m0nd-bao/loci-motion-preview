@@ -17,7 +17,7 @@
     "L2": "L2-59",
     "LP": "LP-25",
     "R": "R-38",
-    "V": "V-16",
+    "V": "V-17",
     "G": "G-07",
     "M": "M-07",
     "P": "P-04"
@@ -31,7 +31,7 @@
     "M": 6,
     "P": 3,
     "R": 37,
-    "V": 15,
+    "V": 16,
     "W1": 23,
     "W2": 37,
     "W3": 1
@@ -2634,6 +2634,19 @@
       "preview_url": "",
       "file": "./lotties/未分类/arrow_left_breathing_glow.json（现网 404）",
       "notes": "2026-11-11 从 manifest 删除并删除文件（提交 40c28a9）。首次见于 2026-11-10，不属于 7 月前上一款产品窗口，故无 LP 编号。现网文件 404。",
+      "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "V-16",
+      "alias_of": null,
+      "title": "SipPlay 手机输入框",
+      "id": "sipplay-mobile-input-bar",
+      "window": "视频动效",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/motions/视频动效/SipPlay手机输入框/sipplay-mobile-input-bar-alpha.mov.preview.mp4",
+      "file": "./motions/视频动效/SipPlay手机输入框/sipplay-mobile-input-bar-alpha.webm",
+      "notes": "现网 manifest 资产，不在 W/L/R 六个编号窗口内；分类：SipPlay手机输入框；首次见于 2026-12-02。页内播放用 H.264 黑底预览；file 为 VP9 alpha WebM。同目录保留 qtrle 母版 sipplay-mobile-input-bar-alpha.mov（Linux 无法编码 HEVC-with-alpha）。",
       "related": "",
       "editable_in_tuner": false
     },
