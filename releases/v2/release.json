@@ -575,6 +575,24 @@
       "fileSize": 377561,
       "duration": 3.9,
       "revision": "cheers-3900-20261126"
+    },
+    {
+      "id": "sipplay-input-bar",
+      "name": "聊天输入框 · 浏览与输入过渡",
+      "preview": "input-bar/index.html?v=input-bar-v23-20261202",
+      "download": "input-bar/index.html?v=input-bar-v23-20261202",
+      "source": "input-bar/index.html?v=input-bar-v23-20261202",
+      "package": "input-bar/source.zip?v=input-bar-v23-20261202",
+      "usage": "input-bar/USAGE.md?v=input-bar-v23-20261202",
+      "states": [
+        "browse",
+        "input",
+        "guide"
+      ],
+      "duration": 0.32,
+      "size": "844×68",
+      "fileSize": 630199,
+      "revision": "input-bar-v23-20261202"
     }
   ],
   "handoff": {
@@ -585,6 +603,6 @@
     "sha256": "be8071db3cf252cf293c671e8bf51cc54bfe605a422c1cd37298feda1b78d8fa",
     "downloadUrl": "https://github.com/A1m0nd-bao/loci-motion-preview/releases/download/motion-v2-20261125/sipplay-motion-v2.zip"
   },
-  "catalogRevision": "cheers-3900-20261126",
-  "handoffSnapshotNote": "已发布 v2 总交付包保持原冻结快照；本轮更新碰杯弹窗 HTML、接入说明和单组件源码包，历史评审媒体未重录。"
+  "catalogRevision": "input-bar-v23-20261202",
+  "handoffSnapshotNote": "已发布 v2 总交付包保持原冻结快照；本轮新增聊天输入框独立条目、接入说明和单组件源码包，未改动其他组件与历史总包。"
 }

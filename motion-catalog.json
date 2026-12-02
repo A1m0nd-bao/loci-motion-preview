@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01",
+  "version": "2026-12-02",
   "source": "Frozen numbers from /workspace/motion-index-20261201 plus new prefixes for previously unnumbered entries.",
   "rules": [
     "Numbers are frozen. Never renumber. Never reuse a number.",
@@ -11,7 +11,7 @@
   ],
   "next_free": {
     "W1": "W1-24",
-    "W2": "W2-37",
+    "W2": "W2-38",
     "W3": "W3-02",
     "L1": "L1-20",
     "L2": "L2-59",
@@ -33,7 +33,7 @@
     "R": 37,
     "V": 15,
     "W1": 23,
-    "W2": 36,
+    "W2": 37,
     "W3": 1
   },
   "entries": [
@@ -803,6 +803,19 @@
       "notes": "2026-11-23 下线（提交 424b1ef）。旧预览、HTML、USAGE、zip 现网均为 404。由 W2-21 sipplay-reward-ticket-pumpkin（单跳版）替代。编号接在现网正式 34 条之后，避免改号。",
       "related": "W2-21 奖励票券 · 红金南瓜弹跳；W2-12 邀请奖励卡券",
       "editable_in_tuner": false
+    },
+    {
+      "number": "W2-37",
+      "alias_of": null,
+      "title": "聊天输入框 · 浏览与输入过渡",
+      "id": "sipplay-input-bar",
+      "window": "Web v2",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v2/input-bar/index.html?v=input-bar-v23-20261202",
+      "file": "./releases/v2/input-bar/index.html?v=input-bar-v23-20261202；./releases/v2/input-bar/guide-standalone.html?v=input-bar-v23-20261202；./releases/v2/input-bar/USAGE.md?v=input-bar-v23-20261202；./releases/v2/input-bar/source.zip?v=input-bar-v23-20261202",
+      "notes": "v2 已上线（release.json 日期 2026-11-25）；聊天输入框单独一页，浏览与输入 0.32 秒过渡。Auto Photos 引导在 guide-standalone.html，自动轮播，手在开关右下角。两页不叠在一起。产品按钮按下有 wash + edge 反馈。源码包 630199 字节。catalogRevision input-bar-v23-20261202；已发布总交付包仍为 2026-11-25 冻结快照。独立于 W3-01。",
+      "related": "W3-01 Auto Photos · 主动收图引导",
+      "editable_in_tuner": true
     },
     {
       "number": "W3-01",
