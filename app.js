@@ -5,7 +5,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261201-phone";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261201-browse";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -597,7 +597,7 @@ window.matchMedia('(max-width: 820px)').addEventListener('change', event => {
 applyPreviewBackground(localStorage.getItem(previewBackgroundKey) || defaultPreviewBackground, {
   persist: false,
 });
-startHomeOpening({ returning: false });
+seedHomeChrome();
 
 async function loadMotionCatalog() {
   if (motionCatalogReady()) return;
@@ -694,6 +694,15 @@ function normalizeMotion(item) {
     fileName: item.fileName || filenameToName(item.file),
     firstSeenAt: item.firstSeenAt || "",
   };
+}
+
+function seedHomeChrome() {
+  const kinds = ["lottie", "web", "video", "gif", "practice", "motion"];
+  formatNav.replaceChildren();
+  formatNav.append(createFormatButton("all", "全部格式", "…", "总览业务动效资产"));
+  for (const kind of kinds) formatNav.append(createFormatButton(kind, labelForKind(kind), "…", formatDescription(kind)));
+  formatNav.append(createExternalFormatLink(live2dModule));
+  renderHomeModules(kinds, Object.fromEntries(kinds.map((kind) => [kind, "…"])));
 }
 
 function populateKinds() {
@@ -819,7 +828,7 @@ function createExternalModuleCard({ label, description, href }) {
 }
 
 function enterModule(kind) {
-  finishHomeOpening();
+  document.body.classList.remove("home-opening", "is-returning-home");
   window.dispatchEvent(new CustomEvent("motion-home-visual-sleep"));
   currentView = "library";
   if (activeKind !== kind) {
@@ -841,8 +850,8 @@ function showHome() {
   activeKind = "all";
   kindSelect.value = "all";
   populateCategories();
-  startHomeOpening({ returning: true });
   render();
+  window.dispatchEvent(new CustomEvent("motion-home-visual-wake"));
 }
 
 function startHomeOpening({ returning = false } = {}) {
@@ -996,7 +1005,7 @@ function render() {
     empty.hidden = visibleMotions.length > 0;
   }
   videoSpotlight.hidden = isHome || selectedKind !== "video" || visibleMotions.length === 0;
-  count.textContent = String(visibleMotions.length);
+  if (manifestReady || motions.length) count.textContent = String(visibleMotions.length);
   homeView.hidden = !isHome;
   quickSection.hidden = isHome || isInteractiveKind(selectedKind);
   document.querySelector("#webLibraryIntro").hidden = isHome || selectedKind !== "web";
@@ -1271,10 +1280,19 @@ function handleHostVisibility(entries) {
       ensurePreviewController(host, motion);
       syncPreviewHost(host);
       updateVisibleHostInfo(host, motion);
-    } else {
+    } else if (distanceFromViewport(host) > 900) {
       releasePreviewHost(host);
+    } else {
+      syncPreviewHost(host);
     }
   }
+}
+
+function distanceFromViewport(host) {
+  const rect = host.getBoundingClientRect();
+  if (rect.bottom < 0) return -rect.bottom;
+  if (rect.top > window.innerHeight) return rect.top - window.innerHeight;
+  return 0;
 }
 
 function releasePreviewHost(host, { skeleton = true } = {}) {
@@ -1316,11 +1334,12 @@ function syncPreviewHost(host) {
   controller.setSpeed?.(Number(speed.value));
   controller.setLoop?.(loop.checked);
 
-  const shouldPlay = autoplay.checked && host.dataset.previewActive === "true" && host.dataset.visible === "true";
+  const hoverOnly = autoplay.checked;
+  const shouldPlay = host.dataset.visible === "true" && (hoverOnly ? host.dataset.previewActive === "true" : true);
   if (shouldPlay) controller.play?.();
-  if (!shouldPlay) {
+  else {
     controller.pause?.();
-    controller.showPoster?.();
+    if (hoverOnly) controller.showPoster?.();
   }
 }
 
@@ -1421,7 +1440,9 @@ function createPagePreview(host, motion, options = {}) {
   show();
   return {
     element: frame,
-    play: show,
+    play() {
+      if (!frame.getAttribute("src")) show();
+    },
     pause() {},
     showPoster() {},
     replay() { frame.src = "about:blank"; show(); },
@@ -1515,7 +1536,6 @@ function createLottieController(host, motion, options = {}) {
 
     try {
       if (typeof player.getLottie === "function") animationItem = await player.getLottie();
-      showPoster();
     } catch {
       animationItem = null;
     }

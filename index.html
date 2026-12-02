@@ -7,7 +7,7 @@
     <title>SipPlay Motion Library</title>
     <link rel="preload" href="./manifest.json" as="fetch" />
     <link rel="preload" href="./motion-catalog.json" as="fetch" />
-    <link rel="stylesheet" href="./styles.css?v=20261201-phone" />
+    <link rel="stylesheet" href="./styles.css?v=20261201-browse" />
     <link rel="stylesheet" href="./lottie-families.css?v=motion-numbers-quiet-20261201" />
     <link rel="stylesheet" href="./web-components/handoff.css?v=20261029-release-v1" />
     <script type="importmap">{"imports":{"motion":"./motion/vendor/motion.js"}}</script>
@@ -15,7 +15,7 @@
     <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
     <script defer src="https://unpkg.com/@rive-app/canvas@2.24.0/rive.js"></script>
   </head>
-  <body class="home-opening">
+  <body class="is-home-view">
     <div class="home-visual" aria-hidden="true">
       <div id="homeWaves" class="home-waves"></div>
     </div>
@@ -28,7 +28,7 @@
       <div class="topbar-tools">
         <a class="catalog-index-link" href="./motion-index.html">编号索引</a>
         <div class="stats" aria-live="polite">
-          <span id="count">0</span>
+          <span id="count">…</span>
           <span>个动效</span>
         </div>
       </div>
@@ -53,7 +53,7 @@
 
           <div class="home-metrics" aria-label="资产概览">
             <div>
-              <span id="homeTotal">0</span>
+              <span id="homeTotal">…</span>
               <strong>Assets</strong>
             </div>
             <div>
@@ -136,7 +136,7 @@
         </label>
 
         <label class="toggle">
-          <input id="autoplay" type="checkbox" checked />
+          <input id="autoplay" type="checkbox" title="勾选后只播放悬停的卡片。取消后，屏幕里的卡片会循环播放。" />
           <span>悬停播放</span>
         </label>
 
@@ -393,7 +393,7 @@
       </div>
     </dialog>
 
-    <script src="./app.js?v=20261201-phone" type="module"></script>
+    <script src="./app.js?v=20261201-browse" type="module"></script>
     <script src="./scripts/line-waves-static.mjs?v=20260802a" type="module"></script>
   </body>
 </html>
