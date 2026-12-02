@@ -17,9 +17,9 @@ const index = createMotionIndex(catalog);
 
 const counts = {};
 for (const entry of catalog.entries) counts[seriesKey(entry)] = (counts[seriesKey(entry)] || 0) + 1;
-assert.equal(catalog.entries.length, 229);
-assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 228);
-assert.deepEqual(counts, { W1: 23, W2: 36, W3: 1, L1: 20, LP: 24, L2: 58, R: 37, V: 15, G: 6, M: 6, P: 3 });
+assert.equal(catalog.entries.length, 230);
+assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 229);
+assert.deepEqual(counts, { W1: 23, W2: 37, W3: 1, L1: 20, LP: 24, L2: 58, R: 37, V: 15, G: 6, M: 6, P: 3 });
 assert.deepEqual(
   catalog.entries.filter((entry) => entry.status === "已下线").map((entry) => entry.number).sort(),
   ["L2-57", "W2-35", "W2-36"],
@@ -62,7 +62,7 @@ for (const id of webIds) {
 
 const pageSource = `${slice(app, "const publishedV2", "const localDrafts")}\n${slice(app, "const publishedV3", "const pageGroups")}`;
 const pages = [...pageSource.matchAll(/"id":\s*"([^"]+)"[\s\S]*?"file":\s*"([^"]+)"/g)].map((match) => ({ id: match[1], file: match[2] }));
-assert.equal(pages.length, 35);
+assert.equal(pages.length, 36);
 for (const page of pages) {
   const webRelease = page.file.includes("/releases/v3/") ? "v3" : "v2";
   const windowName = webRelease === "v3" ? "Web v3" : "Web v2";

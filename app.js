@@ -5,7 +5,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261201-browse";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261202-input-bar";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -365,6 +365,16 @@ const publishedV2 = [
     "symbol": "✦",
     "tags": "Sipplay Plus · 碰杯弹窗 道具 数量 碰杯 弹窗",
     "published": true
+  },
+  {
+    "id": "sipplay-input-bar",
+    "name": "聊天输入框 · 浏览与输入过渡",
+    "note": "聊天输入框单独一页，浏览与输入 0.32 秒过渡；引导在 guide-standalone.html，两页不叠在一起。按下有反馈。",
+    "file": "./releases/v2/input-bar/index.html?v=input-bar-v23-20261202",
+    "download": "./releases/v2/input-bar/index.html?v=input-bar-v23-20261202",
+    "symbol": "⌨",
+    "tags": "聊天 输入框 浏览 输入 过渡 按下 流光 引导 input bar",
+    "published": true
   }
 ];
 const localDrafts = [];
@@ -384,7 +394,7 @@ const publishedV3 = [
 const v3Entries = [...publishedV3];
 const pageGroups = {
   "基础控件": ["plus-arrow-toggle", "like-heart", "strength-cup", "mic-keyboard-toggle", "pin-toggle-v2", "image-arrow-toggle", "billionaire-button-lite", "ice-hockey-button-lite", "lifecycle-item-counter"],
-  "消息与输入": ["voice-input-wave", "paper-plane", "invitation-code", "invitation-code-autumn"],
+  "消息与输入": ["voice-input-wave", "paper-plane", "invitation-code", "invitation-code-autumn", "input-bar"],
   "角色与引导": ["character-select", "auto-photos"],
   "奖励与活动": ["gift-pop", "relic-journey", "paid-reward", "reward-ticket", "chest-burst", "confetti-fireworks", "ticket-tear", "reward-celebration", "chest-two-state", "maple-gift-pop", "reward-ticket-pumpkin", "autumn-transparent-leaves", "ticket-tear-autumn", "gems-pack-popup", "welcome-gift-collect", "battlepass-pack-textured", "invite-ticket-v13", "gem-bonus-composite", "red-gold-chest-v3", "cheers-popup"],
 };
@@ -2382,7 +2392,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=auto-photos-copy-20261126`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=input-bar-v23-20261202`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

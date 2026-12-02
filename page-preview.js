@@ -18,6 +18,7 @@ const SCENE_SIZES = {
   "sipplay-ice-hockey-button-lite": [380, 220],
   "sipplay-lifecycle-item-counter": [1040, 850],
   "sipplay-cheers-popup": [500, 640],
+  "sipplay-input-bar": [960, 480],
   "sipplay-auto-photos": [600, 760],
   "sipplay-voice-input-wave": [269, 220],
   "sipplay-character-select": [750, 504],
