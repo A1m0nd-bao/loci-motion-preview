@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { createMotionIndex, extractCatalogPaths, libraryHrefForEntry, normalizePath, seriesKey } from "./motion-numbers.js";
+import { classifyEntryQuery, createMotionIndex, entryMatchesQuery, extractCatalogPaths, libraryHrefForEntry, normalizeMotionNumber, normalizePath, searchResultPlan, seriesKey } from "./motion-numbers.js";
 
 const root = new URL("./", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -125,6 +125,69 @@ assert.match(css, /\.preview > \.media-host \{[^}]*width: min\(78%, 212px\);[^}]
 assert.match(css, /\.quick-card \{[^}]*grid-template-rows: 92px 34px;/);
 assert.match(css, /\.video-spotlight-stage \{[^}]*min-height: min\(58vh, 520px\);/);
 assert.match(css, /\.is-web-detail \.detail-preview \{[^}]*min-height: min\(52vh, 440px\)/);
+
+for (const entry of catalog.entries) {
+  assert.equal(normalizeMotionNumber(entry.number), entry.number.toLowerCase(), entry.number);
+}
+
+function legacyMatches(entry, query) {
+  const q = String(query || "").trim().toLowerCase();
+  if (!q) return true;
+  const haystack = [entry.number, entry.title, entry.id, entry.window, entry.status, entry.alias_of, entry.file, entry.preview_url, entry.notes, entry.related]
+    .filter(Boolean)
+    .join("\n")
+    .toLowerCase();
+  return haystack.includes(q);
+}
+
+function identity(entry) {
+  return `${entry.number}|${entry.id}|${entry.alias_of || ""}`;
+}
+
+for (const query of ["", "W2-21", "w2-21", "南瓜", "红金南瓜弹跳", "sipplay-reward-ticket-pumpkin", "sipplay-reward-ticket", "image-sip-dark.json", "L1-19", "正式"]) {
+  const legacy = catalog.entries.filter((entry) => legacyMatches(entry, query)).map(identity).sort();
+  const next = catalog.entries.filter((entry) => entryMatchesQuery(entry, query)).map(identity).sort();
+  assert.deepEqual(next, legacy, query);
+}
+
+const numberPlan = searchResultPlan(catalog.entries, "W2-21");
+const numberRows = numberPlan.filter((item) => item.type === "entry").map((item) => item.entry.number);
+assert.equal(numberRows[0], "W2-21");
+assert.ok(numberRows.indexOf("W2-21") < numberRows.indexOf("W2-12"));
+assert.ok(numberRows.indexOf("W2-21") < numberRows.indexOf("W2-36"));
+assert.deepEqual(numberPlan[0], { type: "heading", id: "exact", label: "精确编号" });
+assert.equal(numberPlan[1].entry.number, "W2-21");
+assert.equal(numberPlan[1].match.kind, "exact-number");
+assert.equal(classifyEntryQuery(catalog.entries.find((entry) => entry.number === "W2-12"), "W2-21").kind, "mention");
+assert.equal(classifyEntryQuery(catalog.entries.find((entry) => entry.number === "W2-36"), "W2-21").kind, "mention");
+const mentionAt = numberPlan.findIndex((item) => item.type === "heading" && item.id === "mention");
+assert.equal(mentionAt, 2);
+assert.ok(numberPlan.slice(mentionAt + 1).every((item) => item.match.kind !== "exact-number"));
+
+for (const query of ["w2-21", "W2 21", "w221"]) {
+  assert.equal(classifyEntryQuery(catalog.entries.find((entry) => entry.number === "W2-21"), query).kind, "exact-number", query);
+}
+
+const titlePlan = searchResultPlan(catalog.entries, "红金南瓜弹跳").filter((item) => item.type === "entry");
+assert.equal(titlePlan[0].entry.number, "W2-21");
+assert.equal(titlePlan[0].match.kind, "title");
+assert.equal(titlePlan.filter((item) => item.match.kind === "title").every((item) => item.entry.title.includes("红金南瓜弹跳")), true);
+
+const idPlan = searchResultPlan(catalog.entries, "sipplay-reward-ticket-pumpkin").filter((item) => item.type === "entry");
+assert.equal(idPlan[0].entry.number, "W2-21");
+assert.equal(idPlan[0].match.kind, "exact-id");
+assert.ok(idPlan.slice(1).every((item) => item.match.rank > idPlan[0].match.rank));
+
+const prefixPlan = searchResultPlan(catalog.entries, "sipplay-reward-ticket").filter((item) => item.type === "entry");
+assert.equal(prefixPlan[0].entry.number, "W2-12");
+assert.equal(prefixPlan[0].match.kind, "exact-id");
+
+const aliasPlan = searchResultPlan(catalog.entries, "L1-19").filter((item) => item.type === "entry");
+assert.deepEqual(aliasPlan.slice(0, 2).map((item) => item.entry.number), ["L1-19", "L1-19"]);
+assert.deepEqual(aliasPlan.slice(0, 2).map((item) => item.match.kind), ["exact-number", "exact-number"]);
+assert.ok(aliasPlan.slice(2).every((item) => item.match.kind === "mention"));
+assert.equal(searchResultPlan(catalog.entries, "").some((item) => item.type === "heading"), false);
+assert.equal(searchResultPlan(catalog.entries, "").length, catalog.entries.length);
 
 function slice(source, start, end) {
   return source.slice(source.indexOf(start), source.indexOf(end));

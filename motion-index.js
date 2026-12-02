@@ -1,12 +1,12 @@
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261201-index";
-import { SERIES_ORDER, entryMatchesQuery, libraryHrefForEntry, seriesKey } from "./motion-numbers.js?v=20261201";
+import { fitWebFrame, indexRowScene, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261201-phone";
+import { SERIES_ORDER, libraryHrefForEntry, searchResultPlan, seriesKey } from "./motion-numbers.js?v=20261201-fluency";
 import {
   placeholderLabel,
   previewMediaKind,
   relativePreviewHref,
   rowPreviewsActive,
   videoPlaybackHref,
-} from "./motion-index-preview.js?v=20261201-theme";
+} from "./motion-index-preview.js?v=20261201-polish";
 
 const SERIES_LABELS = {
   W1: "W1 Web v1",
@@ -50,11 +50,20 @@ queryInput.addEventListener("input", () => {
 });
 
 try {
-  const response = await fetch("./motion-catalog.json", { cache: "no-cache" });
+  const response = await fetch("./motion-catalog.json");
   if (!response.ok) throw new Error(String(response.status));
   state.catalog = await response.json();
   render();
   queryInput.focus();
+  fetch("./motion-catalog.json", { cache: "no-cache" })
+    .then(async (fresh) => {
+      if (!fresh.ok) return;
+      const next = await fresh.json();
+      if (JSON.stringify(next) === JSON.stringify(state.catalog)) return;
+      state.catalog = next;
+      render();
+    })
+    .catch(() => {});
 } catch {
   indexError.hidden = false;
 }
@@ -78,16 +87,19 @@ function render() {
     render();
   });
 
-  const visible = entries.filter((entry) => {
+  const filtered = entries.filter((entry) => {
     if (state.series !== "all" && seriesKey(entry) !== state.series) return false;
     if (state.status !== "all" && entry.status !== state.status) return false;
-    return entryMatchesQuery(entry, state.query);
+    return true;
   });
+  const plan = searchResultPlan(filtered, state.query);
+  const visible = plan.filter((item) => item.type === "entry");
   const showPreviews = rowPreviewsActive(state);
   const uniqueNumbers = new Set(entries.map((entry) => entry.number)).size;
   summary.textContent = `${entries.length} 条记录 · ${uniqueNumbers} 个冻结编号 · 当前 ${visible.length} 条。L1-19 的别名不另占 L2 编号。`;
   releasePreviews();
   results.replaceChildren();
+  results.setAttribute("aria-busy", "false");
   if (!visible.length) {
     const empty = document.createElement("p");
     empty.className = "empty";
@@ -96,20 +108,26 @@ function render() {
     return;
   }
   const observer = showPreviews ? ensurePreviewObserver() : null;
-  for (const entry of visible) {
-    const row = renderEntry(entry, showPreviews);
+  for (const item of plan) {
+    if (item.type === "heading") {
+      results.append(groupHeading(item));
+      continue;
+    }
+    const row = renderEntry(item.entry, showPreviews, item.match.kind);
     results.append(row);
     if (observer) observer.observe(row.querySelector(".row-preview"));
   }
 }
 
-function renderEntry(entry, showPreview) {
+function renderEntry(entry, showPreview, matchKind = "") {
+  const exact = matchKind === "exact-number";
   const row = document.createElement("article");
-  row.className = `result${entry.status === "已下线" ? " is-retired" : ""}${showPreview ? " has-preview" : ""}`;
+  row.className = `result${entry.status === "已下线" ? " is-retired" : ""}${showPreview ? " has-preview" : ""}${exact ? " is-exact" : ""}`;
 
   const identity = document.createElement("div");
   identity.className = "identity";
   identity.append(chip("span", "motion-number", entry.number, `${entry.number} · ${entry.window}`));
+  if (exact) identity.append(chip("span", "motion-status is-exact", "精确匹配"));
   if (entry.alias_of) identity.append(chip("span", "motion-status is-alias", `别名 · 显示 ${entry.alias_of}`));
   if (entry.status === "已下线") identity.append(chip("span", "motion-status is-retired", "已下线"));
   if (entry.status === "仅预览") identity.append(chip("span", "motion-status is-preview", "仅预览"));
@@ -142,6 +160,7 @@ function renderEntry(entry, showPreview) {
     preview.className = "row-preview";
     const kind = previewMediaKind(entry.preview_url);
     preview.dataset.kind = kind;
+    preview.dataset.scene = indexRowScene(entry.id);
     preview.dataset.href = kind === "video" ? videoPlaybackHref(href) : href;
     preview.dataset.entryId = entry.id || "";
     preview.dataset.label = placeholderLabel(entry, kind);
@@ -181,15 +200,15 @@ function startRowPreview(host) {
     host.dataset.mounted = "ready";
     return;
   }
-  reachable(href).then((ok) => {
-    if (!host.isConnected || host.dataset.token !== token) return;
-    if (!ok) {
-      paintPlaceholder(host, "预览不可用");
-      host.dataset.mounted = "ready";
-      return;
-    }
-    host._stop = attachPreview(host, kind, href);
-    host.dataset.mounted = "ready";
+  host._stop = attachPreview(host, kind, href);
+  host.dataset.mounted = "ready";
+  const controller = new AbortController();
+  host._abort = controller;
+  const timer = window.setTimeout(() => controller.abort(), 4000);
+  reachable(href, controller.signal).then((ok) => {
+    window.clearTimeout(timer);
+    if (!host.isConnected || host.dataset.token !== token || ok !== false) return;
+    paintPlaceholder(host, "预览不可用");
   });
 }
 
@@ -197,6 +216,8 @@ function stopRowPreview(host) {
   if (!host) return;
   host.dataset.token = "";
   host.dataset.mounted = "";
+  host._abort?.abort();
+  host._abort = null;
   host._stop?.();
   host._stop = null;
   host.classList.remove("is-page-fit");
@@ -275,19 +296,27 @@ function paintPlaceholder(host, text) {
 
 function placeholderNode(text) {
   const node = document.createElement("p");
-  node.className = "placeholder";
+  node.className = text === "加载预览" ? "placeholder is-skeleton" : "placeholder";
   node.textContent = text;
   return node;
 }
 
-async function reachable(href) {
+async function reachable(href, signal) {
   try {
     const url = new URL(href, document.baseURI);
-    const response = await fetch(url, { method: "HEAD" });
+    const response = await fetch(url, { method: "HEAD", signal });
     return response.ok;
   } catch {
-    return false;
+    return null;
   }
+}
+
+function groupHeading(item) {
+  const heading = document.createElement("p");
+  heading.className = "match-group";
+  heading.dataset.group = item.id;
+  heading.textContent = item.label;
+  return heading;
 }
 
 function paintFilters(container, options, selected, onSelect) {

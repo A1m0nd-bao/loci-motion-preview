@@ -5,7 +5,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=preview-viewport-20261126";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261201-browse";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -556,6 +556,7 @@ let activeKind = "all";
 let homeOpeningTimer = 0;
 let homeVisualWakeTimer = 0;
 let manifestSignature = "";
+let manifestReady = false;
 
 const motionInfoCache = new Map();
 const previewBackgroundKey = "motion-preview-bg";
@@ -581,7 +582,7 @@ const lazyHostObserver =
   "IntersectionObserver" in window
     ? new IntersectionObserver(handleHostVisibility, {
         root: null,
-        rootMargin: "360px",
+        rootMargin: "200px 0px",
         threshold: 0.01,
       })
     : null;
@@ -596,12 +597,12 @@ window.matchMedia('(max-width: 820px)').addEventListener('change', event => {
 applyPreviewBackground(localStorage.getItem(previewBackgroundKey) || defaultPreviewBackground, {
   persist: false,
 });
-startHomeOpening({ returning: false });
+seedHomeChrome();
 
 async function loadMotionCatalog() {
   if (motionCatalogReady()) return;
   try {
-    const response = await fetch("./motion-catalog.json", { cache: "no-cache" });
+    const response = await fetch("./motion-catalog.json");
     if (!response.ok) throw new Error(String(response.status));
     setMotionCatalog(await response.json());
   } catch (error) {
@@ -609,43 +610,77 @@ async function loadMotionCatalog() {
   }
 }
 
-async function loadManifest() {
-  const hadCatalog = motionCatalogReady();
+let manifestRevalidated = false;
+
+async function loadManifest({ refresh = false } = {}) {
   const catalogPromise = loadMotionCatalog();
   try {
-    const response = await fetch(`./manifest.json?time=${Date.now()}`);
-    await catalogPromise;
+    const response = await fetch("./manifest.json", refresh ? { cache: "no-cache" } : undefined);
     if (!response.ok) throw new Error("manifest not found");
-    const data = await response.json();
-    const remoteLabels = data.kindLabels && typeof data.kindLabels === "object" ? data.kindLabels : {};
-    Object.assign(kindLabels, remoteLabels);
-    const items = Array.isArray(data.items) ? data.items : [];
-    const signature = JSON.stringify([items, remoteLabels]);
-    if (signature === manifestSignature) {
-      if (!hadCatalog && motionCatalogReady()) render();
-      return;
-    }
-    manifestSignature = signature;
-    motions = items.map(normalizeMotion);
-    try {
-      const convertedResponse = await fetch('./motion-lottie-v1.json?v=20261030-isolated');
-      if (convertedResponse.ok) setupConvertedWindow((await convertedResponse.json()).items.map(normalizeMotion), openDetail);
-    } catch { /* The original library remains available if this separate collection cannot load. */ }
+    applyManifest(await response.json());
+    setGalleryStatus("");
+    catalogPromise.then(() => {
+      if (motionCatalogReady() && search.value.trim()) render();
+    }).catch(() => {});
+    loadConvertedWindow();
+    if (!refresh) revalidateManifest();
   } catch {
-    await catalogPromise;
-    if (motions.length) {
-      if (!hadCatalog && motionCatalogReady()) render();
-      return;
-    }
-    motions = [];
+    await catalogPromise.catch(() => {});
+    if (motions.length) return;
+    manifestReady = true;
+    motions = [...webMotions.map(normalizeMotion), ...motionMotions.map(normalizeMotion)];
+    populateKinds();
+    populateCategories();
+    render();
+    setGalleryStatus("清单没有载入。交互预览仍可使用。");
   }
+}
 
+function applyManifest(data) {
+  const remoteLabels = data.kindLabels && typeof data.kindLabels === "object" ? data.kindLabels : {};
+  Object.assign(kindLabels, remoteLabels);
+  const items = Array.isArray(data.items) ? data.items : [];
+  const signature = JSON.stringify([items, remoteLabels]);
+  if (signature === manifestSignature && motions.length) return false;
+  manifestReady = true;
+  manifestSignature = signature;
+  motions = items.map(normalizeMotion);
   // Kept separate from the generated asset manifest so sync jobs cannot prune the catalog.
   motions.push(...webMotions.map(normalizeMotion), ...motionMotions.map(normalizeMotion));
-
   populateKinds();
   populateCategories();
   render();
+  return true;
+}
+
+function loadConvertedWindow() {
+  Promise.all([
+    fetch("./motion-lottie-v1.json?v=20261030-isolated").then((response) => (response.ok ? response.json() : null)),
+    loadMotionCatalog(),
+  ])
+    .then(([data]) => {
+      if (!data) return;
+      setupConvertedWindow((data.items || []).map(normalizeMotion), openDetail);
+    })
+    .catch(() => {});
+}
+
+function revalidateManifest() {
+  if (manifestRevalidated) return;
+  manifestRevalidated = true;
+  fetch("./manifest.json", { cache: "no-cache" })
+    .then(async (fresh) => {
+      if (!fresh.ok) return;
+      applyManifest(await fresh.json());
+    })
+    .catch(() => {});
+}
+
+function setGalleryStatus(message) {
+  const node = document.querySelector("#galleryStatus");
+  if (!node) return;
+  node.hidden = !message;
+  node.textContent = message || "";
 }
 
 function normalizeMotion(item) {
@@ -659,6 +694,15 @@ function normalizeMotion(item) {
     fileName: item.fileName || filenameToName(item.file),
     firstSeenAt: item.firstSeenAt || "",
   };
+}
+
+function seedHomeChrome() {
+  const kinds = ["lottie", "web", "video", "gif", "practice", "motion"];
+  formatNav.replaceChildren();
+  formatNav.append(createFormatButton("all", "全部格式", "…", "总览业务动效资产"));
+  for (const kind of kinds) formatNav.append(createFormatButton(kind, labelForKind(kind), "…", formatDescription(kind)));
+  formatNav.append(createExternalFormatLink(live2dModule));
+  renderHomeModules(kinds, Object.fromEntries(kinds.map((kind) => [kind, "…"])));
 }
 
 function populateKinds() {
@@ -784,7 +828,7 @@ function createExternalModuleCard({ label, description, href }) {
 }
 
 function enterModule(kind) {
-  finishHomeOpening();
+  document.body.classList.remove("home-opening", "is-returning-home");
   window.dispatchEvent(new CustomEvent("motion-home-visual-sleep"));
   currentView = "library";
   if (activeKind !== kind) {
@@ -806,8 +850,8 @@ function showHome() {
   activeKind = "all";
   kindSelect.value = "all";
   populateCategories();
-  startHomeOpening({ returning: true });
   render();
+  window.dispatchEvent(new CustomEvent("motion-home-visual-wake"));
 }
 
 function startHomeOpening({ returning = false } = {}) {
@@ -823,7 +867,7 @@ function startHomeOpening({ returning = false } = {}) {
   document.body.classList.add("home-opening");
   document.body.classList.toggle("is-returning-home", returning);
   scheduleHomeVisualWake(returning);
-  homeOpeningTimer = window.setTimeout(finishHomeOpening, returning ? 820 : 4650);
+  homeOpeningTimer = window.setTimeout(finishHomeOpening, returning ? 820 : 1100);
 }
 
 function finishHomeOpening() {
@@ -835,7 +879,7 @@ function finishHomeOpening() {
 function scheduleHomeVisualWake(returning) {
   homeVisualWakeTimer = window.setTimeout(
     () => window.dispatchEvent(new CustomEvent("motion-home-visual-wake")),
-    returning ? 120 : 2750,
+    returning ? 120 : 180,
   );
 }
 
@@ -945,17 +989,23 @@ function render() {
     });
   }
 
-  // Embedded component runtimes must be torn down when filters replace their cards.
-  for (const host of gallery.querySelectorAll('[data-kind="web"]')) previewControllers.get(host)?.destroy?.();
-  lazyHostObserver?.disconnect();
-  gallery.replaceChildren();
-  quickRail.replaceChildren();
-  previewControllers.get(videoSpotlightPlayer)?.destroy?.();
-  previewControllers.delete(videoSpotlightPlayer);
+  // Tear down mounted players before the next list replaces their cards.
+  const keepSkeleton = !manifestReady && !motions.length;
+  if (!keepSkeleton) {
+    for (const host of gallery.querySelectorAll(".media-host")) releasePreviewHost(host, { skeleton: false });
+    for (const host of quickRail.querySelectorAll(".media-host")) releasePreviewHost(host, { skeleton: false });
+    lazyHostObserver?.disconnect();
+    gallery.replaceChildren();
+    gallery.setAttribute("aria-busy", "false");
+    setGalleryStatus("");
+    quickRail.replaceChildren();
+    previewControllers.get(videoSpotlightPlayer)?.destroy?.();
+    previewControllers.delete(videoSpotlightPlayer);
+    videoSpotlightPlayer.replaceChildren();
+    empty.hidden = visibleMotions.length > 0;
+  }
   videoSpotlight.hidden = isHome || selectedKind !== "video" || visibleMotions.length === 0;
-  videoSpotlightPlayer.replaceChildren();
-  count.textContent = String(visibleMotions.length);
-  empty.hidden = visibleMotions.length > 0;
+  if (manifestReady || motions.length) count.textContent = String(visibleMotions.length);
   homeView.hidden = !isHome;
   quickSection.hidden = isHome || isInteractiveKind(selectedKind);
   document.querySelector("#webLibraryIntro").hidden = isHome || selectedKind !== "web";
@@ -1208,6 +1258,7 @@ function setupPreviewHost(host, motion) {
   applyMediaSizing(host, motion);
   bindPreviewFocusPlayback(host, motion);
 
+  paintPreviewSkeleton(host);
   if (lazyHostObserver) {
     lazyHostObserver.observe(host);
     return;
@@ -1229,15 +1280,36 @@ function handleHostVisibility(entries) {
       ensurePreviewController(host, motion);
       syncPreviewHost(host);
       updateVisibleHostInfo(host, motion);
-    } else if (host.dataset.kind === "web") {
-      previewControllers.get(host)?.destroy?.();
-      previewControllers.delete(host);
-      host.replaceChildren();
-      host.dataset.loaded = "false";
+    } else if (distanceFromViewport(host) > 900) {
+      releasePreviewHost(host);
     } else {
-      previewControllers.get(host)?.pause?.();
+      syncPreviewHost(host);
     }
   }
+}
+
+function distanceFromViewport(host) {
+  const rect = host.getBoundingClientRect();
+  if (rect.bottom < 0) return -rect.bottom;
+  if (rect.top > window.innerHeight) return rect.top - window.innerHeight;
+  return 0;
+}
+
+function releasePreviewHost(host, { skeleton = true } = {}) {
+  previewControllers.get(host)?.destroy?.();
+  previewControllers.delete(host);
+  host.replaceChildren();
+  host.classList.remove("media-error", "is-page-fit", "is-page-viewport");
+  host.dataset.loaded = "false";
+  if (skeleton && host.isConnected) paintPreviewSkeleton(host);
+}
+
+function paintPreviewSkeleton(host) {
+  if (host.querySelector(".preview-skeleton")) return;
+  const skeleton = document.createElement("span");
+  skeleton.className = "preview-skeleton";
+  skeleton.setAttribute("aria-hidden", "true");
+  host.append(skeleton);
 }
 
 function ensurePreviewController(host, motion) {
@@ -1262,11 +1334,12 @@ function syncPreviewHost(host) {
   controller.setSpeed?.(Number(speed.value));
   controller.setLoop?.(loop.checked);
 
-  const shouldPlay = autoplay.checked && host.dataset.previewActive === "true" && host.dataset.visible === "true";
+  const hoverOnly = autoplay.checked;
+  const shouldPlay = host.dataset.visible === "true" && (hoverOnly ? host.dataset.previewActive === "true" : true);
   if (shouldPlay) controller.play?.();
-  if (!shouldPlay) {
+  else {
     controller.pause?.();
-    controller.showPoster?.();
+    if (hoverOnly) controller.showPoster?.();
   }
 }
 
@@ -1367,7 +1440,9 @@ function createPagePreview(host, motion, options = {}) {
   show();
   return {
     element: frame,
-    play: show,
+    play() {
+      if (!frame.getAttribute("src")) show();
+    },
     pause() {},
     showPoster() {},
     replay() { frame.src = "about:blank"; show(); },
@@ -1392,7 +1467,6 @@ function createLottieController(host, motion, options = {}) {
   if (motion.file?.endsWith(".lottie") || motion.isDotLottie) {
     const player = document.createElement("dotlottie-wc");
     player.setAttribute("src", motion.file);
-    player.setAttribute("autoplay", "");
     if (motion.hasStateMachine && motion.stateMachineId) {
       player.setAttribute("stateMachineId", motion.stateMachineId);
     } else {
@@ -1412,14 +1486,20 @@ function createLottieController(host, motion, options = {}) {
     return {
       element: player,
       ready: () => readyPromise,
-      play: () => player.play?.(),
+      play: () => {
+        player.setAttribute("autoplay", "");
+        return player.play?.();
+      },
       pause: () => player.pause?.(),
       showPoster: () => {},
       setLoop: (value) => player.toggleAttribute("loop", value),
       setSpeed: (value) => player.setSpeed?.(value),
       seek: (frame) => player.setFrame?.(frame),
       getFrame: () => Number(player.currentFrame || 0),
-      destroy: () => player.pause?.(),
+      destroy: () => {
+        player.pause?.();
+        player.removeAttribute("src");
+      },
       stateMachineLoad: (id) => player.stateMachineLoad?.(id),
       stateMachineStart: () => player.stateMachineStart?.(),
       stateMachineStop: () => player.stateMachineStop?.(),
@@ -1456,7 +1536,6 @@ function createLottieController(host, motion, options = {}) {
 
     try {
       if (typeof player.getLottie === "function") animationItem = await player.getLottie();
-      showPoster();
     } catch {
       animationItem = null;
     }
@@ -1473,7 +1552,10 @@ function createLottieController(host, motion, options = {}) {
     setSpeed: (value) => player.setSpeed?.(value),
     seek: (frame) => animationItem?.goToAndStop?.(frame, true) || player.seek?.(frame),
     getFrame: () => Number(animationItem?.currentFrame || 0),
-    destroy: () => player.pause?.(),
+    destroy: () => {
+      player.pause?.();
+      player.removeAttribute("src");
+    },
   };
 }
 
@@ -1482,6 +1564,7 @@ function createImageController(host, motion) {
   image.src = motion.file;
   image.alt = motion.name || filenameToName(motion.file);
   image.loading = "lazy";
+  image.decoding = "async";
   host.append(image);
   return {
     element: image,
@@ -1490,7 +1573,7 @@ function createImageController(host, motion) {
     showPoster: () => {},
     setLoop: () => {},
     setSpeed: () => {},
-    destroy: () => {},
+    destroy: () => image.removeAttribute("src"),
   };
 }
 
@@ -1543,7 +1626,11 @@ function createVideoController(host, motion, options = {}) {
       video.currentTime = Number(frame) / activeMotionInfo.frameRate;
     },
     getFrame: () => (activeMotionInfo?.frameRate ? video.currentTime * activeMotionInfo.frameRate : 0),
-    destroy: () => video.pause(),
+    destroy: () => {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    },
   };
 }
 
@@ -1645,6 +1732,7 @@ async function updateVisibleCardResolution(host, motion) {
 }
 
 async function updateVisibleHostInfo(host, motion) {
+  if (host.dataset.sized === "true") return;
   let info = null;
   try {
     info = await getMotionInfo(motion);
@@ -1653,6 +1741,7 @@ async function updateVisibleHostInfo(host, motion) {
     info = null;
   }
 
+  if (info?.width) host.dataset.sized = "true";
   const resolution = host.closest(".motion-card")?.querySelector(".resolution");
   if (!resolution || resolution.dataset.loaded === "true") return;
   resolution.dataset.loaded = "true";
@@ -2027,7 +2116,11 @@ kindSelect.addEventListener("change", () => {
   enterModule(kindSelect.value);
 });
 category.addEventListener("change", render);
-refresh.addEventListener("click", loadManifest);
+refresh.addEventListener("click", () => {
+  manifestSignature = "";
+  manifestRevalidated = false;
+  loadManifest({ refresh: true });
+});
 
 speed.addEventListener("input", () => {
   speedLabel.textContent = `${speed.value}x`;

@@ -5,15 +5,17 @@
     <link rel="icon" href="data:," />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SipPlay Motion Library</title>
-    <link rel="stylesheet" href="./styles.css?v=motion-numbers-quiet-20261201" />
+    <link rel="preload" href="./manifest.json" as="fetch" />
+    <link rel="preload" href="./motion-catalog.json" as="fetch" />
+    <link rel="stylesheet" href="./styles.css?v=20261201-browse" />
     <link rel="stylesheet" href="./lottie-families.css?v=motion-numbers-quiet-20261201" />
     <link rel="stylesheet" href="./web-components/handoff.css?v=20261029-release-v1" />
     <script type="importmap">{"imports":{"motion":"./motion/vendor/motion.js"}}</script>
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
+    <script defer src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
     <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
-    <script src="https://unpkg.com/@rive-app/canvas@2.24.0/rive.js"></script>
+    <script defer src="https://unpkg.com/@rive-app/canvas@2.24.0/rive.js"></script>
   </head>
-  <body class="home-opening">
+  <body class="is-home-view">
     <div class="home-visual" aria-hidden="true">
       <div id="homeWaves" class="home-waves"></div>
     </div>
@@ -26,7 +28,7 @@
       <div class="topbar-tools">
         <a class="catalog-index-link" href="./motion-index.html">编号索引</a>
         <div class="stats" aria-live="polite">
-          <span id="count">0</span>
+          <span id="count">…</span>
           <span>个动效</span>
         </div>
       </div>
@@ -51,7 +53,7 @@
 
           <div class="home-metrics" aria-label="资产概览">
             <div>
-              <span id="homeTotal">0</span>
+              <span id="homeTotal">…</span>
               <strong>Assets</strong>
             </div>
             <div>
@@ -134,7 +136,7 @@
         </label>
 
         <label class="toggle">
-          <input id="autoplay" type="checkbox" checked />
+          <input id="autoplay" type="checkbox" title="勾选后只播放悬停的卡片。取消后，屏幕里的卡片会循环播放。" />
           <span>悬停播放</span>
         </label>
 
@@ -231,7 +233,13 @@
           <p>把文件放进 <code>lotties/</code> 或 <code>motions/</code>，运行 <code>npm run manifest</code> 后刷新页面。</p>
         </div>
 
-        <div id="gallery" class="gallery"></div>
+        <p id="galleryStatus" class="gallery-status">正在读取动效清单…</p>
+        <div id="gallery" class="gallery" aria-busy="true">
+          <article class="motion-card is-skeleton" aria-hidden="true"><div class="preview"><div class="media-host"><span class="preview-skeleton"></span></div></div><div class="motion-meta"><div><h2>载入中</h2><p class="path"> </p><p class="resolution"> </p></div><span class="badge"> </span></div></article>
+          <article class="motion-card is-skeleton" aria-hidden="true"><div class="preview"><div class="media-host"><span class="preview-skeleton"></span></div></div><div class="motion-meta"><div><h2>载入中</h2><p class="path"> </p><p class="resolution"> </p></div><span class="badge"> </span></div></article>
+          <article class="motion-card is-skeleton" aria-hidden="true"><div class="preview"><div class="media-host"><span class="preview-skeleton"></span></div></div><div class="motion-meta"><div><h2>载入中</h2><p class="path"> </p><p class="resolution"> </p></div><span class="badge"> </span></div></article>
+          <article class="motion-card is-skeleton" aria-hidden="true"><div class="preview"><div class="media-host"><span class="preview-skeleton"></span></div></div><div class="motion-meta"><div><h2>载入中</h2><p class="path"> </p><p class="resolution"> </p></div><span class="badge"> </span></div></article>
+        </div>
       </section>
     </main>
 
@@ -385,7 +393,7 @@
       </div>
     </dialog>
 
-    <script src="./app.js?v=motion-numbers-quiet-20261201" type="module"></script>
+    <script src="./app.js?v=20261201-browse" type="module"></script>
     <script src="./scripts/line-waves-static.mjs?v=20260802a" type="module"></script>
   </body>
 </html>

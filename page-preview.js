@@ -36,6 +36,13 @@ export function pageSceneSize(id) {
   return { width: 260, height: 220 };
 }
 
+/** Index rows use a portrait well for 375×812 pages so the full screen fills the frame. */
+export function indexRowScene(id) {
+  const scene = pageSceneSize(id);
+  if (scene.width === 375 && scene.height === 812) return "phone";
+  return "wide";
+}
+
 /** Gallery cards scale a scene. Detail is a real iframe viewport, same for every version. */
 export function pagePreviewMode(detail = false) {
   return detail ? "viewport" : "contain";
@@ -242,7 +249,8 @@ export function fitWebFrame(frame, host, { scene, detail = false, fluid = false,
 
   const onLoad = () => {
     if (!frame.getAttribute("src") || frame.src === "about:blank") return;
-    settle();
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(settle);
   };
   const onResize = () => {
     cancelAnimationFrame(raf);
