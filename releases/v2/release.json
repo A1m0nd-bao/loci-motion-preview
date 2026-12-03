@@ -560,11 +560,11 @@
     {
       "id": "sipplay-cheers-popup",
       "name": "Sipplay Plus · 碰杯弹窗",
-      "preview": "cheers-popup/index.html?v=cheers-kinetic-20261203",
-      "download": "cheers-popup/cheers-popup.html?v=cheers-kinetic-20261203",
-      "source": "cheers-popup/cheers-popup.html?v=cheers-kinetic-20261203",
-      "package": "cheers-popup/source.zip?v=cheers-kinetic-20261203",
-      "usage": "cheers-popup/USAGE.md?v=cheers-kinetic-20261203",
+      "preview": "cheers-popup/index.html?v=cheers-kinetic-20261203-r2",
+      "download": "cheers-popup/cheers-popup.html?v=cheers-kinetic-20261203-r2",
+      "source": "cheers-popup/cheers-popup.html?v=cheers-kinetic-20261203-r2",
+      "package": "cheers-popup/source.zip?v=cheers-kinetic-20261203-r2",
+      "usage": "cheers-popup/USAGE.md?v=cheers-kinetic-20261203-r2",
       "states": [
         "loop",
         "clink",
@@ -572,9 +572,9 @@
         "replay"
       ],
       "size": "434×506",
-      "fileSize": 378594,
+      "fileSize": 378720,
       "duration": 3.9,
-      "revision": "cheers-kinetic-20261203"
+      "revision": "cheers-kinetic-20261203-r2"
     }
   ],
   "handoff": {
@@ -585,6 +585,6 @@
     "sha256": "be8071db3cf252cf293c671e8bf51cc54bfe605a422c1cd37298feda1b78d8fa",
     "downloadUrl": "https://github.com/A1m0nd-bao/loci-motion-preview/releases/download/motion-v2-20261125/sipplay-motion-v2.zip"
   },
-  "catalogRevision": "cheers-kinetic-20261203",
+  "catalogRevision": "cheers-kinetic-20261203-r2",
   "handoffSnapshotNote": "本轮增强 W2-34 蓄力、接触冲击和余振，并重录单组件预览；已发布 v2 总交付包仍为 2026-11-25 冻结快照。"
 }

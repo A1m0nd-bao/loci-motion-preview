@@ -57,6 +57,9 @@ for (const animation of demo.loops) {
 }
 assert.equal(demo.loops[0].frames.find(f => f.offset === 0.22).transform, 'translate(3px,-1px) rotate(1deg)');
 assert.equal(demo.loops[1].frames.find(f => f.offset === 0.22).transform, 'translate(-3px,-1px) rotate(-1deg)');
+for (const hand of demo.loops.slice(0, 2)) {
+  assert.equal(hand.frames.find(f => f.offset === 0.228).transform, hand.frames.find(f => f.offset === 0.22).transform);
+}
 demo.api.seek(-20);
 assert.ok(demo.loops.every(a => a.currentTime === 0 && a.playState === 'paused'));
 demo.api.seek(4758);

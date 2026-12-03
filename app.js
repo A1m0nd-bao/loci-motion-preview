@@ -361,8 +361,8 @@ const publishedV2 = [
     "id": "sipplay-cheers-popup",
     "name": "Sipplay Plus · 碰杯弹窗",
     "note": "3.9 秒碰杯循环 · 加强蓄力、碰撞回弹与错峰余振；Done / Escape 关闭，支持重播。",
-    "file": "./releases/v2/cheers-popup/index.html?v=cheers-kinetic-20261203",
-    "download": "./releases/v2/cheers-popup/cheers-popup.html?v=cheers-kinetic-20261203",
+    "file": "./releases/v2/cheers-popup/index.html?v=cheers-kinetic-20261203-r2",
+    "download": "./releases/v2/cheers-popup/cheers-popup.html?v=cheers-kinetic-20261203-r2",
     "symbol": "✦",
     "tags": "Sipplay Plus · 碰杯弹窗 道具 数量 碰杯 弹窗",
     "published": true
