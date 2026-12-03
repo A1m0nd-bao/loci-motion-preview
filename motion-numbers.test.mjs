@@ -18,16 +18,16 @@ const index = createMotionIndex(catalog);
 
 const counts = {};
 for (const entry of catalog.entries) counts[seriesKey(entry)] = (counts[seriesKey(entry)] || 0) + 1;
-assert.equal(catalog.entries.length, 233);
-assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 232);
-assert.deepEqual(counts, { W1: 23, W2: 38, W3: 2, L1: 20, LP: 24, L2: 58, R: 37, V: 16, G: 6, M: 6, P: 3 });
+assert.equal(catalog.entries.length, 234);
+assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 233);
+assert.deepEqual(counts, { W1: 23, W2: 38, W3: 3, L1: 20, LP: 24, L2: 58, R: 37, V: 16, G: 6, M: 6, P: 3 });
 assert.equal(catalog.next_free.W2, "W2-39");
-assert.equal(catalog.next_free.W3, "W3-03");
+assert.equal(catalog.next_free.W3, "W3-04");
 assert.equal(catalog.counts.W2, 38);
-assert.equal(catalog.counts.W3, 2);
+assert.equal(catalog.counts.W3, 3);
 assert.deepEqual(
   catalog.entries.filter((entry) => entry.status === "已下线").map((entry) => entry.number).sort(),
-  ["L2-57", "V-16", "W2-35", "W2-36", "W2-37"],
+  ["L2-57", "V-16", "W2-35", "W2-36", "W2-37", "W2-38"],
 );
 const alias = catalog.entries.filter((entry) => entry.alias_of);
 assert.equal(alias.length, 1);
@@ -169,11 +169,25 @@ assert.equal(retiredVideo.preview_url, "");
 assert.equal(libraryHrefForEntry(retiredVideo), "");
 assert.equal(catalog.next_free.V, "V-17");
 assert.equal(catalog.counts.V, 16);
-expectNumber({ id: "sipplay-mobile-input-bar", kind: "web-page", webRelease: "v2", file: "./releases/v2/mobile-input-bar/index.html?v=mobile-input-bar-20261203" }, "W2-38");
-assert.equal(pages.some((page) => page.id === "sipplay-mobile-input-bar" && page.file.includes("/releases/v2/mobile-input-bar/")), true);
-const mobileZip = readFileSync(new URL("releases/v2/mobile-input-bar/source.zip", root));
+assert.equal(catalog.entries.find((entry) => entry.number === "W2-38").status, "已下线");
+assert.equal(catalog.entries.find((entry) => entry.number === "W2-38").id, "sipplay-mobile-input-bar");
+assert.equal(catalog.entries.find((entry) => entry.number === "W2-38").preview_url, "");
+assert.equal(libraryHrefForEntry(catalog.entries.find((entry) => entry.number === "W2-38")), "");
+assert.equal(pages.some((page) => page.id === "sipplay-mobile-input-bar" && page.file.includes("/releases/v2/")), false);
+assert.equal(pages.some((page) => page.id === "sipplay-mobile-input-bar" && page.file.includes("/releases/v3/mobile-input-bar/")), true);
+expectNumber({ id: "sipplay-mobile-input-bar", kind: "web-page", webRelease: "v3", file: "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203" }, "W3-03");
+assert.equal(existsSync(new URL("releases/v2/mobile-input-bar/index.html", root)), false);
+assert.equal(existsSync(new URL("releases/v2/mobile-input-bar/USAGE.md", root)), false);
+assert.equal(existsSync(new URL("releases/v2/mobile-input-bar/source.zip", root)), false);
+assert.equal(v2Release.components.some((item) => item.id === "sipplay-mobile-input-bar"), false);
+assert.equal(v3Release.components[2].id, "sipplay-mobile-input-bar");
+assert.equal(v3Release.components[2].preview, "mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203");
+assert.equal(v3Release.components[2].fileSize, 64475);
+const mobileZip = readFileSync(new URL("releases/v3/mobile-input-bar/source.zip", root));
 assert.equal(mobileZip.length, 64475);
-assert.equal(createHash("sha256").update(mobileZip).digest("hex"), "658585aac9629d594c8dd98f8df3308259e88090e35ca83b159033cdc077cb35");
+assert.equal(createHash("sha256").update(mobileZip).digest("hex"), "4ea7be7d1110e9b81374b52f910277b5ea63f610053010aa4e77bd41b6e5d927");
+assert.equal(catalog.next_free.W2, "W2-39");
+assert.equal(catalog.counts.W2, 38);
 
 assert.equal(libraryHrefForEntry(catalog.entries.find((entry) => entry.number === "W2-21")), "./index.html?q=W2-21#web-v2");
 assert.equal(libraryHrefForEntry(catalog.entries.find((entry) => entry.number === "L1-01")), "./index.html?q=L1-01#lottie-v1");

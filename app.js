@@ -365,16 +365,6 @@ const publishedV2 = [
     "symbol": "✦",
     "tags": "Sipplay Plus · 碰杯弹窗 道具 数量 碰杯 弹窗",
     "published": true
-  },
-  {
-    "id": "sipplay-mobile-input-bar",
-    "name": "SipPlay 手机输入框",
-    "note": "按住说话、上滑取消、短按输入 · 加号形变 0.36 秒，波形对齐 W2-05",
-    "file": "./releases/v2/mobile-input-bar/index.html?v=mobile-input-bar-20261203",
-    "download": "./releases/v2/mobile-input-bar/index.html?v=mobile-input-bar-20261203",
-    "symbol": "▭",
-    "tags": "SipPlay 手机 输入框 按住说话 录音 波形 加号 发送 Hold to talk",
-    "published": true
   }
 ];
 const localDrafts = [];
@@ -398,6 +388,16 @@ const publishedV3 = [
     "download": "./releases/v3/input-bar/index.html?v=input-bar-20261203-1715",
     "symbol": "⌨",
     "tags": "聊天 输入框 浏览 输入 过渡 按下 流光 引导 input bar",
+    "published": true
+  },
+  {
+    "id": "sipplay-mobile-input-bar",
+    "name": "SipPlay 手机输入框",
+    "note": "按住说话、上滑取消、短按输入 · 加号形变 0.36 秒，波形对齐 W2-05",
+    "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203",
+    "download": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203",
+    "symbol": "▭",
+    "tags": "SipPlay 手机 输入框 按住说话 录音 波形 加号 发送 Hold to talk",
     "published": true
   }
 ];
