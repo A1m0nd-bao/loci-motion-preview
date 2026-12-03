@@ -393,9 +393,9 @@ const publishedV3 = [
   {
     "id": "sipplay-mobile-input-bar",
     "name": "SipPlay 手机输入框",
-    "note": "按住说话、上滑取消、短按输入 · 空输入为 W2-01 灰色不可发送，麦克风↔键盘对齐 W2-04（0.42 秒），波形对齐 W2-05",
-    "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-1950",
-    "download": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-1950",
+    "note": "按住说话、上滑取消；单击左侧键盘从语音切到文字（不是短按 Hold to talk）；输入态点麦克风回到语音 · 空输入仍为 W2-01 灰色不可发送，麦克风↔键盘仍对齐 W2-04（0.42 秒），波形对齐 W2-05",
+    "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-2105",
+    "download": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-2105",
     "symbol": "▭",
     "tags": "SipPlay 手机 输入框 按住说话 录音 波形 加号 发送 键盘 麦克风 不可发送 Hold to talk",
     "published": true

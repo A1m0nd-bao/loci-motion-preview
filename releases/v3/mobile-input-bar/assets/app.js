@@ -41,6 +41,12 @@
     expandedBlur: 12,
     actionTopIdle: 12,
     actionTopInput: 60,
+    micLeftIdle: 12,           // [tunable] idle keyboard button
+    micTopIdle: 12,
+    micLeftInput: 259,         // input-row mic, matches source art
+    micTopInput: 60,
+    holdHitLeft: 42,           // 12+30, keep hold area off the keyboard button
+    holdHitWidth: 217,         // through x=259
   };
 
   const SAMPLE_FILLED =
@@ -359,14 +365,12 @@
   }
 
   const micToggle = {
-    value: "mic",
-    progress: 0,
+    value: "keyboard",
+    progress: 1,
     control: null,
     epoch: 0,
     state: "finished",
   };
-  let micIdleEpoch = 0;
-  let returningToIdle = false;
 
   function renderMic() {
     const p = clamp(micToggle.progress);
@@ -455,26 +459,6 @@
     });
   }
 
-  function cancelReturnToIdle() {
-    if (!returningToIdle) return;
-    returningToIdle = false;
-    micIdleEpoch += 1;
-  }
-
-  function finishMicThenIdle(opts) {
-    const epoch = ++micIdleEpoch;
-    returningToIdle = true;
-    return Promise.resolve(setMicValue("mic", false)).then(() => {
-      if (epoch !== micIdleEpoch) return;
-      if (mode !== "input") {
-        returningToIdle = false;
-        return;
-      }
-      returningToIdle = false;
-      return go("idle", Object.assign({}, opts, { collapseAfterMic: true }));
-    });
-  }
-
   function currentActionValue() {
     if (mode === "input") return composer.value.trim() ? "ready" : "disabled";
     return "add";
@@ -507,16 +491,13 @@
     if (mode === "input") {
       actionBtn.classList.toggle("is-send", currentActionValue() === "ready");
       actionBtn.setAttribute("aria-label", actionAria(currentActionValue()));
-    } else if (mode !== "record") {
+      setMicSlot("input", { immediate: true });
+    } else if (mode === "record") {
+      setMicSlot("hidden", { immediate: true });
+    } else {
       actionBtn.classList.remove("is-send");
       actionBtn.setAttribute("aria-label", "Add");
-    }
-    if (returningToIdle) {
-      cancelReturnToIdle();
-      setMicValue("mic", true);
-      if (mode === "input") go("idle", { immediate: true, collapseAfterMic: true });
-    } else {
-      setMicValue(mode === "input" ? "keyboard" : "mic", true);
+      setMicSlot("idle", { immediate: true });
     }
   }
 
@@ -555,6 +536,38 @@
     } else {
       start();
     }
+  }
+
+  function setMicSlot(kind, { immediate } = {}) {
+    // kind: "idle" | "input" | "hidden"
+    // Move and morph together with the shell so a keyboard never sits at (259, 60).
+    const show = kind !== "hidden";
+    const left = kind === "input" ? TOKENS.micLeftInput : TOKENS.micLeftIdle;
+    const top = kind === "input" ? TOKENS.micTopInput : TOKENS.micTopIdle;
+    const glyph = kind === "input" ? "mic" : "keyboard";
+    micBtn.classList.toggle("is-action-hidden", !show);
+    const snap = immediate || isReduced();
+    setMicValue(glyph, snap);
+    const ms = snap ? 0 : (kind === "input" ? TOKENS.shellExpandMs : TOKENS.shellCollapseMs);
+    if (snap) {
+      micBtn.style.transition = "none";
+      micBtn.style.left = left + "px";
+      micBtn.style.top = top + "px";
+      micBtn.style.opacity = show ? "1" : "0";
+      void micBtn.offsetWidth;
+      return;
+    }
+    micBtn.style.transition = "none";
+    const left0 = readPx(micBtn, "left");
+    const top0 = readPx(micBtn, "top");
+    const op0 = parseFloat(getComputedStyle(micBtn).opacity);
+    const startOp = Number.isFinite(op0) ? op0 : 1;
+    const endOp = show ? 1 : 0;
+    running.push(
+      tween(left0, left, dur(ms), (v) => { micBtn.style.left = v + "px"; }),
+      tween(top0, top, dur(ms), (v) => { micBtn.style.top = v + "px"; }),
+      tween(startOp, endOp, dur(TOKENS.fadeMs), (v) => { micBtn.style.opacity = String(v); })
+    );
   }
 
   function syncFilledClass() {
@@ -681,18 +694,8 @@
     });
   }
 
-  function go(next, { immediate, text, focus, collapseAfterMic } = {}) {
+  function go(next, { immediate, text, focus } = {}) {
     const prev = mode;
-    if (
-      next === "idle" &&
-      prev === "input" &&
-      !immediate &&
-      !isReduced() &&
-      !collapseAfterMic
-    ) {
-      return finishMicThenIdle({ text, focus });
-    }
-    cancelReturnToIdle();
     if (next !== "record") {
       holding = false;
       holdPointerId = null;
@@ -729,27 +732,24 @@
       setLayer(layerRecord, false, 0, 0, immediate);
       setLayer(layerInput, false, 0, 0, immediate);
       setAction("idle", { immediate: immediate || prev === "idle" });
+      setMicSlot("idle", { immediate: immediate || prev === "idle" || prev === "record" });
     } else if (next === "record") {
       setLayer(layerIdle, false, 0, 0, immediate);
       setLayer(layerRecord, true, delay, TOKENS.enterShift, immediate);
       setLayer(layerInput, false, 0, 0, immediate);
       setAction("hidden", { immediate: immediate });
+      setMicSlot("hidden", { immediate: immediate });
       startWave();
     } else {
       setLayer(layerIdle, false, 0, 0, immediate);
       setLayer(layerRecord, false, 0, 0, immediate);
       setLayer(layerInput, true, delay, TOKENS.enterShift, immediate);
       setAction("input", { immediate: immediate || prev === "input" });
+      setMicSlot("input", { immediate: immediate || prev === "input" });
       if (focus !== false && !immediate) {
         // Keep keyboard-open affordance after send / entering input.
         requestAnimationFrame(() => composer.focus());
       }
-    }
-
-    if (next === "input") {
-      setMicValue("keyboard", immediate || isReduced() || prev === "input");
-    } else {
-      setMicValue("mic", immediate || isReduced() || collapseAfterMic || prev !== "input");
     }
 
     updateQa();
@@ -808,8 +808,7 @@
       return;
     }
     if (hadTimer) {
-      // Released before the hold delay: short tap → empty input.
-      go("input", { text: composer.value, focus: true });
+      // Short tap on the voice bar is a no-op; enter input via the keyboard button.
     }
   }
 
@@ -860,16 +859,15 @@
     // idle plus / empty disabled send: press feedback only (handled by bindPress)
   });
 
+  micBtn.addEventListener("pointerdown", (e) => {
+    e.stopPropagation();
+  });
   micBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    if (mode !== "input") return;
-    if (returningToIdle) {
-      // Mid-animation reverse: cancel the return and morph back to keyboard.
-      cancelReturnToIdle();
-      setMicValue("keyboard");
-      return;
-    }
-    go("idle");
+    e.stopPropagation();
+    if (mode === "record") return;
+    if (mode === "input") go("idle");
+    else go("input", { focus: true });
   });
 
   bindPress(actionBtn);
@@ -902,7 +900,7 @@
   buildWaveform();
   applyShellInstant(false);
   setAction("idle", { immediate: true });
-  setMicValue("mic", true);
+  setMicSlot("idle", { immediate: true });
   layerIdle.style.opacity = "1";
   layerRecord.style.opacity = "0";
   layerInput.style.opacity = "0";
@@ -929,7 +927,6 @@
         mic: micToggle.value,
         micProgress: micToggle.progress,
         micPlayState: micToggle.state,
-        returningToIdle,
       };
     },
     go,

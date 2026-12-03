@@ -178,18 +178,18 @@ assert.equal(catalog.entries.find((entry) => entry.number === "W2-38").preview_u
 assert.equal(libraryHrefForEntry(catalog.entries.find((entry) => entry.number === "W2-38")), "");
 assert.equal(pages.some((page) => page.id === "sipplay-mobile-input-bar" && page.file.includes("/releases/v2/")), false);
 assert.equal(pages.some((page) => page.id === "sipplay-mobile-input-bar" && page.file.includes("/releases/v3/mobile-input-bar/")), true);
-expectNumber({ id: "sipplay-mobile-input-bar", kind: "web-page", webRelease: "v3", file: "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-1950" }, "W3-03");
+expectNumber({ id: "sipplay-mobile-input-bar", kind: "web-page", webRelease: "v3", file: "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-2105" }, "W3-03");
 assert.equal(existsSync(new URL("releases/v2/mobile-input-bar/index.html", root)), false);
 assert.equal(existsSync(new URL("releases/v2/mobile-input-bar/USAGE.md", root)), false);
 assert.equal(existsSync(new URL("releases/v2/mobile-input-bar/source.zip", root)), false);
 assert.equal(v2Release.components.some((item) => item.id === "sipplay-mobile-input-bar"), false);
 assert.equal(v3Release.components[2].id, "sipplay-mobile-input-bar");
-assert.equal(v3Release.components[2].preview, "mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-1950");
-assert.equal(v3Release.components[2].revision, "mobile-input-bar-w3-20261203-1950");
-assert.equal(v3Release.components[2].fileSize, 66525);
+assert.equal(v3Release.components[2].preview, "mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-2105");
+assert.equal(v3Release.components[2].revision, "mobile-input-bar-w3-20261203-2105");
+assert.equal(v3Release.components[2].fileSize, 66828);
 const mobileZip = readFileSync(new URL("releases/v3/mobile-input-bar/source.zip", root));
-assert.equal(mobileZip.length, 66525);
-assert.equal(createHash("sha256").update(mobileZip).digest("hex"), "e0d2f8d929aeed9bef0fb198dbf9733cfe46ba73d571676b3ffde31090056134");
+assert.equal(mobileZip.length, 66828);
+assert.equal(createHash("sha256").update(mobileZip).digest("hex"), "95fa5a4f5bac6573579ee65b78a9a1da2261240f7231c4c8112a66a03cd459f1");
 assert.equal(catalog.next_free.W2, "W2-39");
 assert.equal(catalog.counts.W2, 38);
 
