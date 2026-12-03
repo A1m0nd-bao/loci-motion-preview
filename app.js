@@ -399,6 +399,39 @@ const publishedV3 = [
     "symbol": "▭",
     "tags": "SipPlay 手机 输入框 按住说话 录音 波形 加号 发送 Hold to talk",
     "published": true
+  },
+  {
+    "id": "sipplay-christmas-snow",
+    "name": "圣诞飘雪 · 纯净透明叠层",
+    "note": "黑底纯雪，无文字与控件；另附透明叠加版，支持尺寸适配、暂停和调速。",
+    "file": "./releases/v3/christmas-snow/index.html?v=christmas-20261203-r4",
+    "download": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r4",
+    "symbol": "❄",
+    "tags": "雪 圣诞 christmas snow 透明 背景 粒子",
+    "category": "奖励与活动",
+    "published": true
+  },
+  {
+    "id": "sipplay-christmas-gift",
+    "name": "圣诞礼盒 · 向左开盖庆祝",
+    "note": "左侧为轴小幅开盖，盒身轻弹；周边糖果、彩带在开盖时出现庆祝。",
+    "file": "./releases/v3/christmas-gift/index.html?v=christmas-20261203-r4",
+    "download": "./releases/v3/christmas-gift/sipplay-christmas-gift.html?v=christmas-20261203-r4",
+    "symbol": "✦",
+    "tags": "礼盒 圣诞 christmas gift 开盖 庆祝",
+    "category": "奖励与活动",
+    "published": true
+  },
+  {
+    "id": "sipplay-christmas-ticket",
+    "name": "圣诞活动按钮 · Invite & Rewards",
+    "note": "强红黄金色流光、丝带表面流光；常态保留完整带面，悬停或点击礼盒向左打开。",
+    "file": "./releases/v3/christmas-ticket/index.html?v=christmas-20261203-r4",
+    "download": "./releases/v3/christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r4",
+    "symbol": "✦",
+    "tags": "按钮 邀请 奖励 圣诞 christmas invite rewards 流光 礼盒 丝带",
+    "category": "奖励与活动",
+    "published": true
   }
 ];
 const v3Entries = [...publishedV3];
@@ -1462,12 +1495,13 @@ function createPagePreview(host, motion, options = {}) {
     element: frame,
     play() {
       if (!frame.getAttribute("src")) show();
+      frame.contentWindow?.__sipplayMotionPreview?.play?.();
     },
-    pause() {},
+    pause() { frame.contentWindow?.__sipplayMotionPreview?.pause?.(); },
     showPoster() {},
     replay() { frame.src = "about:blank"; show(); },
-    setLoop() {},
-    setSpeed() {},
+    setLoop(value) { frame.contentWindow?.__sipplayMotionPreview?.setLoop?.(value); },
+    setSpeed(value) { frame.contentWindow?.__sipplayMotionPreview?.setSpeed?.(value); },
     destroy() { releaseFit(); frame.removeAttribute("src"); },
   };
 }
@@ -2406,7 +2440,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=20261203-v3-input-bar`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261203-r4`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

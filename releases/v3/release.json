@@ -58,6 +58,65 @@
       "duration": 0.36,
       "fileSize": 64475,
       "revision": "mobile-input-bar-w3-20261203"
+    },
+    {
+      "id": "sipplay-christmas-snow",
+      "name": "圣诞飘雪 · 纯净透明叠层",
+      "preview": "christmas-snow/index.html?v=christmas-20261203-r4",
+      "download": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r4",
+      "source": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r4",
+      "package": "christmas-snow/source.zip?v=christmas-20261203-r4",
+      "usage": "christmas-snow/USAGE.txt?v=christmas-20261203-r4",
+      "states": [
+        "idle",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "随容器自适应",
+      "duration": null,
+      "fileSize": 5188,
+      "revision": "christmas-20261203-r4"
+    },
+    {
+      "id": "sipplay-christmas-gift",
+      "name": "圣诞礼盒 · 向左开盖庆祝",
+      "preview": "christmas-gift/index.html?v=christmas-20261203-r4",
+      "download": "christmas-gift/sipplay-christmas-gift.html?v=christmas-20261203-r4",
+      "source": "christmas-gift/sipplay-christmas-gift.html?v=christmas-20261203-r4",
+      "package": "christmas-gift/source.zip?v=christmas-20261203-r4",
+      "usage": "christmas-gift/USAGE.txt?v=christmas-20261203-r4",
+      "states": [
+        "idle",
+        "opening-left",
+        "settled",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "32×26 / 点击区 48×48",
+      "duration": 1.05,
+      "fileSize": 163891,
+      "revision": "christmas-20261203-r4"
+    },
+    {
+      "id": "sipplay-christmas-ticket",
+      "name": "圣诞活动按钮 · Invite & Rewards",
+      "preview": "christmas-ticket/index.html?v=christmas-20261203-r4",
+      "download": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r4",
+      "source": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r4",
+      "package": "christmas-ticket/source.zip?v=christmas-20261203-r4",
+      "usage": "christmas-ticket/USAGE.txt?v=christmas-20261203-r4",
+      "states": [
+        "idle",
+        "opening-left",
+        "settled",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "167×40.46",
+      "duration": 1.36,
+      "fileSize": 163904,
+      "revision": "christmas-20261203-r4"
     }
-  ]
+  ],
+  "updated": "2026-12-03"
 }

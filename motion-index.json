@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-04",
+    "W3": "W3-07",
     "L1": "L1-20",
     "L2": "L2-59",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 3
+    "W3": 6
   },
   "entries": [
     {
@@ -868,6 +868,45 @@
       "notes": "v3 已上线（批次开放中，尚未生成研发总交付包）；SipPlay 手机输入框，按住说话、上滑取消、短按输入，加号形变对齐 W2-01，波形对齐 W2-05。自 W2-38 移入；W2-38 已下线且不复用。本地 Motion 11.18.0，file:// 可运行。源码包 64475 字节。独立于 W3-01、W3-02。",
       "related": "W2-38 SipPlay 手机输入框（已下线）；V-16 SipPlay 手机输入框（已下线）；W2-01 加号与发送箭头 · 三态切换；W2-05 语音正在输入",
       "editable_in_tuner": true
+    },
+    {
+      "number": "W3-04",
+      "alias_of": null,
+      "title": "圣诞飘雪 · 纯净透明叠层",
+      "id": "sipplay-christmas-snow",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-snow/index.html?v=christmas-20261203-r4",
+      "file": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r4；./releases/v3/christmas-snow/USAGE.txt?v=christmas-20261203-r4",
+      "notes": "Web v3 当前调整版（2026-12-03 r4），未冻结 App 交付。黑底纯雪，无文字与控件；另附透明叠加版，支持尺寸适配、暂停和调速。",
+      "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-05",
+      "alias_of": null,
+      "title": "圣诞礼盒 · 向左开盖庆祝",
+      "id": "sipplay-christmas-gift",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-gift/index.html?v=christmas-20261203-r4",
+      "file": "./releases/v3/christmas-gift/sipplay-christmas-gift.html?v=christmas-20261203-r4；./releases/v3/christmas-gift/USAGE.txt?v=christmas-20261203-r4",
+      "notes": "Web v3 当前调整版（2026-12-03 r4），未冻结 App 交付。左侧为轴小幅开盖，盒身轻弹；周边糖果、彩带在开盖时出现庆祝。",
+      "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-06",
+      "alias_of": null,
+      "title": "圣诞活动按钮 · Invite & Rewards",
+      "id": "sipplay-christmas-ticket",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-ticket/index.html?v=christmas-20261203-r4",
+      "file": "./releases/v3/christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r4；./releases/v3/christmas-ticket/USAGE.txt?v=christmas-20261203-r4",
+      "notes": "Web v3 当前调整版（2026-12-03 r4），未冻结 App 交付。强红黄金色流光、丝带表面流光；常态保留完整带面，悬停或点击礼盒向左打开。",
+      "related": "",
+      "editable_in_tuner": false
     },
     {
       "number": "L1-01",
