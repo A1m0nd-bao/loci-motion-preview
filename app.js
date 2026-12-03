@@ -1536,22 +1536,37 @@ function createLottieController(host, motion, options = {}) {
       player.addEventListener("ready", () => resolve(), { once: true });
       setTimeout(resolve, 800);
     });
+    const runtime = () => player.dotLottie || player;
+    let wantsPlayback = false;
 
     return {
       element: player,
       ready: () => readyPromise,
-      play: () => {
+      play: async () => {
+        wantsPlayback = true;
         player.setAttribute("autoplay", "");
-        return player.play?.();
+        await readyPromise;
+        if (!wantsPlayback) return;
+        const animation = runtime();
+        if (animation.isLoaded === false) {
+          const onLoad = () => {
+            animation.removeEventListener?.("load", onLoad);
+            if (wantsPlayback) animation.play?.();
+          };
+          animation.addEventListener?.("load", onLoad);
+          return;
+        }
+        return animation.play?.();
       },
-      pause: () => player.pause?.(),
+      pause: () => { wantsPlayback = false; runtime().pause?.(); },
       showPoster: () => {},
-      setLoop: (value) => player.toggleAttribute("loop", value),
-      setSpeed: (value) => player.setSpeed?.(value),
-      seek: (frame) => player.setFrame?.(frame),
-      getFrame: () => Number(player.currentFrame || 0),
+      setLoop: (value) => { player.toggleAttribute("loop", value); runtime().setLoop?.(value); },
+      setSpeed: (value) => runtime().setSpeed?.(value),
+      seek: (frame) => runtime().setFrame?.(frame),
+      getFrame: () => Number(runtime().currentFrame || 0),
       destroy: () => {
-        player.pause?.();
+        wantsPlayback = false;
+        runtime().pause?.();
         player.removeAttribute("src");
       },
       stateMachineLoad: (id) => player.stateMachineLoad?.(id),
