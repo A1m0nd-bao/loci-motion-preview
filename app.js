@@ -414,9 +414,9 @@ const publishedV3 = [
   {
     "id": "sipplay-christmas-gift",
     "name": "圣诞礼盒 · 向左开盖庆祝",
-    "note": "左侧为轴小幅开盖，盒身轻弹；周边糖果、彩带在开盖时出现庆祝。",
-    "file": "./releases/v3/christmas-gift/index.html?v=christmas-20261203-r4",
-    "download": "./releases/v3/christmas-gift/sipplay-christmas-gift.html?v=christmas-20261203-r4",
+    "note": "独立礼盒向左打开约 18°，保留弹跳节奏和开盖庆祝元素。",
+    "file": "./releases/v3/christmas-gift/index.html?v=christmas-20261203-r7",
+    "download": "./releases/v3/christmas-gift/sipplay-christmas-gift.html?v=christmas-20261203-r7",
     "symbol": "✦",
     "tags": "礼盒 圣诞 christmas gift 开盖 庆祝",
     "category": "奖励与活动",
@@ -425,9 +425,9 @@ const publishedV3 = [
   {
     "id": "sipplay-christmas-ticket",
     "name": "圣诞活动按钮 · Invite & Rewards",
-    "note": "红黄柔光团旋转搅动，黄色稍收、红色更多；保留丝带表面流光与向左小幅开盖。",
-    "file": "./releases/v3/christmas-ticket/index.html?v=christmas-20261203-r6",
-    "download": "./releases/v3/christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r6",
+    "note": "礼盒向左打开约 17°；保留黄色稍收的红黄搅动柔光、丝带表面流光。",
+    "file": "./releases/v3/christmas-ticket/index.html?v=christmas-20261203-r7",
+    "download": "./releases/v3/christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r7",
     "symbol": "✦",
     "tags": "按钮 邀请 奖励 圣诞 christmas invite rewards 流光 礼盒 丝带 搅动 柔光",
     "category": "奖励与活动",
@@ -2440,7 +2440,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261203-r6`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261203-r7`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

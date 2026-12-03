@@ -80,11 +80,11 @@
     {
       "id": "sipplay-christmas-gift",
       "name": "圣诞礼盒 · 向左开盖庆祝",
-      "preview": "christmas-gift/index.html?v=christmas-20261203-r4",
-      "download": "christmas-gift/sipplay-christmas-gift.html?v=christmas-20261203-r4",
-      "source": "christmas-gift/sipplay-christmas-gift.html?v=christmas-20261203-r4",
-      "package": "christmas-gift/source.zip?v=christmas-20261203-r4",
-      "usage": "christmas-gift/USAGE.txt?v=christmas-20261203-r4",
+      "preview": "christmas-gift/index.html?v=christmas-20261203-r7",
+      "download": "christmas-gift/sipplay-christmas-gift.html?v=christmas-20261203-r7",
+      "source": "christmas-gift/sipplay-christmas-gift.html?v=christmas-20261203-r7",
+      "package": "christmas-gift/source.zip?v=christmas-20261203-r7",
+      "usage": "christmas-gift/USAGE.txt?v=christmas-20261203-r7",
       "states": [
         "idle",
         "opening-left",
@@ -94,17 +94,17 @@
       ],
       "size": "32×26 / 点击区 48×48",
       "duration": 1.05,
-      "fileSize": 163891,
-      "revision": "christmas-20261203-r4"
+      "fileSize": 166057,
+      "revision": "christmas-20261203-r7"
     },
     {
       "id": "sipplay-christmas-ticket",
       "name": "圣诞活动按钮 · Invite & Rewards",
-      "preview": "christmas-ticket/index.html?v=christmas-20261203-r6",
-      "download": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r6",
-      "source": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r6",
-      "package": "christmas-ticket/source.zip?v=christmas-20261203-r6",
-      "usage": "christmas-ticket/USAGE.txt?v=christmas-20261203-r6",
+      "preview": "christmas-ticket/index.html?v=christmas-20261203-r7",
+      "download": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r7",
+      "source": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r7",
+      "package": "christmas-ticket/source.zip?v=christmas-20261203-r7",
+      "usage": "christmas-ticket/USAGE.txt?v=christmas-20261203-r7",
       "states": [
         "idle",
         "opening-left",
@@ -114,8 +114,8 @@
       ],
       "size": "167×40.46",
       "duration": 1.36,
-      "fileSize": 166068,
-      "revision": "christmas-20261203-r6"
+      "fileSize": 166070,
+      "revision": "christmas-20261203-r7"
     }
   ],
   "updated": "2026-12-03"
