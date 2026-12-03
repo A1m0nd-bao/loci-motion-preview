@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="site-preview">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>SipPlay 手机输入框 · Sipplay v2</title>
+  <style>
+    /* ============================================================
+       Tokens — 全部可调。数值来自源稿 SVG，或方案里已确认的建议值。
+       标了 [tunable] 的是动效/交互建议值，不是稿面硬尺寸。
+       ============================================================ */
+    :root {
+      --phone-width: 375px;
+      --bar-width: 343px;
+      --side-inset: 16px;
+      --bottom-inset: 34px;              /* [tunable] 相对井底的 Home Indicator 间隙 */
+
+      --idle-height: 55px;
+      --expanded-height: 102px;
+      --shell-y: 1px;
+      --idle-shell-h: 53px;
+      --expanded-shell-h: 100px;
+      --idle-radius: 26.5px;
+      --expanded-radius: 20px;
+
+      --shell-fill: #1B1818;
+      --shell-fill-opacity: 0.8;
+      --idle-blur: 8px;
+      --expanded-blur: 12px;
+      --chip-blur: 9.77px;
+      --btn-blur: 10.71px;
+
+      --btn-size: 30px;
+      --btn-emoji-fill: 0.1;
+      --btn-fill: 0.15;
+      --btn-press-fill: 0.22;            /* [tunable] 按下 wash，稿面为 0.1 / 0.15 */
+
+      --font: "SF Pro Text", "SF Pro", -apple-system, Inter, system-ui, sans-serif;
+      --font-body: 14px;                 /* 源稿 cap 高 9.864，对应 SF Pro Text 14 */
+      --font-chip: 12px;                 /* 源稿 cap 高 8.455，对应 SF Pro Text 12 */
+      --font-weight: 400;
+      --letter-spacing: 0px;
+      --line-height-body: 17px;          /* 填入态两行基线 25 → 42 */
+
+      --text-pad-left: 12px;
+      --text-pad-right: 12px;              /* 源稿正文墨水停在 327（右 16），Inter 下第二行会提前折行；放宽到 12 让样例两行与稿面换行一致 */
+      --composer-pad-top: 12.44px;       /* [tunable] 3×像素校对：让第一行墨水顶落到 ≈15.1 */
+      --idle-label-top: 20.60px;         /* [tunable] 3×二次校对：Hold 墨水顶落到 ≈21.0 */
+      --caption-top: 71.77px;            /* [tunable] 3×像素校对：说明文案墨水顶落到 ≈71.67 */
+      --chip-label-top: 8.05px;          /* [tunable] 3×像素校对：芯片文字墨水顶落到 ≈71.0 */
+
+      --placeholder-opacity: 0.4;
+      --caption-opacity: 0.6;
+      --caption-send-armed: 0.35;        /* [tunable] 超过取消阈值后 “Release to Send,” 的透明度 */
+      --caption-cancel-armed: 0.92;      /* [tunable] 超过取消阈值后 “swipe up to Cancel” 的透明度 */
+      --jaylo-label-opacity: 1;
+      --mojito-label-opacity: 0.8;
+      --chip-stroke-opacity: 0.1;
+
+      --shell-expand-ms: 300ms;          /* [tunable] 建议 280–320 */
+      --shell-collapse-ms: 240ms;        /* [tunable] 收回略快 */
+      --shell-ease: cubic-bezier(0.22, 0.9, 0.28, 1); /* [tunable] crisp ease-out */
+      --stagger-ms: 50ms;                /* [tunable] 建议 40–60 */
+      --morph-ms: 360ms;                 /* [tunable] 加号 → 发送，对齐 W2-01 0.36s */
+      --fade-ms: 180ms;                  /* [tunable] 层显隐 */
+      --press-ms: 80ms;                  /* [tunable] 按下 wash；减弱动效时为 0 */
+      --enter-shift: 6px;                /* [tunable] 内容入场位移，避免多段跳 */
+
+      --hold-delay-ms: 160;              /* [tunable] 短按 / 长按分界，仅 JS 读取同名常量 */
+      --cancel-threshold-px: 56;         /* [tunable] 上滑取消阈值，仅 JS 读取同名常量 */
+    }
+
+    * { box-sizing: border-box; }
+    button, textarea, input {
+      font-family: var(--font);
+    }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #000;
+      color: #8a8a8a;
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 40px;
+      gap: 18px;
+    }
+
+    .qa {
+      width: min(520px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #8a8a8a;
+      user-select: none;
+    }
+    .qa h1 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: #c8c8c8;
+      letter-spacing: 0.01em;
+    }
+    .qa-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .qa button {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: #d0d0d0;
+      font: 500 12px/1 var(--font);
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .qa button[aria-pressed="true"] {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border-color: rgba(255,255,255,0.28);
+    }
+    .qa button:focus-visible { outline: 1px solid rgba(255,255,255,0.5); outline-offset: 2px; }
+    .qa .hint { color: #6d6d6d; }
+    .qa .tokens {
+      font-variant-numeric: tabular-nums;
+      color: #6d6d6d;
+      font-size: 11px;
+    }
+
+    /* 375 井在 QA 区之外，不改变产品布局 */
+    .phone {
+      width: var(--phone-width);
+      height: 360px;
+      position: relative;
+      background: #000;
+      border-radius: 32px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+      overflow: hidden;
+      flex: none;
+    }
+
+    .home-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      width: 134px;
+      height: 5px;
+      margin-left: -67px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.28);
+      pointer-events: none;
+    }
+
+    /* 底对齐：高度从 55 → 102 时向上长 */
+    .bar {
+      position: absolute;
+      left: var(--side-inset);
+      bottom: var(--bottom-inset);
+      width: var(--bar-width);
+      height: var(--idle-height);
+      overflow: visible;
+    }
+
+    .shell {
+      position: absolute;
+      left: 0;
+      top: var(--shell-y);
+      width: 343px;
+      height: var(--idle-shell-h);
+      border-radius: var(--idle-radius);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .shell-blur {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: transparent;
+      -webkit-backdrop-filter: blur(var(--idle-blur));
+      backdrop-filter: blur(var(--idle-blur));
+    }
+    .shell-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--shell-fill);
+      opacity: var(--shell-fill-opacity);
+    }
+
+    /* 内容坐标系与源稿 artboard 一致（含上下 1px） */
+    .stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 343px;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 0;
+      pointer-events: none;
+    }
+    /* 用与壳体同步的圆角裁切内容，避免转场时漏出直角 */
+    .bar.is-idle .stage { border-radius: 0 0 0 0; }
+    .clip {
+      position: absolute;
+      left: 0;
+      top: var(--shell-y);
+      width: 343px;
+      height: calc(100% - 2px);
+      border-radius: var(--idle-radius);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    /* 把内容放回 343×55/102 的源稿坐标系（clip 从 y=1 开始，这里上移 1px） */
+    .artboard {
+      position: absolute;
+      left: 0;
+      top: -1px;
+      width: 343px;
+      height: calc(100% + 2px);
+      pointer-events: none;
+    }
+
+    .layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hold-hit {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 259px; /* 按钮左侧，不包含表情 / 加号 */
+      height: 100%;
+      pointer-events: none;
+      cursor: pointer;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .hold-label {
+      position: absolute;
+      left: 0;
+      width: 343px;
+      top: var(--idle-label-top);
+      margin: 0;
+      font-size: var(--font-body);
+      font-weight: var(--font-weight);
+      letter-spacing: var(--letter-spacing);
+      line-height: var(--font-body);
+      color: #fff;
+      text-align: center;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      position: absolute;
+      width: var(--btn-size);
+      height: var(--btn-size);
+      padding: 0;
+      border: 0;
+      border-radius: 15px;
+      background: transparent;
+      color: #fff;
+      pointer-events: none;
+      cursor: pointer;
+      display: block;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .icon-btn:focus { outline: none; }
+    .icon-btn:focus-visible { box-shadow: 0 0 0 2px rgba(255,255,255,0.35); }
+
+    .btn-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: #fff;
+      opacity: var(--btn-fill);
+      pointer-events: none;
+    }
+    .emoji-btn .btn-fill { opacity: var(--btn-emoji-fill); }
+    .btn-blur {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      -webkit-backdrop-filter: blur(var(--btn-blur));
+      backdrop-filter: blur(var(--btn-blur));
+      pointer-events: none;
+    }
+    /* 稿面：idle 表情按钮没有额外 backdrop blur，输入态麦克风 / 加号有 */
+    .emoji-btn .btn-blur { display: none; }
+
+    .icon-btn.is-pressed .btn-fill,
+    .icon-btn:active .btn-fill {
+      opacity: var(--btn-press-fill);
+    }
+    .icon-btn .btn-fill {
+      transition: opacity var(--press-ms) linear;
+    }
+
+    .emoji-btn { left: 259px; top: 12px; }
+    .mic-btn { left: 259px; top: 60px; }
+    .action-btn { left: 301px; top: 12px; opacity: 1; transition: opacity var(--fade-ms) var(--shell-ease); }
+    .action-btn.is-action-hidden { opacity: 0; pointer-events: none; }
+
+    .icon-btn svg, .action-btn svg {
+      position: absolute;
+      inset: 0;
+      width: 30px;
+      height: 30px;
+      display: block;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    /* 加号 ↔ 发送：W2-01 原位路径变形（0.36s，利落起步 / 柔和收尾）。
+       圆底仍用 .btn-fill；--action-ready 由 JS 与渐变圆同步（0=加号，1=可发送）。 */
+    .action-btn .btn-fill {
+      opacity: calc(var(--action-fill, var(--btn-fill)) * (1 - var(--action-ready, 0)));
+    }
+    .action-btn.is-pressed .btn-fill,
+    .action-btn:active .btn-fill {
+      --action-fill: var(--btn-press-fill);
+      opacity: calc(var(--action-fill) * (1 - var(--action-ready, 0)));
+    }
+    .action-btn .btn-blur {
+      opacity: calc(1 - var(--action-ready, 0));
+    }
+    .action-btn .action-glyph {
+      overflow: visible;
+    }
+    /* 发送键按下：略压暗渐变圆，不另造颜色 */
+    .action-btn.is-send.is-pressed .action-ready,
+    .action-btn.is-send:active .action-ready { filter: brightness(0.9); }
+
+    .composer {
+      position: absolute;
+      left: var(--text-pad-left);
+      right: var(--text-pad-right);
+      top: 0;
+      height: 52px;
+      padding: var(--composer-pad-top) 0 0;
+      margin: 0;
+      border: 0;
+      resize: none;
+      overflow: hidden;
+      background: transparent;
+      color: #fff;
+      caret-color: #fff;
+      font-family: var(--font);
+      font-size: var(--font-body);
+      font-weight: var(--font-weight);
+      letter-spacing: var(--letter-spacing);
+      line-height: var(--line-height-body);
+      pointer-events: none;
+      outline: none;
+      box-shadow: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .composer::placeholder {
+      color: rgba(255,255,255, var(--placeholder-opacity));
+      opacity: 1;
+    }
+    .composer:focus { outline: none; }
+
+    /* Chips */
+    .chip {
+      position: absolute;
+      top: 62px;
+      height: 28px;
+      border-radius: 14px;
+      pointer-events: none;
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #fff;
+    }
+    .chip-blur {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      -webkit-backdrop-filter: blur(var(--chip-blur));
+      backdrop-filter: blur(var(--chip-blur));
+      pointer-events: none;
+    }
+    .chip-stroke {
+      position: absolute;
+      left: 0.5px;
+      top: 0.5px;
+      right: 0.5px;
+      bottom: 0.5px;
+      border-radius: 13.5px;
+      border: 1px solid rgba(255,255,255, var(--chip-stroke-opacity));
+      pointer-events: none;
+    }
+    .chip-jaylo { left: 12px; width: 88px; }
+    .chip-mojito { left: 108px; width: 65px; }
+    .chip-avatar {
+      position: absolute;
+      left: 6px; /* 26-8-12 */
+      top: 6px;  /* 76-8-62 */
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .chip-jaylo .chip-label {
+      position: absolute;
+      left: 26.5px; /* 38.5 - 12, 光学对齐源稿墨水起点 */
+      right: 6px;
+      top: var(--chip-label-top);
+      height: auto;
+      line-height: var(--font-chip);
+      font-size: var(--font-chip);
+      font-weight: var(--font-weight);
+      letter-spacing: var(--letter-spacing);
+      color: rgba(255,255,255, var(--jaylo-label-opacity));
+      white-space: nowrap;
+      overflow: hidden;
+      text-align: left;
+      pointer-events: none;
+    }
+    .chip-mojito .mojito-mark {
+      position: absolute;
+      left: 7.167px; /* 115.167 - 108 */
+      top: 7.775px;  /* 69.775 - 62 */
+      width: 11.667px;
+      height: 12.242px;
+      pointer-events: none;
+    }
+    .chip-mojito .chip-label {
+      position: absolute;
+      left: 25.078px; /* 133.078 - 108 */
+      top: var(--chip-label-top);
+      height: auto;
+      line-height: var(--font-chip);
+      font-size: var(--font-chip);
+      font-weight: var(--font-weight);
+      color: rgba(255,255,255, var(--mojito-label-opacity));
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .chip.is-pressed,
+    .chip:active { filter: brightness(1.25); }
+
+    /* Record */
+    .waveform {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 343px;
+      height: 102px;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .caption {
+      position: absolute;
+      left: 0;
+      width: 343px;
+      top: var(--caption-top);
+      margin: 0;
+      font-size: var(--font-body);
+      font-weight: var(--font-weight);
+      letter-spacing: var(--letter-spacing);
+      line-height: var(--font-body);
+      color: #fff;
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .cap-send, .cap-cancel { color: rgba(255,255,255, var(--caption-opacity)); }
+    .bar.is-cancel-armed .cap-send { color: rgba(255,255,255, var(--caption-send-armed)); }
+    .bar.is-cancel-armed .cap-cancel { color: rgba(255,255,255, var(--caption-cancel-armed)); }
+
+    /* 层显隐由 JS 设 opacity / transform；默认 idle */
+    .layer-record,
+    .layer-input { opacity: 0; pointer-events: none; }
+    .layer-idle { opacity: 1; }
+    .bar.is-record .layer-idle,
+    .bar.is-input .layer-idle { pointer-events: none; }
+    .bar.is-record .layer-record { pointer-events: none; /* 录音时手势在 hold-hit / 捕获上 */ }
+    .bar.is-input .layer-input { pointer-events: none; /* 子元素自己开 auto */ }
+
+    .bar.is-idle .layer-idle .hold-hit,
+    .bar.is-idle .layer-idle .icon-btn,
+    .bar.is-idle .action-btn,
+    .bar.is-input .layer-input .composer,
+    .bar.is-input .layer-input .chip,
+    .bar.is-input .layer-input .icon-btn,
+    .bar.is-input .action-btn {
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .icon-btn .btn-fill,
+      .action-btn .btn-fill,
+      .action-btn .btn-blur,
+      .action-btn {
+        transition: none !important;
+      }
+    }
+    html.force-reduced .icon-btn .btn-fill,
+    html.force-reduced .action-btn .btn-fill,
+    html.force-reduced .action-btn .btn-blur,
+    html.force-reduced .action-btn {
+      transition: none !important;
+    }
+  
+    /* ── Site library preview (not in the local demo) ───────────────
+       GitHub Pages / Web v2 cards load this file with ?compact=1&fit=contain
+       in the gallery, and as a full viewport in the detail window.
+       QA chrome and the home indicator stay in the DOM (app.js binds .qa)
+       but are hidden unless ?qa=1 is set. */
+    html.site-preview .qa,
+    html.site-preview .home-indicator {
+      display: none;
+    }
+    html.site-preview .page {
+      min-height: 100%;
+      min-height: 100dvh;
+      padding: 0;
+      gap: 0;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    html.site-preview .phone {
+      width: var(--phone-width);
+      height: auto;
+      flex: 1 1 auto;
+      min-height: 360px;
+      border-radius: 0;
+      box-shadow: none;
+      background: #000;
+    }
+
+    html.compact,
+    html.compact body {
+      height: 360px;
+      min-height: 0;
+      overflow: hidden;
+      background: #000;
+    }
+    html.compact .page {
+      min-height: 0;
+      height: 360px;
+      padding: 0;
+    }
+    html.compact .phone {
+      height: 360px;
+      min-height: 360px;
+      flex: none;
+    }
+
+    html.qa-visible .qa { display: flex; }
+    html.qa-visible .home-indicator { display: block; }
+    html.qa-visible .page {
+      min-height: 100vh;
+      padding: 28px 16px 40px;
+      gap: 18px;
+      justify-content: flex-start;
+    }
+    html.qa-visible .phone {
+      height: 360px;
+      min-height: 360px;
+      flex: none;
+      border-radius: 32px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+  </style>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.has("compact") || q.has("embed")) document.documentElement.classList.add("compact");
+      if (q.has("qa") && q.get("qa") !== "0") {
+        document.documentElement.classList.add("qa-visible");
+        document.documentElement.classList.remove("site-preview");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="page">
+    <aside class="qa" aria-label="演示与验收">
+      <h1>SipPlay · 手机输入框</h1>
+      <div class="qa-row" role="toolbar" aria-label="状态切换">
+        <button type="button" data-qa="idle" aria-pressed="true">Idle</button>
+        <button type="button" data-qa="record" aria-pressed="false">Record</button>
+        <button type="button" data-qa="empty" aria-pressed="false">Empty</button>
+        <button type="button" data-qa="filled" aria-pressed="false">Filled</button>
+        <button type="button" data-qa="reduced" aria-pressed="false" title="仅用于桌面验收，强制 prefers-reduced-motion">Reduced</button>
+      </div>
+      <div class="hint">按住 “Hold to talk” 录音，原位置松开发送，上滑超过阈值松开取消；短按进入输入。输入后加号变为发送，发出后留在空输入。麦克风回到默认语音态，不会开始录音。</div>
+      <div class="tokens">hold delay 160ms · cancel threshold 56px · bottom inset 34px · expand 300ms / collapse 240ms · stagger 50ms · plus morph 360ms · press wash 0.22</div>
+    </aside>
+
+    <div class="phone" id="phone" data-testid="phone-well">
+      <div class="bar is-idle" id="bar" data-state="idle">
+        <div class="shell" id="shell">
+          <div class="shell-blur" id="shellBlur"></div>
+          <div class="shell-fill" id="shellFill"></div>
+        </div>
+
+        <div class="clip" id="clip">
+          <div class="artboard" id="artboard">
+          <div class="layer layer-idle" id="layerIdle">
+            <div class="hold-hit" id="holdHit" role="button" aria-label="Hold to talk"></div>
+            <p class="hold-label" id="holdLabel">Hold to talk</p>
+            <button type="button" class="icon-btn emoji-btn" id="emojiBtn" aria-label="Emoji">
+              <span class="btn-fill"></span>
+              <svg viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                <circle cx="15" cy="11.25" r="1.25" fill="#fff"/>
+                <circle cx="8.75" cy="11.25" r="1.25" fill="#fff"/>
+                <circle cx="21.25" cy="11.25" r="1.25" fill="#fff"/>
+                <circle cx="15" cy="16.25" r="1.25" fill="#fff"/>
+                <circle cx="8.75" cy="16.25" r="1.25" fill="#fff"/>
+                <circle cx="21.25" cy="16.25" r="1.25" fill="#fff"/>
+                <rect x="10.625" y="21.25" width="8.75" height="1.60714" rx="0.803571" fill="#fff"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="layer layer-record" id="layerRecord">
+            <svg class="waveform" id="waveform" viewBox="0 0 343 102" fill="none" aria-hidden="true"></svg>
+            <p class="caption" id="caption"><span class="cap-send">Release to Send,</span> <span class="cap-cancel">swipe up to Cancel</span></p>
+          </div>
+
+          <div class="layer layer-input" id="layerInput">
+            <textarea class="composer" id="composer" rows="2" spellcheck="false" placeholder="Your message" aria-label="Your message"></textarea>
+
+            <button type="button" class="chip chip-jaylo" id="chipJaylo" aria-label="Jaylo br...">
+              <span class="chip-blur"></span>
+              <span class="chip-stroke"></span>
+              <img class="chip-avatar" src="assets/avatar.png" width="16" height="16" alt="" />
+              <span class="chip-label">Jaylo br...</span>
+            </button>
+            <button type="button" class="chip chip-mojito" id="chipMojito" aria-label="Mojito">
+              <span class="chip-blur"></span>
+              <span class="chip-stroke"></span>
+              <svg class="mojito-mark" viewBox="115.167 69.775 11.667 12.242" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mojitoGrad" x1="115.167" y1="75.8995" x2="126.834" y2="75.8995" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#CEA5CF"/>
+                    <stop offset="1" stop-color="#734D74"/>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#mojitoGrad)" d="M126.775 72.9255C126.717 72.7505 126.6 72.6728 126.425 72.5755L121.409 69.8922C121.175 69.7755 120.884 69.7755 120.65 69.8922L115.575 72.5755C115.342 72.6922 115.167 72.9839 115.167 73.2755V78.5255C115.167 78.8172 115.342 79.1089 115.575 79.2255L120.592 81.9089C120.767 81.9672 120.93 82.0178 121.105 81.9828C121.175 81.9828 121.245 81.9478 121.35 81.9089L126.367 79.2255C126.67 79.0778 126.834 78.8172 126.834 78.5255V73.2755C126.834 73.1589 126.819 73.0578 126.775 72.9255ZM121.338 75.7817C121.202 75.8549 121.117 75.997 121.117 76.1516V80.8589V80.9211C121.117 80.9739 121.061 81.0077 121.014 80.9828L121 80.9755L116.291 78.4485C116.245 78.4241 116.217 78.3767 116.217 78.3251V73.5597C116.217 73.4566 116.274 73.3618 116.365 73.313L120.802 70.9321C120.926 70.8655 121.075 70.8655 121.199 70.9321L125.669 73.3306C125.718 73.357 125.718 73.4275 125.669 73.4539L121.338 75.7817Z"/>
+              </svg>
+              <span class="chip-label">Mojito</span>
+            </button>
+
+            <button type="button" class="icon-btn mic-btn" id="micBtn" aria-label="Voice">
+              <span class="btn-blur"></span>
+              <span class="btn-fill"></span>
+              <svg viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                <path fill="#fff" d="M19.349 16.8027C19.518 16.4864 19.912 16.3669 20.229 16.5361C20.545 16.7056 20.664 17.0996 20.495 17.416C19.363 19.5291 17.371 20.6811 15.299 20.8809V22.3828C15.299 22.7418 15.007 23.0332 14.648 23.0332C14.289 23.0332 13.998 22.7418 13.998 22.3828V20.8809C11.926 20.6811 9.934 19.5291 8.802 17.416C8.633 17.0996 8.752 16.7056 9.068 16.5361C9.385 16.3669 9.779 16.4864 9.948 16.8027C11.959 20.5548 17.338 20.5548 19.349 16.8027ZM14.648 7.2656C16.784 7.2656 18.516 8.997 18.516 11.1328V14.6484C18.516 16.7842 16.784 18.5156 14.648 18.5156C12.513 18.5156 10.781 16.7842 10.781 14.6484V11.1328C10.781 8.997 12.513 7.2656 14.648 7.2656ZM14.648 8.5654C13.231 8.5654 12.081 9.715 12.081 11.1328V14.6484C12.081 16.0663 13.231 17.2158 14.648 17.2158C16.066 17.2158 17.216 16.0663 17.216 14.6484V11.1328C17.216 9.715 16.066 8.5654 14.648 8.5654Z"/>
+              </svg>
+            </button>
+          </div>
+          <!-- 加号 / 发送：跨 idle 与 input，同一槽位移动 + morph -->
+          <button type="button" class="icon-btn action-btn" id="actionBtn" aria-label="Add">
+            <span class="btn-blur"></span>
+            <span class="btn-fill"></span>
+            <svg class="action-glyph" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="sendGrad" x1="-8.95998" y1="-5.33866" x2="2.76873" y2="45.8263" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#CF78F4"/>
+                  <stop offset="1" stop-color="#EC5844"/>
+                </linearGradient>
+                <mask id="actionGlyphMask" x="0" y="0" width="30" height="30" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" style="mask-type:alpha">
+                  <g class="stencil" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                    <path class="shaft" d="M15 9.375L15 20.625"/>
+                    <path class="arms" d="M9.375 15L15 15L20.625 15"/>
+                  </g>
+                </mask>
+              </defs>
+              <rect class="action-ready" width="30" height="30" rx="15" fill="url(#sendGrad)" opacity="0"/>
+              <rect class="action-ink" width="30" height="30" fill="white" mask="url(#actionGlyphMask)"/>
+            </svg>
+          </button>
+          </div>
+        </div>
+      </div>
+      <div class="home-indicator" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script src="assets/motion-11.18.0.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

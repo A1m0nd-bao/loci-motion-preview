@@ -17,6 +17,7 @@ assert.equal(indexRowScene("sipplay-gift-pop"), "wide");
 assert.deepEqual(pageSceneSize("sipplay-relic-journey"), { width: 375, height: 812 });
 assert.deepEqual(pageSceneSize("sipplay-character-select"), { width: 750, height: 504 });
 assert.deepEqual(pageSceneSize("sipplay-auto-photos"), { width: 600, height: 760 });
+assert.deepEqual(pageSceneSize("sipplay-mobile-input-bar"), { width: 375, height: 360 });
 assert.deepEqual(pageSceneSize("sipplay-gift-pop"), { width: 260, height: 220 });
 
 const gallery = new URL(pagePreviewURL("./releases/v2/chest-two-state/index.html?v=1", false), "http://localhost/");
@@ -68,7 +69,7 @@ assert.match(css, /\.item-comments\b/);
 assert.equal(css.includes(".item-comments-frame:empty"), false);
 const html = await readFile(new URL("./index.html", import.meta.url), "utf8");
 assert.match(html, /styles\.css\?v=20261201-browse/);
-assert.match(html, /app\.js\?v=20261203-v3-input-bar/);
+assert.match(html, /app\.js\?v=20261203-mobile-input-bar/);
 assert.equal(css.toLowerCase().includes("f6d7a8"), false);
 assert.match(css, /\.is-web-detail \.detail-preview \{[^}]*min-height: min\(52dvh, 640px\)/);
 assert.match(css, /\.is-web-detail \.detail-frame \{[^}]*grid-template-rows: auto minmax\(0, 1fr\) min\(152px, 24dvh\)/);
@@ -77,7 +78,7 @@ assert.match(css, /\.is-web-detail \.detail-shell > \.item-comments \{[^}]*overf
 assert.equal(css.includes(".is-web-detail .detail-shell > .item-comments {") && css.includes("max-height: min(152px, 24dvh)"), false);
 assert.equal(css.includes(".is-web-detail .item-comments-frame"), false);
 const app = await readFile(new URL("./app.js", import.meta.url), "utf8");
-assert.match(app, /page-preview\.js\?v=20261202-input-bar/);
+assert.match(app, /page-preview\.js\?v=20261203-mobile-input-bar/);
 assert.match(app, /integration\.js\?v=preview-viewport-20261126/);
 const comments = await readFile(new URL("./comments/item-comments.js", import.meta.url), "utf8");
 assert.match(comments, /dataset\.mapping = "specific"/);
