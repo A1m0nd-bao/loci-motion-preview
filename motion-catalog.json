@@ -2659,7 +2659,7 @@
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/motions/视频动效/SipPlay手机输入框/sipplay-mobile-input-bar-alpha.mov.preview.mp4",
       "file": "./motions/视频动效/SipPlay手机输入框/sipplay-mobile-input-bar-alpha.webm",
-      "notes": "现网 manifest 资产，不在 W/L/R 六个编号窗口内；分类：SipPlay手机输入框；首次见于 2026-12-02。页内播放用 H.264 黑底预览；file 为 VP9 alpha WebM。同目录保留 qtrle 母版 sipplay-mobile-input-bar-alpha.mov（Linux 无法编码 HEVC-with-alpha）。",
+      "notes": "现网 manifest 资产，不在 W/L/R 六个编号窗口内；分类：SipPlay手机输入框；首次见于 2026-12-02。页内播放用 H.264 黑底预览；file 为 VP9 alpha WebM。同目录保留 qtrle 母版 sipplay-mobile-input-bar-alpha.mov（Linux 无法编码 HEVC-with-alpha）。2026-12-03 更新预览：加号形变与波形对齐 W2-01、W2-05。",
       "related": "",
       "editable_in_tuner": false
     },
