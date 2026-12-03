@@ -69,7 +69,7 @@ assert.match(css, /\.item-comments\b/);
 assert.equal(css.includes(".item-comments-frame:empty"), false);
 const html = await readFile(new URL("./index.html", import.meta.url), "utf8");
 assert.match(html, /styles\.css\?v=20261201-browse/);
-assert.match(html, /app\.js\?v=christmas-20261203-r6/);
+assert.match(html, /app\.js\?v=mobile-input-bar-w3-20261203-1950/);
 assert.equal(css.toLowerCase().includes("f6d7a8"), false);
 assert.match(css, /\.is-web-detail \.detail-preview \{[^}]*min-height: min\(52dvh, 640px\)/);
 assert.match(css, /\.is-web-detail \.detail-frame \{[^}]*grid-template-rows: auto minmax\(0, 1fr\) min\(152px, 24dvh\)/);
