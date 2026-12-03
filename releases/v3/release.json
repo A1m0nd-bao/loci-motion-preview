@@ -21,6 +21,24 @@
       "size": "313×240",
       "duration": 5.6,
       "fileSize": 192909
+    },
+    {
+      "id": "sipplay-input-bar",
+      "name": "聊天输入框 · 浏览与输入过渡",
+      "preview": "input-bar/index.html?v=input-bar-20261203",
+      "download": "input-bar/index.html?v=input-bar-20261203",
+      "source": "input-bar/index.html?v=input-bar-20261203",
+      "package": "input-bar/source.zip?v=input-bar-20261203",
+      "usage": "input-bar/USAGE.md?v=input-bar-20261203",
+      "states": [
+        "browse",
+        "input",
+        "guide"
+      ],
+      "duration": 0.32,
+      "size": "844×68",
+      "fileSize": 630079,
+      "revision": "input-bar-20261203"
     }
   ]
 }
