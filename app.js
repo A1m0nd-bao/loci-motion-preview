@@ -394,8 +394,8 @@ const publishedV3 = [
     "id": "sipplay-input-bar",
     "name": "聊天输入框 · 浏览与输入过渡",
     "note": "聊天输入框单独一页，浏览与输入 0.32 秒过渡；引导在 guide-standalone.html，两页不叠在一起。按下有反馈。",
-    "file": "./releases/v3/input-bar/index.html?v=input-bar-20261203",
-    "download": "./releases/v3/input-bar/index.html?v=input-bar-20261203",
+    "file": "./releases/v3/input-bar/index.html?v=input-bar-20261203-1715",
+    "download": "./releases/v3/input-bar/index.html?v=input-bar-20261203-1715",
     "symbol": "⌨",
     "tags": "聊天 输入框 浏览 输入 过渡 按下 流光 引导 input bar",
     "published": true

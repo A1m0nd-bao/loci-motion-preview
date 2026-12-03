@@ -850,9 +850,9 @@
       "id": "sipplay-input-bar",
       "window": "Web v3",
       "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/input-bar/index.html?v=input-bar-20261203",
-      "file": "./releases/v3/input-bar/index.html?v=input-bar-20261203；./releases/v3/input-bar/guide-standalone.html?v=input-bar-20261203；./releases/v3/input-bar/USAGE.md?v=input-bar-20261203；./releases/v3/input-bar/source.zip?v=input-bar-20261203",
-      "notes": "v3 已上线（批次开放中，尚未生成研发总交付包）；聊天输入框单独一页，浏览与输入 0.32 秒过渡。Auto Photos 引导在 guide-standalone.html，自动轮播，手在开关右下角。两页不叠在一起。产品按钮按下有 wash + edge 反馈。源码包 630079 字节。自 W2-37 移入；W2-37 已下线且不复用。独立于 W3-01。",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/input-bar/index.html?v=input-bar-20261203-1715",
+      "file": "./releases/v3/input-bar/index.html?v=input-bar-20261203-1715；./releases/v3/input-bar/guide-standalone.html?v=input-bar-20261203-1715；./releases/v3/input-bar/USAGE.md?v=input-bar-20261203-1715；./releases/v3/input-bar/source.zip?v=input-bar-20261203-1715",
+      "notes": "v3 已上线（批次开放中，尚未生成研发总交付包）；聊天输入框单独一页，浏览与输入 0.32 秒过渡。发送后保持展开并清空文字和图片，点击外部或 Esc 才回到浏览态；发送时纸飞机飞出，发送键无白描边。Auto Photos 引导在 guide-standalone.html，自动轮播，手在开关右下角。两页不叠在一起。产品按钮按下有 wash + edge 反馈，发送键只有 wash。源码包 630138 字节。自 W2-37 移入；W2-37 已下线且不复用。独立于 W3-01。",
       "related": "W2-37 聊天输入框 · 浏览与输入过渡（已下线）；W3-01 Auto Photos · 主动收图引导",
       "editable_in_tuner": true
     },
