@@ -4,7 +4,7 @@
   const seeded=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   class ChristmasSnow extends HTMLElement {
     static observedAttributes=['density','speed','wind','size','paused'];
-    constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.innerHTML=`<style>:host{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;background:transparent;contain:layout paint}.field{position:absolute;inset:0;background:transparent}.flake{position:absolute;top:0;left:0;pointer-events:none;border-radius:50%;background:transparent}.dust{background:radial-gradient(circle,#fff9e6 0 12%,#ffe2a9ba 25%,#ffc26645 48%,#ffb95a00 76%);filter:drop-shadow(0 0 1.6px #ffc46e99)}.far{background:radial-gradient(circle,#fff6e5 0 15%,#f5e6d5aa 36%,#ffe0b900 78%)}.warm{background:radial-gradient(circle,#fff8dc 0 5%,#ffedc5e0 10%,#ffd18c87 22%,#ffad4b2e 44%,#ff9b3509 62%,#ff9b3500 78%);filter:blur(.55px)}.warm::before{content:"";position:absolute;inset:-65%;border-radius:50%;background:radial-gradient(circle,#ffc16f40 0%,#ffae532b 22%,#ff982111 47%,#ff8c1f00 74%);filter:blur(3px)}.crystal{border-radius:0;filter:drop-shadow(0 0 1.7px #fff1cfe6) drop-shadow(0 0 6px #ffb853a6)}.flake svg{display:block;width:100%;height:100%}.glint{border-radius:0;filter:drop-shadow(0 0 3px #ffca70bb)}.haze{background:radial-gradient(ellipse,#ffb15c80 0%,#ff982e36 19%,#f47c1714 38%,#ef782d04 58%,#df652200 78%);filter:blur(6px)} </style><div class="field" aria-hidden="true"></div>`;this.field=this.shadowRoot.querySelector('.field');this.animations=[];this.media=matchMedia('(prefers-reduced-motion: reduce)');this.sync=()=>{this.field.style.visibility=this.media.matches?'hidden':'visible';for(const a of this.animations){if(this.hasAttribute('paused')||document.hidden||this.media.matches)a.pause();else a.play()}};this.refresh=()=>this.build();}
+    constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.innerHTML=`<style>:host{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;background:transparent;contain:layout paint}.field{position:absolute;inset:0;background:transparent;perspective:800px;perspective-origin:50% 45%}.flake{position:absolute;top:0;left:0;pointer-events:none;border-radius:50%;background:transparent}.dust{background:radial-gradient(circle,#fff9e6 0 12%,#ffe2a9ba 25%,#ffc26645 48%,#ffb95a00 76%);filter:drop-shadow(0 0 1.6px #ffc46e99)}.far{background:radial-gradient(circle,#fff6e5 0 15%,#f5e6d5aa 36%,#ffe0b900 78%)}.warm{background:radial-gradient(circle,#fff8dc 0 5%,#ffedc5e0 10%,#ffd18c87 22%,#ffad4b2e 44%,#ff9b3509 62%,#ff9b3500 78%);filter:blur(.55px)}.warm::before{content:"";position:absolute;inset:-65%;border-radius:50%;background:radial-gradient(circle,#ffc16f40 0%,#ffae532b 22%,#ff982111 47%,#ff8c1f00 74%);filter:blur(3px)}.crystal{border-radius:0;transform-origin:50% 50%;backface-visibility:visible;filter:drop-shadow(0 0 1.7px #fff1cfe6) drop-shadow(0 0 6px #ffb853a6)}.flake svg{display:block;width:100%;height:100%}.glint{border-radius:0;filter:drop-shadow(0 0 3px #ffca70bb)}.haze{background:radial-gradient(ellipse,#ffb15c80 0%,#ff982e36 19%,#f47c1714 38%,#ef782d04 58%,#df652200 78%);filter:blur(6px)} </style><div class="field" aria-hidden="true"></div>`;this.field=this.shadowRoot.querySelector('.field');this.animations=[];this.media=matchMedia('(prefers-reduced-motion: reduce)');this.sync=()=>{this.field.style.visibility=this.media.matches?'hidden':'visible';for(const a of this.animations){if(this.hasAttribute('paused')||document.hidden||this.media.matches)a.pause();else a.play()}};this.refresh=()=>this.build();}
     connectedCallback(){this.observer=new ResizeObserver(()=>{const {width,height}=this.getBoundingClientRect();if(Math.abs(width-this.w)>1||Math.abs(height-this.h)>1)this.build()});this.observer.observe(this);this.media.addEventListener('change',this.sync);document.addEventListener('visibilitychange',this.sync);this.build()}
     disconnectedCallback(){this.observer?.disconnect();this.media.removeEventListener('change',this.sync);document.removeEventListener('visibilitychange',this.sync);for(const a of this.animations)a.cancel();this.animations=[];this.field.replaceChildren()}
     attributeChangedCallback(name){if(!this.isConnected)return;if(name==='paused')this.sync();else if(name==='speed'){for(const a of this.animations)a.updatePlaybackRate(num(this,'speed',1,.2,3))}else this.build()}
@@ -34,12 +34,24 @@
         const duration=travel/velocity*1000,rotation=kind==='crystal'?random()*60:0,spin=kind==='crystal'?(random()-.5)*55:0;
         const flake=document.createElement('i');flake.className='flake '+kind;flake.style.width=flake.style.height=diameter+'px';
         if(kind==='crystal')flake.innerHTML=crystalArt;if(kind==='glint'){flake.innerHTML=glintArt;flake.style.height=diameter*1.3+'px'}
-        const keys=[];
-        for(let k=0;k<=48;k++){
-          const p=k/48,x=x0+drift*p+(Math.sin(phase+p*Math.PI*2*cycles)-Math.sin(phase))*sway;
+        const keys=[],steps=kind==='crystal'?192:48;
+        for(let k=0;k<=steps;k++){
+          const p=k/steps,x=x0+drift*p+(Math.sin(phase+p*Math.PI*2*cycles)-Math.sin(phase))*sway;
           const y=-pad+travel*p,fade=Math.min(1,p/.09,(1-p)/.13);
           const breathe=kind==='glint'?.65+.35*Math.sin(phase+p*Math.PI*6)**2:kind==='haze'||kind==='warm'?.82+.18*Math.sin(phase+p*Math.PI*2)**2:1;
-          keys.push({offset:p,transform:`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${(rotation+spin*p).toFixed(2)}deg)`,opacity:Math.max(0,fade)*alpha*breathe});
+          let transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${(rotation+spin*p).toFixed(2)}deg)`,light=1;
+          if(kind==='crystal'){
+            const t=p*duration/1000,turn=t/(11+depth*5)*Math.PI*2;
+            const yaw=phase*180/Math.PI+turn*180/Math.PI+18*Math.sin(phase+t*.6);
+            const pitch=36*Math.sin(phase+t*.53)+12*Math.sin(t*.27+phase*.7);
+            const roll=rotation+spin*p+12*Math.sin(phase+t*.64);
+            const z=-80+depth*160+36*Math.sin(phase+t*.37);
+            const flutterX=6*Math.sin(phase+turn),flutterY=3*Math.sin(phase+turn*2);
+            const facing=Math.abs(Math.cos(yaw*Math.PI/180)*Math.cos(pitch*Math.PI/180));
+            light=.65+.35*facing;
+            transform=`translate3d(${(x+flutterX).toFixed(2)}px,${(y+flutterY).toFixed(2)}px,${z.toFixed(2)}px) rotateZ(${roll.toFixed(2)}deg) rotateY(${yaw.toFixed(2)}deg) rotateX(${pitch.toFixed(2)}deg)`;
+          }
+          keys.push({offset:p,transform,opacity:Math.max(0,fade)*alpha*breathe*light});
         }
         fragment.append(flake);const animation=flake.animate(keys,{duration,iterations:Infinity,easing:'linear'});animation.currentTime=duration*((i*.61803398875+specs.findIndex(s=>s[0]===kind)*.137+.19)%1);animation.updatePlaybackRate(num(this,'speed',1,.2,3));this.animations.push(animation);
       }
