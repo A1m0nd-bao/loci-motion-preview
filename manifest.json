@@ -3533,29 +3533,6 @@
       "duration": 4,
       "firstSeenAt": "2026-06-18T18:25:41+08:00",
       "updatedAt": "2026-07-21T08:56:25.927Z"
-    },
-    {
-      "name": "SipPlay 手机输入框",
-      "fileName": "sipplay-mobile-input-bar-alpha.webm",
-      "file": "./motions/视频动效/SipPlay手机输入框/sipplay-mobile-input-bar-alpha.webm",
-      "previewFile": "./motions/视频动效/SipPlay手机输入框/sipplay-mobile-input-bar-alpha.mov.preview.mp4",
-      "kind": "video",
-      "kindLabel": "视频动效",
-      "category": "SipPlay手机输入框",
-      "interactionType": "点击 / 长按状态机",
-      "tags": [
-        "状态机",
-        "微交互",
-        "发送"
-      ],
-      "mimeType": "video/webm",
-      "width": 1280,
-      "height": 840,
-      "frameRate": 30,
-      "frames": 394,
-      "duration": 13.133,
-      "firstSeenAt": "2026-12-02T22:56:00+08:00",
-      "updatedAt": "2026-12-03T07:51:00.000Z"
     }
   ],
   "kindLabels": {

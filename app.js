@@ -5,7 +5,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261202-input-bar";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261203-mobile-input-bar";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -365,6 +365,16 @@ const publishedV2 = [
     "symbol": "✦",
     "tags": "Sipplay Plus · 碰杯弹窗 道具 数量 碰杯 弹窗",
     "published": true
+  },
+  {
+    "id": "sipplay-mobile-input-bar",
+    "name": "SipPlay 手机输入框",
+    "note": "按住说话、上滑取消、短按输入 · 加号形变 0.36 秒，波形对齐 W2-05",
+    "file": "./releases/v2/mobile-input-bar/index.html?v=mobile-input-bar-20261203",
+    "download": "./releases/v2/mobile-input-bar/index.html?v=mobile-input-bar-20261203",
+    "symbol": "▭",
+    "tags": "SipPlay 手机 输入框 按住说话 录音 波形 加号 发送 Hold to talk",
+    "published": true
   }
 ];
 const localDrafts = [];
@@ -394,7 +404,7 @@ const publishedV3 = [
 const v3Entries = [...publishedV3];
 const pageGroups = {
   "基础控件": ["plus-arrow-toggle", "like-heart", "strength-cup", "mic-keyboard-toggle", "pin-toggle-v2", "image-arrow-toggle", "billionaire-button-lite", "ice-hockey-button-lite", "lifecycle-item-counter"],
-  "消息与输入": ["voice-input-wave", "paper-plane", "invitation-code", "invitation-code-autumn", "input-bar"],
+  "消息与输入": ["voice-input-wave", "paper-plane", "invitation-code", "invitation-code-autumn", "input-bar", "mobile-input-bar"],
   "角色与引导": ["character-select", "auto-photos"],
   "奖励与活动": ["gift-pop", "relic-journey", "paid-reward", "reward-ticket", "chest-burst", "confetti-fireworks", "ticket-tear", "reward-celebration", "chest-two-state", "maple-gift-pop", "reward-ticket-pumpkin", "autumn-transparent-leaves", "ticket-tear-autumn", "gems-pack-popup", "welcome-gift-collect", "battlepass-pack-textured", "invite-ticket-v13", "gem-bonus-composite", "red-gold-chest-v3", "cheers-popup"],
 };
