@@ -25,11 +25,11 @@
     {
       "id": "sipplay-input-bar",
       "name": "聊天输入框 · 浏览与输入过渡",
-      "preview": "input-bar/index.html?v=input-bar-20261203",
-      "download": "input-bar/index.html?v=input-bar-20261203",
-      "source": "input-bar/index.html?v=input-bar-20261203",
-      "package": "input-bar/source.zip?v=input-bar-20261203",
-      "usage": "input-bar/USAGE.md?v=input-bar-20261203",
+      "preview": "input-bar/index.html?v=input-bar-20261203-1715",
+      "download": "input-bar/index.html?v=input-bar-20261203-1715",
+      "source": "input-bar/index.html?v=input-bar-20261203-1715",
+      "package": "input-bar/source.zip?v=input-bar-20261203-1715",
+      "usage": "input-bar/USAGE.md?v=input-bar-20261203-1715",
       "states": [
         "browse",
         "input",
@@ -37,8 +37,8 @@
       ],
       "duration": 0.32,
       "size": "844×68",
-      "fileSize": 630079,
-      "revision": "input-bar-20261203"
+      "fileSize": 630138,
+      "revision": "input-bar-20261203-1715"
     }
   ]
 }
