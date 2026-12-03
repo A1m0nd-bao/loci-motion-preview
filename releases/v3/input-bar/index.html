@@ -622,6 +622,40 @@
       object-fit: cover;
       object-position: center;
     }
+    .attach-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      cursor: pointer;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      appearance: none;
+      -webkit-appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .bar.has-image .attach-remove {
+      pointer-events: auto;
+    }
+    .attach-remove:focus,
+    .attach-remove:focus-visible {
+      outline: none;
+    }
+    .attach-remove svg {
+      display: block;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
     .field {
       position: absolute;
       z-index: 6;
@@ -1560,6 +1594,12 @@ button:disabled{cursor:default;opacity:.4}
 
           <div class="attach" id="attach" aria-hidden="true">
             <img src="assets/attach.png" width="100" height="133" alt="">
+            <button type="button" class="attach-remove" id="attach-remove" aria-label="删除图片">
+              <span class="browse-wash" aria-hidden="true"></span>
+              <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
+                <path d="M6 6L12 12M12 6L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
           </div>
 
           <div class="send-btn" id="send-btn">
@@ -1801,7 +1841,7 @@ button:disabled{cursor:default;opacity:.4}
     const bracketsTool = bar.querySelector("sipplay-brackets-tool");
     const imageTool = bar.querySelector("sipplay-image-tool");
     const browseButtons = [...bar.querySelectorAll(".browse-btn")];
-    const interactiveSel = "sipplay-brackets-tool, sipplay-image-tool, sipplay-paper-plane, .send-btn, .pill-hit, .pill-switch-hit, .browse-btn";
+    const interactiveSel = "sipplay-brackets-tool, sipplay-image-tool, sipplay-paper-plane, .send-btn, .pill-hit, .pill-switch-hit, .browse-btn, .attach-remove";
 
     const state = {
       progress: 0,
@@ -1995,6 +2035,15 @@ button:disabled{cursor:default;opacity:.4}
     if (sendBtn) {
       browseHighlights.push(attachBrowseHighlight(sendBtn, { targets: [sendBtn] }));
     }
+    const attachRemove = document.getElementById("attach-remove");
+    if (attachRemove) {
+      browseHighlights.push(attachBrowseHighlight(attachRemove));
+      attachRemove.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        removeImage();
+      });
+    }
     if (guideSwitchPress) {
       const guideTargets = [guideSwitchHitEl, guideQuotaHitEl].filter(Boolean);
       if (guideTargets.length) {
@@ -2060,6 +2109,8 @@ button:disabled{cursor:default;opacity:.4}
       bar.style.setProperty("--img", String(t));
       bar.classList.toggle("has-image", t > 0.5);
       bar.classList.toggle("is-rest-browse", state.progress <= 0.0005 && t <= 0.0005);
+      const attach = document.getElementById("attach");
+      if (attach) attach.setAttribute("aria-hidden", t > 0.5 ? "false" : "true");
       syncGuideAnchor();
     }
 
@@ -2197,8 +2248,8 @@ button:disabled{cursor:default;opacity:.4}
     });
 
     imageTool.addEventListener("tool-activate", () => {
-      if (state.hasImage) removeImage();
-      else attachImage();
+      if (state.hasImage) return;
+      attachImage();
     });
 
     pillHit.addEventListener("pointerdown", (e) => { e.stopPropagation(); });
@@ -3212,15 +3263,21 @@ button:disabled{cursor:default;opacity:.4}
     if (params.get("shot") === "1") {
       document.documentElement.dataset.shot = "1";
     }
-    if (seekParam != null) {
+    if (isBarOnly) {
+      // Product normal state: no guide, no 流光 on 5/5.
+      // ?guide=open is a QA-only way to preview 流光 on the pill.
+      // Anything else, including a bare default URL, stays collapsed.
+      if (guideParam === "open") guideController.setCollapsed(false);
+      else guideController.setCollapsed(true);
+    } else if (seekParam != null) {
       const ms = Number(seekParam);
       guideController.setCollapsed(false, { phase: "follow", seek: Number.isFinite(ms) ? ms : 0 });
     } else if (guideParam === "closed" || guideParam === "0") {
       // QA / selfcheck only: keep the default-collapsed path available.
       guideController.setCollapsed(true);
     } else {
-      // Default: auto-play the carousel from the switch page. Not gated on a 5/5 click.
-      // ?guide=open is the same as the default. ?switch=on is still reset by startSwitchPhase.
+      // Guide-standalone default: auto-play the carousel from the switch page.
+      // ?guide=open is the same as this default. ?switch=on is still reset by startSwitchPhase.
       guideController.setCollapsed(false);
     }
 

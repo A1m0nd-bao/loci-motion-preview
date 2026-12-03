@@ -115,16 +115,19 @@ expectNumber({ kind: "lottie", category: "未分类", file: darkFile, fileName: 
 expectNumber({ kind: "web", webRelease: "v1", id: "sipplay-image-sip-loading", file: "./web-components/preview.html?id=sipplay-image-sip-loading" }, "W1-02");
 expectNumber({ id: "sipplay-plus-arrow-toggle", kind: "web-page", webRelease: "v2", file: "./releases/v2/plus-arrow/index.html" }, "W2-01");
 expectNumber({ id: "sipplay-auto-photos", kind: "web-page", webRelease: "v3", file: "./releases/v3/auto-photos/index.html?v=20261126-copy" }, "W3-01");
-expectNumber({ id: "sipplay-input-bar", kind: "web-page", webRelease: "v3", file: "./releases/v3/input-bar/index.html?v=input-bar-20261203-1715" }, "W3-02");
+expectNumber({ id: "sipplay-input-bar", kind: "web-page", webRelease: "v3", file: "./releases/v3/input-bar/index.html?v=input-bar-20261203-1938" }, "W3-02");
 assert.equal(catalog.entries.find((entry) => entry.number === "W2-37").status, "已下线");
 assert.equal(pages.some((page) => page.id === "sipplay-input-bar" && page.file.includes("/releases/v2/")), false);
 assert.equal(pages.some((page) => page.id === "sipplay-input-bar" && page.file.includes("/releases/v3/input-bar/")), true);
 const sourceZip = readFileSync(new URL("releases/v3/input-bar/source.zip", root));
-assert.equal(sourceZip.length, 630138);
-assert.equal(createHash("sha256").update(sourceZip).digest("hex"), "82c6c2a60dc31ec732b155093baf14e3c600a2d7d159f9950b287eb3db7b53ed");
+assert.equal(sourceZip.length, 630952);
+assert.equal(createHash("sha256").update(sourceZip).digest("hex"), "dd57e802e78ad20b96534df877e23ff0af3d29c19162f3357547e63c8857ab37");
+const usage = readFileSync(new URL("releases/v3/input-bar/USAGE.md", root));
+assert.equal(usage.length, 5044);
+assert.equal(createHash("sha256").update(usage).digest("hex"), "b90381c6fa8e9e02fa69e82ebf298836dff78eb58c330e44faf4ba98d063618a");
 for (const [name, size, digest] of [
-  ["index.html", 410335, "f9bbb2ea2119fdfe1748e0eac2003e1d43eff4c4d0028836db00b08f1f1936e3"],
-  ["guide-standalone.html", 410328, "878cbd93e6089cacb8d4c14bd475e8c44275d28d3abbd6982ed3bea6f7b81595"],
+  ["index.html", 412295, "c8bbc107597ff036eb0b21b67d0c67339f0b0b4319ef20171df71da0cbd8498b"],
+  ["guide-standalone.html", 412288, "ce40bcd538a8c7037eac38b0954ac6640c6cb85d62a6988f9f23aabc25ba9c4c"],
 ]) {
   const html = readFileSync(new URL(`releases/v3/input-bar/${name}`, root));
   assert.equal(html.length, size, name);
@@ -148,13 +151,13 @@ const v3Release = JSON.parse(read("releases/v3/release.json"));
 assert.equal(v3Release.components[0].id, "sipplay-auto-photos");
 assert.equal(v3Release.components[0].preview, "auto-photos/index.html?v=20261126-copy");
 assert.equal(v3Release.components[1].id, "sipplay-input-bar");
-assert.equal(v3Release.components[1].preview, "input-bar/index.html?v=input-bar-20261203-1715");
-assert.equal(v3Release.components[1].download, "input-bar/index.html?v=input-bar-20261203-1715");
-assert.equal(v3Release.components[1].source, "input-bar/index.html?v=input-bar-20261203-1715");
-assert.equal(v3Release.components[1].package, "input-bar/source.zip?v=input-bar-20261203-1715");
-assert.equal(v3Release.components[1].usage, "input-bar/USAGE.md?v=input-bar-20261203-1715");
-assert.equal(v3Release.components[1].revision, "input-bar-20261203-1715");
-assert.equal(v3Release.components[1].fileSize, 630138);
+assert.equal(v3Release.components[1].preview, "input-bar/index.html?v=input-bar-20261203-1938");
+assert.equal(v3Release.components[1].download, "input-bar/index.html?v=input-bar-20261203-1938");
+assert.equal(v3Release.components[1].source, "input-bar/index.html?v=input-bar-20261203-1938");
+assert.equal(v3Release.components[1].package, "input-bar/source.zip?v=input-bar-20261203-1938");
+assert.equal(v3Release.components[1].usage, "input-bar/USAGE.md?v=input-bar-20261203-1938");
+assert.equal(v3Release.components[1].revision, "input-bar-20261203-1938");
+assert.equal(v3Release.components[1].fileSize, 630952);
 assert.equal(v3Release.handoff, undefined);
 const reference = manifest.items.find((item) => item.fileName === "01_Coupon_Reveal.lottie");
 expectNumber(reference, "R-01");
