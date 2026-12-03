@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-02",
+  "version": "2026-12-03",
   "source": "Frozen numbers from /workspace/motion-index-20261201 plus new prefixes for previously unnumbered entries.",
   "rules": [
     "Numbers are frozen. Never renumber. Never reuse a number.",
@@ -14,7 +14,7 @@
     "W2": "W2-39",
     "W3": "W3-07",
     "L1": "L1-20",
-    "L2": "L2-59",
+    "L2": "L2-61",
     "LP": "LP-25",
     "R": "R-38",
     "V": "V-17",
@@ -26,7 +26,7 @@
     "G": 6,
     "L1": 19,
     "L1 (alias)": 1,
-    "L2": 58,
+    "L2": 60,
     "LP": 24,
     "M": 6,
     "P": 3,
@@ -3116,6 +3116,32 @@
       "file": "./motion/preview.html?id=motion-js-scroll",
       "notes": "站点 Motion 示例窗（#motion），无产品批次版本号，不属于 W/L/R 窗口。",
       "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "L2-59",
+      "alias_of": null,
+      "title": "圣诞礼盒 · 左开盖庆祝（单次）",
+      "id": "christmas-gift.lottie",
+      "window": "产品 Lottie（7 月后）",
+      "status": "预览稿",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/lotties/圣诞活动/christmas-gift.lottie",
+      "file": "./lotties/圣诞活动/christmas-gift.lottie；./lotties/圣诞活动/christmas-gift.json",
+      "notes": "2026-12-03，Web r7 礼盒 18° 左开盖转换。单次 1.05 秒；JSON 约 155KB，dotLottie 约 34KB。保留渐变、遮罩与庆祝；Skottie 已检查，原生端未验收。",
+      "related": "W3-05 圣诞礼盒 · 向左开盖庆祝",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "L2-60",
+      "alias_of": null,
+      "title": "圣诞礼盒 · 左开盖庆祝（循环）",
+      "id": "christmas-gift-loop.lottie",
+      "window": "产品 Lottie（7 月后）",
+      "status": "预览稿",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/lotties/圣诞活动/christmas-gift-loop.lottie",
+      "file": "./lotties/圣诞活动/christmas-gift-loop.lottie；./lotties/圣诞活动/christmas-gift-loop.json",
+      "notes": "2026-12-03，Web r7 礼盒 18° 左开盖转换。循环 2.15 秒；JSON 约 155KB，dotLottie 约 34KB。保留渐变、遮罩与庆祝；Skottie 已检查，原生端未验收。",
+      "related": "W3-05 圣诞礼盒 · 向左开盖庆祝",
       "editable_in_tuner": false
     }
   ]
