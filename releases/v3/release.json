@@ -62,11 +62,11 @@
     {
       "id": "sipplay-christmas-snow",
       "name": "圣诞飘雪 · 纯净透明叠层",
-      "preview": "christmas-snow/index.html?v=christmas-20261203-r8",
-      "download": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r8",
-      "source": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r8",
-      "package": "christmas-snow/source.zip?v=christmas-20261203-r8",
-      "usage": "christmas-snow/USAGE.txt?v=christmas-20261203-r8",
+      "preview": "christmas-snow/index.html?v=christmas-20261203-r9",
+      "download": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r9",
+      "source": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r9",
+      "package": "christmas-snow/source.zip?v=christmas-20261203-r9",
+      "usage": "christmas-snow/USAGE.txt?v=christmas-20261203-r9",
       "states": [
         "idle",
         "paused",
@@ -74,8 +74,8 @@
       ],
       "size": "随容器自适应",
       "duration": null,
-      "fileSize": 4803,
-      "revision": "christmas-20261203-r8"
+      "fileSize": 5025,
+      "revision": "christmas-20261203-r9"
     },
     {
       "id": "sipplay-christmas-gift",

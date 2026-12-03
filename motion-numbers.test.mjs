@@ -275,7 +275,7 @@ function slice(source, start, end) {
 
 console.log(`motion numbers: ${catalog.entries.length} entries, ${manifest.items.length} manifest items, ${l1.items.length} L1 segments, ${webIds.length + pages.length + motionIds.length} interactive ids`);
 
-expectNumber({ id: "sipplay-christmas-snow", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-snow/index.html?v=christmas-20261203-r8" }, "W3-04");
+expectNumber({ id: "sipplay-christmas-snow", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-snow/index.html?v=christmas-20261203-r9" }, "W3-04");
 
 expectNumber({ id: "sipplay-christmas-gift", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-gift/index.html?v=christmas-20261203-r7" }, "W3-05");
 
