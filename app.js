@@ -365,16 +365,6 @@ const publishedV2 = [
     "symbol": "✦",
     "tags": "Sipplay Plus · 碰杯弹窗 道具 数量 碰杯 弹窗",
     "published": true
-  },
-  {
-    "id": "sipplay-input-bar",
-    "name": "聊天输入框 · 浏览与输入过渡",
-    "note": "聊天输入框单独一页，浏览与输入 0.32 秒过渡；引导在 guide-standalone.html，两页不叠在一起。按下有反馈。",
-    "file": "./releases/v2/input-bar/index.html?v=input-bar-v23-20261202",
-    "download": "./releases/v2/input-bar/index.html?v=input-bar-v23-20261202",
-    "symbol": "⌨",
-    "tags": "聊天 输入框 浏览 输入 过渡 按下 流光 引导 input bar",
-    "published": true
   }
 ];
 const localDrafts = [];
@@ -388,6 +378,16 @@ const publishedV3 = [
     "download": "./releases/v3/auto-photos/auto-photos.html?v=20261126-copy",
     "symbol": "✦",
     "tags": "auto photos 主动 收图 照片 引导 开关 引导重构",
+    "published": true
+  },
+  {
+    "id": "sipplay-input-bar",
+    "name": "聊天输入框 · 浏览与输入过渡",
+    "note": "聊天输入框单独一页，浏览与输入 0.32 秒过渡；引导在 guide-standalone.html，两页不叠在一起。按下有反馈。",
+    "file": "./releases/v3/input-bar/index.html?v=input-bar-20261203",
+    "download": "./releases/v3/input-bar/index.html?v=input-bar-20261203",
+    "symbol": "⌨",
+    "tags": "聊天 输入框 浏览 输入 过渡 按下 流光 引导 input bar",
     "published": true
   }
 ];
@@ -2396,7 +2396,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=input-bar-v23-20261202`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=20261203-v3-input-bar`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

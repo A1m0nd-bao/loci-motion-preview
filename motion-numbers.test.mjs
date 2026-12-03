@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { classifyEntryQuery, createMotionIndex, entryMatchesQuery, extractCatalogPaths, libraryHrefForEntry, normalizeMotionNumber, normalizePath, searchResultPlan, seriesKey } from "./motion-numbers.js";
 
@@ -17,12 +18,16 @@ const index = createMotionIndex(catalog);
 
 const counts = {};
 for (const entry of catalog.entries) counts[seriesKey(entry)] = (counts[seriesKey(entry)] || 0) + 1;
-assert.equal(catalog.entries.length, 231);
-assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 230);
-assert.deepEqual(counts, { W1: 23, W2: 37, W3: 1, L1: 20, LP: 24, L2: 58, R: 37, V: 16, G: 6, M: 6, P: 3 });
+assert.equal(catalog.entries.length, 232);
+assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 231);
+assert.deepEqual(counts, { W1: 23, W2: 37, W3: 2, L1: 20, LP: 24, L2: 58, R: 37, V: 16, G: 6, M: 6, P: 3 });
+assert.equal(catalog.next_free.W2, "W2-38");
+assert.equal(catalog.next_free.W3, "W3-03");
+assert.equal(catalog.counts.W2, 37);
+assert.equal(catalog.counts.W3, 2);
 assert.deepEqual(
   catalog.entries.filter((entry) => entry.status === "已下线").map((entry) => entry.number).sort(),
-  ["L2-57", "W2-35", "W2-36"],
+  ["L2-57", "W2-35", "W2-36", "W2-37"],
 );
 const alias = catalog.entries.filter((entry) => entry.alias_of);
 assert.equal(alias.length, 1);
@@ -110,6 +115,42 @@ expectNumber({ kind: "lottie", category: "未分类", file: darkFile, fileName: 
 expectNumber({ kind: "web", webRelease: "v1", id: "sipplay-image-sip-loading", file: "./web-components/preview.html?id=sipplay-image-sip-loading" }, "W1-02");
 expectNumber({ id: "sipplay-plus-arrow-toggle", kind: "web-page", webRelease: "v2", file: "./releases/v2/plus-arrow/index.html" }, "W2-01");
 expectNumber({ id: "sipplay-auto-photos", kind: "web-page", webRelease: "v3", file: "./releases/v3/auto-photos/index.html?v=20261126-copy" }, "W3-01");
+expectNumber({ id: "sipplay-input-bar", kind: "web-page", webRelease: "v3", file: "./releases/v3/input-bar/index.html?v=input-bar-20261203" }, "W3-02");
+assert.equal(catalog.entries.find((entry) => entry.number === "W2-37").status, "已下线");
+assert.equal(pages.some((page) => page.id === "sipplay-input-bar" && page.file.includes("/releases/v2/")), false);
+assert.equal(pages.some((page) => page.id === "sipplay-input-bar" && page.file.includes("/releases/v3/input-bar/")), true);
+const sourceZip = readFileSync(new URL("releases/v3/input-bar/source.zip", root));
+assert.equal(sourceZip.length, 630079);
+assert.equal(createHash("sha256").update(sourceZip).digest("hex"), "8f7f39731348a27d726fc70bfd23dd726c5b9ae63c0490b59a8a442b0e3faf1f");
+for (const [name, size, digest] of [
+  ["index.html", 410356, "43ed212ad5393d4fa85b31ad6f89a9b155c02ac70ebac35a956d61bce365c370"],
+  ["guide-standalone.html", 410349, "7105a952a77d77b50d66e8821f1cd7d05dc20c5f0f0d30abad57334934e38da0"],
+]) {
+  const html = readFileSync(new URL(`releases/v3/input-bar/${name}`, root));
+  assert.equal(html.length, size, name);
+  assert.equal(createHash("sha256").update(html).digest("hex"), digest, name);
+  const text = html.toString("utf8");
+  for (const banned of ["pill-press-switch", "pill-press-quota", "guide-quota-press", "clip-guide-switch-press-left", "clip-guide-switch-press-right", "clip-path: inset(0 30px 0 0)", "clip-path: inset(0 0 0 33px)"]) {
+    assert.equal(text.includes(banned), false, `${name} still has ${banned}`);
+  }
+}
+assert.equal(existsSync(new URL("releases/v2/input-bar/index.html", root)), false);
+const v2Release = JSON.parse(read("releases/v2/release.json"));
+assert.equal(v2Release.catalogRevision, "cheers-3900-20261126");
+assert.equal(v2Release.handoff.file, "sipplay-motion-v2.zip");
+assert.equal(v2Release.handoff.date, "2026-11-25");
+assert.equal(v2Release.handoff.webComponents, 34);
+assert.equal(v2Release.handoff.size, 24348906);
+assert.equal(v2Release.handoff.sha256, "be8071db3cf252cf293c671e8bf51cc54bfe605a422c1cd37298feda1b78d8fa");
+assert.equal(v2Release.handoff.downloadUrl, "https://github.com/A1m0nd-bao/loci-motion-preview/releases/download/motion-v2-20261125/sipplay-motion-v2.zip");
+assert.equal(v2Release.components.some((item) => item.id === "sipplay-input-bar"), false);
+const v3Release = JSON.parse(read("releases/v3/release.json"));
+assert.equal(v3Release.components[0].id, "sipplay-auto-photos");
+assert.equal(v3Release.components[0].preview, "auto-photos/index.html?v=20261126-copy");
+assert.equal(v3Release.components[1].id, "sipplay-input-bar");
+assert.equal(v3Release.components[1].preview, "input-bar/index.html?v=input-bar-20261203");
+assert.equal(v3Release.components[1].fileSize, 630079);
+assert.equal(v3Release.handoff, undefined);
 const reference = manifest.items.find((item) => item.fileName === "01_Coupon_Reveal.lottie");
 expectNumber(reference, "R-01");
 const inputBar = manifest.items.find((item) => String(item.file || "").endsWith("sipplay-mobile-input-bar-alpha.webm"));

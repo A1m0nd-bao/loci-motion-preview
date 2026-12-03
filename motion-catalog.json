@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-38",
-    "W3": "W3-02",
+    "W3": "W3-03",
     "L1": "L1-20",
     "L2": "L2-59",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 37,
-    "W3": 1
+    "W3": 2
   },
   "entries": [
     {
@@ -810,12 +810,12 @@
       "title": "聊天输入框 · 浏览与输入过渡",
       "id": "sipplay-input-bar",
       "window": "Web v2",
-      "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v2/input-bar/index.html?v=input-bar-v23-20261202",
-      "file": "./releases/v2/input-bar/index.html?v=input-bar-v23-20261202；./releases/v2/input-bar/guide-standalone.html?v=input-bar-v23-20261202；./releases/v2/input-bar/USAGE.md?v=input-bar-v23-20261202；./releases/v2/input-bar/source.zip?v=input-bar-v23-20261202",
-      "notes": "v2 已上线（release.json 日期 2026-11-25）；聊天输入框单独一页，浏览与输入 0.32 秒过渡。Auto Photos 引导在 guide-standalone.html，自动轮播，手在开关右下角。两页不叠在一起。产品按钮按下有 wash + edge 反馈。源码包 630199 字节。catalogRevision input-bar-v23-20261202；已发布总交付包仍为 2026-11-25 冻结快照。独立于 W3-01。",
-      "related": "W3-01 Auto Photos · 主动收图引导",
-      "editable_in_tuner": true
+      "status": "已下线",
+      "preview_url": "",
+      "file": "./releases/v2/input-bar/index.html（现网 404）；./releases/v2/input-bar/guide-standalone.html（现网 404）；./releases/v2/input-bar/USAGE.md（现网 404）；./releases/v2/input-bar/source.zip（现网 404）",
+      "notes": "2026-12-03 从 v2 目录移出，改在 W3-02 独立交付。编号保留，不复用。旧 v2 预览、引导页、USAGE 与 source.zip 现网均为 404。",
+      "related": "W3-02 聊天输入框 · 浏览与输入过渡",
+      "editable_in_tuner": false
     },
     {
       "number": "W3-01",
@@ -828,6 +828,19 @@
       "file": "./releases/v3/auto-photos/auto-photos.html?v=20261126-copy；./releases/v3/auto-photos/USAGE.md",
       "notes": "v3 已上线（批次开放中，尚未生成研发总交付包；release.json 日期 2026-11-26）；引导重构 · 窗口保持显示，引导约 5.6 秒后停在末帧；重播只刷新内容。流光与实际开关独立，支持暂停、重播和变速。；尺寸 313×240，时长 5.6 秒；USAGE 写未验收原生 App / 真机 WebView",
       "related": "",
+      "editable_in_tuner": true
+    },
+    {
+      "number": "W3-02",
+      "alias_of": null,
+      "title": "聊天输入框 · 浏览与输入过渡",
+      "id": "sipplay-input-bar",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/input-bar/index.html?v=input-bar-20261203",
+      "file": "./releases/v3/input-bar/index.html?v=input-bar-20261203；./releases/v3/input-bar/guide-standalone.html?v=input-bar-20261203；./releases/v3/input-bar/USAGE.md?v=input-bar-20261203；./releases/v3/input-bar/source.zip?v=input-bar-20261203",
+      "notes": "v3 已上线（批次开放中，尚未生成研发总交付包）；聊天输入框单独一页，浏览与输入 0.32 秒过渡。Auto Photos 引导在 guide-standalone.html，自动轮播，手在开关右下角。两页不叠在一起。产品按钮按下有 wash + edge 反馈。源码包 630079 字节。自 W2-37 移入；W2-37 已下线且不复用。独立于 W3-01。",
+      "related": "W2-37 聊天输入框 · 浏览与输入过渡（已下线）；W3-01 Auto Photos · 主动收图引导",
       "editable_in_tuner": true
     },
     {
