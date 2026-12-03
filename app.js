@@ -425,9 +425,9 @@ const publishedV3 = [
   {
     "id": "sipplay-christmas-ticket",
     "name": "圣诞活动按钮 · Invite & Rewards",
-    "note": "红黄柔光团旋转搅动，底部横光收弱；丝带表面流光保留，悬停或点击礼盒向左打开。",
-    "file": "./releases/v3/christmas-ticket/index.html?v=christmas-20261203-r5",
-    "download": "./releases/v3/christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r5",
+    "note": "红黄柔光团旋转搅动，黄色稍收、红色更多；保留丝带表面流光与向左小幅开盖。",
+    "file": "./releases/v3/christmas-ticket/index.html?v=christmas-20261203-r6",
+    "download": "./releases/v3/christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r6",
     "symbol": "✦",
     "tags": "按钮 邀请 奖励 圣诞 christmas invite rewards 流光 礼盒 丝带 搅动 柔光",
     "category": "奖励与活动",
@@ -2440,7 +2440,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261203-r5`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261203-r6`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }
