@@ -69,6 +69,8 @@
 
       --hold-delay-ms: 160;              /* [tunable] 短按 / 长按分界，仅 JS 读取同名常量 */
       --cancel-threshold-px: 56;         /* [tunable] 上滑取消阈值，仅 JS 读取同名常量 */
+      --keyboard-toggle-ms: 420ms;       /* [tunable] 麦克风 ↔ 键盘，对齐 W2-04 0.42s */
+      --keyboard-toggle-ease: cubic-bezier(0.4, 0, 0.2, 1); /* [tunable] W2-04 */
     }
 
     * { box-sizing: border-box; }
@@ -608,8 +610,8 @@
         <button type="button" data-qa="filled" aria-pressed="false">Filled</button>
         <button type="button" data-qa="reduced" aria-pressed="false" title="仅用于桌面验收，强制 prefers-reduced-motion">Reduced</button>
       </div>
-      <div class="hint">按住 “Hold to talk” 录音，原位置松开发送，上滑超过阈值松开取消；短按进入输入。输入后加号变为发送，发出后留在空输入。麦克风回到默认语音态，不会开始录音。</div>
-      <div class="tokens">hold delay 160ms · cancel threshold 56px · bottom inset 34px · expand 300ms / collapse 240ms · stagger 50ms · plus morph 360ms · press wash 0.22</div>
+      <div class="hint">按住 “Hold to talk” 录音，原位置松开发送，上滑超过阈值松开取消；短按进入输入。空输入时加号变为灰色不可发送箭头，麦克风同时变为键盘；点键盘会先播放切回麦克风，再收回到语音态，不会开始录音。有字后箭头变为可发送；发出后留在空输入，键盘图标保持。</div>
+      <div class="tokens">hold delay 160ms · cancel threshold 56px · bottom inset 34px · expand 300ms / collapse 240ms · stagger 50ms · plus morph 360ms · keyboard toggle 420ms · press wash 0.22</div>
     </aside>
 
     <div class="phone" id="phone" data-testid="phone-well">
@@ -667,11 +669,20 @@
               <span class="chip-label">Mojito</span>
             </button>
 
-            <button type="button" class="icon-btn mic-btn" id="micBtn" aria-label="Voice">
+            <button type="button" class="icon-btn mic-btn" id="micBtn" aria-label="Voice" aria-pressed="false">
               <span class="btn-blur"></span>
               <span class="btn-fill"></span>
-              <svg viewBox="0 0 30 30" fill="none" aria-hidden="true">
-                <path fill="#fff" d="M19.349 16.8027C19.518 16.4864 19.912 16.3669 20.229 16.5361C20.545 16.7056 20.664 17.0996 20.495 17.416C19.363 19.5291 17.371 20.6811 15.299 20.8809V22.3828C15.299 22.7418 15.007 23.0332 14.648 23.0332C14.289 23.0332 13.998 22.7418 13.998 22.3828V20.8809C11.926 20.6811 9.934 19.5291 8.802 17.416C8.633 17.0996 8.752 16.7056 9.068 16.5361C9.385 16.3669 9.779 16.4864 9.948 16.8027C11.959 20.5548 17.338 20.5548 19.349 16.8027ZM14.648 7.2656C16.784 7.2656 18.516 8.997 18.516 11.1328V14.6484C18.516 16.7842 16.784 18.5156 14.648 18.5156C12.513 18.5156 10.781 16.7842 10.781 14.6484V11.1328C10.781 8.997 12.513 7.2656 14.648 7.2656ZM14.648 8.5654C13.231 8.5654 12.081 9.715 12.081 11.1328V14.6484C12.081 16.0663 13.231 17.2158 14.648 17.2158C16.066 17.2158 17.216 16.0663 17.216 14.6484V11.1328C17.216 9.715 16.066 8.5654 14.648 8.5654Z"/>
+              <svg class="mic-glyph" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                <g fill="currentColor">
+                  <path class="capsule" fill-rule="evenodd" d="M14.6484 7.26562C16.7841 7.26577 18.5156 8.99712 18.5156 11.1328V14.6484C18.5156 16.7841 16.7841 18.5155 14.6484 18.5156C12.5126 18.5156 10.7812 16.7842 10.7812 14.6484V11.1328C10.7812 8.99702 12.5126 7.26562 14.6484 7.26562ZM14.6484 8.56543C13.2306 8.56543 12.0811 9.71499 12.0811 11.1328V14.6484C12.0811 16.0663 13.2306 17.2158 14.6484 17.2158C16.0661 17.2157 17.2158 16.0662 17.2158 14.6484V11.1328C17.2158 9.71509 16.0661 8.56558 14.6484 8.56543Z"/>
+                  <path class="cradle" d="M19.3486 16.8027C19.5181 16.4865 19.9122 16.3669 20.2285 16.5361C20.5446 16.7056 20.6642 17.0997 20.4951 17.416C19.3632 19.529 17.3713 20.6811 15.2988 20.8809V22.3828C15.2988 22.7417 15.0073 23.0331 14.6484 23.0332C14.2895 23.0332 13.998 22.7418 13.998 22.3828V20.8809C11.9254 20.6812 9.93382 19.5291 8.80176 17.416C8.63251 17.0996 8.75204 16.7056 9.06836 16.5361C9.3847 16.3671 9.77882 16.4865 9.94824 16.8027C11.9586 20.5546 17.3383 20.5547 19.3486 16.8027Z"/>
+                  <circle class="key" r="0"/>
+                  <circle class="key" r="0"/>
+                  <circle class="key" r="0"/>
+                  <circle class="key" r="0"/>
+                  <circle class="key" r="0"/>
+                  <rect class="space" x="10.625" y="21.25" width="8.75" height="1.60714" rx="0.803571" opacity="0"/>
+                </g>
               </svg>
             </button>
           </div>

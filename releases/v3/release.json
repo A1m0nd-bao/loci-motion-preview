@@ -43,11 +43,11 @@
     {
       "id": "sipplay-mobile-input-bar",
       "name": "SipPlay 手机输入框",
-      "preview": "mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203",
-      "download": "mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203",
-      "source": "mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203",
-      "package": "mobile-input-bar/source.zip?v=mobile-input-bar-w3-20261203",
-      "usage": "mobile-input-bar/USAGE.md?v=mobile-input-bar-w3-20261203",
+      "preview": "mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-1950",
+      "download": "mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-1950",
+      "source": "mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-1950",
+      "package": "mobile-input-bar/source.zip?v=mobile-input-bar-w3-20261203-1950",
+      "usage": "mobile-input-bar/USAGE.md?v=mobile-input-bar-w3-20261203-1950",
       "states": [
         "idle",
         "record",
@@ -56,8 +56,8 @@
       ],
       "size": "343×102",
       "duration": 0.36,
-      "fileSize": 64475,
-      "revision": "mobile-input-bar-w3-20261203"
+      "fileSize": 66525,
+      "revision": "mobile-input-bar-w3-20261203-1950"
     },
     {
       "id": "sipplay-christmas-snow",
