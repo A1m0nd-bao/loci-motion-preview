@@ -250,7 +250,7 @@ export function fitWebFrame(frame, host, { scene, detail = false, fluid = false,
   };
 
   const onLoad = () => {
-    if (!frame.getAttribute("src") || frame.src === "about:blank") return;
+    if (!frame.hasAttribute("srcdoc") && (!frame.getAttribute("src") || frame.src === "about:blank")) return;
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(settle);
   };

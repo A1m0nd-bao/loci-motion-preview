@@ -922,6 +922,15 @@
       gap: 0;
     }
     .stage { overflow: visible; }
+    html.bar-only body, html.bar-only .page { height:auto; min-height:0; }
+    html.bar-only .review { flex-wrap:wrap; align-items:flex-start; }
+    html.bar-only .review p { flex:1 1 280px; min-width:0; }
+    html.bar-only .review-actions { flex:1 1 280px; min-width:0; justify-content:flex-start; }
+    html.bar-only .review-quota { flex-wrap:wrap; margin-left:0; }
+    html.bar-only .dock { flex:none; padding:28px 16px; justify-content:center; }
+    html.bar-only .preview-frame { transform:none; }
+    html.bar-only .stage { position:absolute; left:0; top:0; transform-origin:top left; }
+    @media(max-width:480px){html.bar-only .review{padding:14px 16px 0;gap:10px}html.bar-only .review-actions{gap:6px}html.bar-only .review button{min-height:32px;padding:6px 9px}}
   </style>
   <script>
     (function () {
@@ -2415,8 +2424,17 @@ button:disabled{cursor:default;opacity:.4}
 
     function fit() {
       const vw = window.innerWidth;
-      const fitScale = Math.min(1, (vw - 48) / 844);
+      const barOnly = document.documentElement.classList.contains("bar-only");
+      const fitScale = Math.min(1, (vw - (barOnly ? 32 : 48)) / 844);
       const s = fitScale * state.scale;
+      if (barOnly && previewFrame) {
+        previewFrame.style.width = (844 * s) + 'px';
+        previewFrame.style.height = (250 * s) + 'px';
+        previewFrame.style.transform = 'none';
+        stage.style.transform = `scale(${s})`;
+        syncGuideAnchor();
+        return;
+      }
       const target = previewFrame || stage;
       if (target) target.style.transform = (s === 1) ? "none" : ("scale(" + s + ")");
       syncGuideAnchor();

@@ -1,3 +1,4 @@
+import { createPageController } from './page-controller.js?v=quiet-fit-20261203';
 import { motionMotions } from "./motion/catalog.js?v=20261029-release-v1";
 import { renderFamilyPanel } from "./lottie-families.js?v=20261030-isolated";
 import { setupConvertedWindow, showConvertedEntry } from "./motion-lottie-window.js?v=20261201-quiet";
@@ -5,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=20261203-mobile-input-bar";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=quiet-fit-20261203";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -384,8 +385,8 @@ const publishedV3 = [
     "id": "sipplay-input-bar",
     "name": "聊天输入框 · 浏览与输入过渡",
     "note": "聊天输入框单独一页，浏览与输入 0.32 秒过渡；引导在 guide-standalone.html，两页不叠在一起。按下有反馈。",
-    "file": "./releases/v3/input-bar/index.html?v=input-bar-20261203-1938",
-    "download": "./releases/v3/input-bar/index.html?v=input-bar-20261203-1938",
+    "file": "./releases/v3/input-bar/index.html?v=input-bar-fit-20261203",
+    "download": "./releases/v3/input-bar/index.html?v=input-bar-fit-20261203",
     "symbol": "⌨",
     "tags": "聊天 输入框 浏览 输入 过渡 按下 流光 引导 input bar",
     "published": true
@@ -1508,7 +1509,7 @@ function createPagePreview(host, motion, options = {}) {
 
 function createMediaController(host, motion, options = {}) {
   host.replaceChildren();
-  if (motion.kind === "web-page") return createPagePreview(host, motion, options);
+  if (motion.kind === "web-page") return createPageController(host, motion, options);
   if (isInteractiveKind(motion.kind)) return createWebController(host, motion, options);
   if (motion.kind === "lottie") return createLottieController(host, motion, options);
   if (motion.kind === "gif") return createImageController(host, motion);

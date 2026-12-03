@@ -2668,6 +2668,18 @@ code {
   }
 }
 
+.is-web-detail .detail-preview:has(> .is-composer-preview) {
+  flex: none;
+  height: 360px;
+  min-height: 0;
+}
+
+@media (max-width: 760px) {
+  .is-web-detail .detail-preview:has(> .is-composer-preview) {
+    height: 320px;
+  }
+}
+
 .topbar-tools {
   display: flex;
   align-items: center;

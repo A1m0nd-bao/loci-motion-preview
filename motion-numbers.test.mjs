@@ -120,13 +120,13 @@ assert.equal(catalog.entries.find((entry) => entry.number === "W2-37").status, "
 assert.equal(pages.some((page) => page.id === "sipplay-input-bar" && page.file.includes("/releases/v2/")), false);
 assert.equal(pages.some((page) => page.id === "sipplay-input-bar" && page.file.includes("/releases/v3/input-bar/")), true);
 const sourceZip = readFileSync(new URL("releases/v3/input-bar/source.zip", root));
-assert.equal(sourceZip.length, 630952);
-assert.equal(createHash("sha256").update(sourceZip).digest("hex"), "dd57e802e78ad20b96534df877e23ff0af3d29c19162f3357547e63c8857ab37");
+assert.equal(sourceZip.length, 627861);
+assert.equal(createHash("sha256").update(sourceZip).digest("hex"), "aaf308b01c615d1b7d1740812c55687f793490fc8709467f4c3be8cd1a443d4a");
 const usage = readFileSync(new URL("releases/v3/input-bar/USAGE.md", root));
-assert.equal(usage.length, 5044);
-assert.equal(createHash("sha256").update(usage).digest("hex"), "b90381c6fa8e9e02fa69e82ebf298836dff78eb58c330e44faf4ba98d063618a");
+assert.equal(usage.length, 5697);
+assert.equal(createHash("sha256").update(usage).digest("hex"), "e504e48f447adf9cc77e6153efd4bf2de82df72934b71e01d01917129851c46b");
 for (const [name, size, digest] of [
-  ["index.html", 412295, "c8bbc107597ff036eb0b21b67d0c67339f0b0b4319ef20171df71da0cbd8498b"],
+  ["index.html", 413453, "aa0a6e30c6b09f6dd9c5bc9c151654e1fc08037f77008ab93eb1a31d2b016541"],
   ["guide-standalone.html", 412288, "ce40bcd538a8c7037eac38b0954ac6640c6cb85d62a6988f9f23aabc25ba9c4c"],
 ]) {
   const html = readFileSync(new URL(`releases/v3/input-bar/${name}`, root));
@@ -151,13 +151,13 @@ const v3Release = JSON.parse(read("releases/v3/release.json"));
 assert.equal(v3Release.components[0].id, "sipplay-auto-photos");
 assert.equal(v3Release.components[0].preview, "auto-photos/index.html?v=20261126-copy");
 assert.equal(v3Release.components[1].id, "sipplay-input-bar");
-assert.equal(v3Release.components[1].preview, "input-bar/index.html?v=input-bar-20261203-1938");
-assert.equal(v3Release.components[1].download, "input-bar/index.html?v=input-bar-20261203-1938");
-assert.equal(v3Release.components[1].source, "input-bar/index.html?v=input-bar-20261203-1938");
-assert.equal(v3Release.components[1].package, "input-bar/source.zip?v=input-bar-20261203-1938");
-assert.equal(v3Release.components[1].usage, "input-bar/USAGE.md?v=input-bar-20261203-1938");
-assert.equal(v3Release.components[1].revision, "input-bar-20261203-1938");
-assert.equal(v3Release.components[1].fileSize, 630952);
+assert.equal(v3Release.components[1].preview, "input-bar/index.html?v=input-bar-fit-20261203");
+assert.equal(v3Release.components[1].download, "input-bar/index.html?v=input-bar-fit-20261203");
+assert.equal(v3Release.components[1].source, "input-bar/index.html?v=input-bar-fit-20261203");
+assert.equal(v3Release.components[1].package, "input-bar/source.zip?v=input-bar-fit-20261203");
+assert.equal(v3Release.components[1].usage, "input-bar/USAGE.md?v=input-bar-fit-20261203");
+assert.equal(v3Release.components[1].revision, "input-bar-fit-20261203");
+assert.equal(v3Release.components[1].fileSize, 627861);
 assert.equal(v3Release.handoff, undefined);
 const reference = manifest.items.find((item) => item.fileName === "01_Coupon_Reveal.lottie");
 expectNumber(reference, "R-01");
