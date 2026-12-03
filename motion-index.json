@@ -902,9 +902,9 @@
       "id": "sipplay-christmas-ticket",
       "window": "Web v3",
       "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-ticket/index.html?v=christmas-20261203-r4",
-      "file": "./releases/v3/christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r4；./releases/v3/christmas-ticket/USAGE.txt?v=christmas-20261203-r4",
-      "notes": "Web v3 当前调整版（2026-12-03 r4），未冻结 App 交付。强红黄金色流光、丝带表面流光；常态保留完整带面，悬停或点击礼盒向左打开。",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-ticket/index.html?v=christmas-20261203-r5",
+      "file": "./releases/v3/christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r5；./releases/v3/christmas-ticket/USAGE.txt?v=christmas-20261203-r5",
+      "notes": "Web v3 当前调整版（2026-12-03 r5），未冻结 App 交付。红黄柔光团旋转搅动，底部横光收弱；丝带表面流光保留，悬停或点击礼盒向左打开。",
       "related": "",
       "editable_in_tuner": false
     },

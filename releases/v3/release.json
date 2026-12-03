@@ -100,11 +100,11 @@
     {
       "id": "sipplay-christmas-ticket",
       "name": "圣诞活动按钮 · Invite & Rewards",
-      "preview": "christmas-ticket/index.html?v=christmas-20261203-r4",
-      "download": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r4",
-      "source": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r4",
-      "package": "christmas-ticket/source.zip?v=christmas-20261203-r4",
-      "usage": "christmas-ticket/USAGE.txt?v=christmas-20261203-r4",
+      "preview": "christmas-ticket/index.html?v=christmas-20261203-r5",
+      "download": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r5",
+      "source": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r5",
+      "package": "christmas-ticket/source.zip?v=christmas-20261203-r5",
+      "usage": "christmas-ticket/USAGE.txt?v=christmas-20261203-r5",
       "states": [
         "idle",
         "opening-left",
@@ -114,8 +114,8 @@
       ],
       "size": "167×40.46",
       "duration": 1.36,
-      "fileSize": 163904,
-      "revision": "christmas-20261203-r4"
+      "fileSize": 166030,
+      "revision": "christmas-20261203-r5"
     }
   ],
   "updated": "2026-12-03"
