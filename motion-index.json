@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-03",
+    "W3": "W3-04",
     "L1": "L1-20",
     "L2": "L2-59",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 2
+    "W3": 3
   },
   "entries": [
     {
@@ -823,12 +823,12 @@
       "title": "SipPlay 手机输入框",
       "id": "sipplay-mobile-input-bar",
       "window": "Web v2",
-      "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v2/mobile-input-bar/index.html?v=mobile-input-bar-20261203",
-      "file": "./releases/v2/mobile-input-bar/index.html?v=mobile-input-bar-20261203；./releases/v2/mobile-input-bar/USAGE.md?v=mobile-input-bar-20261203；./releases/v2/mobile-input-bar/source.zip?v=mobile-input-bar-20261203",
-      "notes": "v2 已上线；SipPlay 手机输入框，按住说话、上滑取消、短按输入，加号形变对齐 W2-01，波形对齐 W2-05。自 V-16 视频条目改以 Web 组件交付；V-16 已下线且不复用。本地 Motion 11.18.0，file:// 可运行。源码包 64475 字节。",
-      "related": "V-16 SipPlay 手机输入框（已下线）；W2-01 加号与发送箭头 · 三态切换；W2-05 语音正在输入",
-      "editable_in_tuner": true
+      "status": "已下线",
+      "preview_url": "",
+      "file": "./releases/v2/mobile-input-bar/index.html（现网 404）；./releases/v2/mobile-input-bar/USAGE.md（现网 404）；./releases/v2/mobile-input-bar/source.zip（现网 404）",
+      "notes": "2026-12-03 从 v2 目录移出，改在 W3-03 独立交付。编号保留，不复用。旧 v2 预览、USAGE 与 source.zip 现网均为 404。",
+      "related": "W3-03 SipPlay 手机输入框",
+      "editable_in_tuner": false
     },
     {
       "number": "W3-01",
@@ -854,6 +854,19 @@
       "file": "./releases/v3/input-bar/index.html?v=input-bar-20261203-1715；./releases/v3/input-bar/guide-standalone.html?v=input-bar-20261203-1715；./releases/v3/input-bar/USAGE.md?v=input-bar-20261203-1715；./releases/v3/input-bar/source.zip?v=input-bar-20261203-1715",
       "notes": "v3 已上线（批次开放中，尚未生成研发总交付包）；聊天输入框单独一页，浏览与输入 0.32 秒过渡。发送后保持展开并清空文字和图片，点击外部或 Esc 才回到浏览态；发送时纸飞机飞出，发送键无白描边。Auto Photos 引导在 guide-standalone.html，自动轮播，手在开关右下角。两页不叠在一起。产品按钮按下有 wash + edge 反馈，发送键只有 wash。源码包 630138 字节。自 W2-37 移入；W2-37 已下线且不复用。独立于 W3-01。",
       "related": "W2-37 聊天输入框 · 浏览与输入过渡（已下线）；W3-01 Auto Photos · 主动收图引导",
+      "editable_in_tuner": true
+    },
+    {
+      "number": "W3-03",
+      "alias_of": null,
+      "title": "SipPlay 手机输入框",
+      "id": "sipplay-mobile-input-bar",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203",
+      "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203；./releases/v3/mobile-input-bar/USAGE.md?v=mobile-input-bar-w3-20261203；./releases/v3/mobile-input-bar/source.zip?v=mobile-input-bar-w3-20261203",
+      "notes": "v3 已上线（批次开放中，尚未生成研发总交付包）；SipPlay 手机输入框，按住说话、上滑取消、短按输入，加号形变对齐 W2-01，波形对齐 W2-05。自 W2-38 移入；W2-38 已下线且不复用。本地 Motion 11.18.0，file:// 可运行。源码包 64475 字节。独立于 W3-01、W3-02。",
+      "related": "W2-38 SipPlay 手机输入框（已下线）；V-16 SipPlay 手机输入框（已下线）；W2-01 加号与发送箭头 · 三态切换；W2-05 语音正在输入",
       "editable_in_tuner": true
     },
     {
@@ -2672,8 +2685,8 @@
       "status": "已下线",
       "preview_url": "",
       "file": "./motions/视频动效/SipPlay手机输入框/sipplay-mobile-input-bar-alpha.webm（现网已删除）；./motions/视频动效/SipPlay手机输入框/sipplay-mobile-input-bar-alpha.mov.preview.mp4（现网已删除）；./motions/视频动效/SipPlay手机输入框/sipplay-mobile-input-bar-alpha.mov（现网已删除）",
-      "notes": "2026-12-03 从视频窗口下线，改在 W2-38 以 Web 组件交付。编号保留，不复用。next_free.V 仍为 V-17。预览 H.264 mp4、VP9 alpha WebM 与 qtrle 母版均已删除。首次见于 2026-12-02。",
-      "related": "W2-38 SipPlay 手机输入框",
+      "notes": "2026-12-03 从视频窗口下线，先改在 W2-38、再迁至 W3-03 以 Web 组件交付。编号保留，不复用。next_free.V 仍为 V-17。预览 H.264 mp4、VP9 alpha WebM 与 qtrle 母版均已删除。首次见于 2026-12-02。",
+      "related": "W3-03 SipPlay 手机输入框；W2-38 SipPlay 手机输入框（已下线）",
       "editable_in_tuner": false
     },
     {
