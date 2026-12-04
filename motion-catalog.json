@@ -3147,14 +3147,14 @@
     {
       "number": "W3-07",
       "alias_of": null,
-      "title": "SipPlay Logo · 原版抖动与圣诞换装",
+      "title": "SipPlay 圣诞 Logo · 全版本合集",
       "id": "sipplay-logo-christmas",
       "window": "Web v3",
       "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/logo-christmas/reference-idle.html?v=logo-christmas-20261204-r4",
-      "file": "./releases/v3/logo-christmas/reference-idle.html?v=logo-christmas-20261204-r4；./releases/v3/logo-christmas/reference-quick.html?v=logo-christmas-20261204-r4；./releases/v3/logo-christmas/USAGE-reference.txt?v=logo-christmas-20261204-r4",
-      "notes": "Web v3 原版抖动组合（2026-12-04 r4）。复用 L2-56 第一轮色边/叠影抖动，压到0.65秒，接0.84秒圣诞换装；另附 L2-55 短促片尾组合版。",
-      "related": "L2-55 短促片尾；L2-56 原版待机抖动（取一次）",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/logo-christmas/all-versions.html?v=logo-christmas-20261204-r5",
+      "file": "./releases/v3/logo-christmas/all-versions.html?v=logo-christmas-20261204-r5；./releases/v3/logo-christmas/reference-idle.html?v=logo-christmas-20261204-r5；./releases/v3/logo-christmas/reference-quick.html?v=logo-christmas-20261204-r5；./releases/v3/logo-christmas/index.html?v=logo-christmas-20261204-r5；./releases/v3/logo-christmas/reference-transition.html?v=logo-christmas-20261204-r5；./releases/v3/logo-christmas/short.html?v=logo-christmas-20261204-r5；./releases/v3/logo-christmas/USAGE-all.txt?v=logo-christmas-20261204-r5",
+      "notes": "Web v3 全版本合集（2026-12-04 r5）。5版统一切换与下载：原版单次抖动、短促片尾、路径生长、纯换装、早期短抖试做。默认展示原版单次抖动，素材与源码已全部打包。",
+      "related": "L2-54 路径生长；L2-55 短促片尾；L2-56 原版待机抖动（取一次）",
       "editable_in_tuner": false
     }
   ]
