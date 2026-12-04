@@ -772,9 +772,9 @@
       "id": "sipplay-cheers-popup",
       "window": "Web v2",
       "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v2/cheers-popup/index.html?v=cheers-kinetic-20261203-r2",
-      "file": "./releases/v2/cheers-popup/cheers-popup.html?v=cheers-kinetic-20261203-r2；./releases/v2/cheers-popup/USAGE.md?v=cheers-kinetic-20261203-r2；./releases/v2/cheers-popup/source.zip?v=cheers-kinetic-20261203-r2",
-      "notes": "2026-12-03 动感增强版；3.9 秒碰杯循环 · 加强蓄力、碰撞回弹与错峰余振；Done / Escape 关闭，支持重播。 接触时刻 0.858 秒，短停约 31 毫秒；原素材、杯口接触姿态、434×506 舞台不变。HTML / GIF / MP4 / PNG / 单组件源码包已同步；v2 总交付包仍为 2026-11-25 冻结快照。",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v2/cheers-popup/index.html?v=cheers-backlight-20261204",
+      "file": "./releases/v2/cheers-popup/cheers-popup.html?v=cheers-backlight-20261204；./releases/v2/cheers-popup/USAGE.md?v=cheers-backlight-20261204；./releases/v2/cheers-popup/source.zip?v=cheers-backlight-20261204",
+      "notes": "2026-12-04 背景光版；3.9 秒碰杯循环 · 双手开场淡入、杯沿闪光与暖色 / 淡紫背光；Done / Escape 关闭，支持重播。 接触 0.900–0.942 秒；保留原贴图和 434×506 舞台，前臂固定，杯口实际接触。HTML / GIF / MP4 / PNG / 单组件源码包同步；v2 总交付包仍为 2026-11-25 冻结快照。",
       "related": "未编号 双杯碰杯 · 80帧轻晃版 / 重力液面版（cheers-gentle-wave-80f.json）；未编号 双杯碰杯 · 80帧轻晃版 / 重力液面版（cheers-reference-web.json）；未编号 双杯碰杯庆祝 · 原始版（new cheers.json）",
       "editable_in_tuner": true
     },
