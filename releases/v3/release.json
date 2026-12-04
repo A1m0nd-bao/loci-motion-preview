@@ -100,11 +100,11 @@
     {
       "id": "sipplay-christmas-ticket",
       "name": "圣诞活动按钮 · Invite & Rewards",
-      "preview": "christmas-ticket/index.html?v=christmas-20261203-r7",
-      "download": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r7",
-      "source": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r7",
-      "package": "christmas-ticket/source.zip?v=christmas-20261203-r7",
-      "usage": "christmas-ticket/USAGE.txt?v=christmas-20261203-r7",
+      "preview": "christmas-ticket/index.html?v=christmas-ticket-20261204-r8",
+      "download": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-ticket-20261204-r8",
+      "source": "christmas-ticket/sipplay-christmas-ticket.html?v=christmas-ticket-20261204-r8",
+      "package": "christmas-ticket/source.zip?v=christmas-ticket-20261204-r8",
+      "usage": "christmas-ticket/USAGE.txt?v=christmas-ticket-20261204-r8",
       "states": [
         "idle",
         "opening-left",
@@ -114,17 +114,17 @@
       ],
       "size": "167×40.46",
       "duration": 1.36,
-      "fileSize": 166070,
-      "revision": "christmas-20261203-r7"
+      "fileSize": 150989,
+      "revision": "christmas-ticket-20261204-r8"
     },
     {
       "id": "sipplay-logo-christmas",
       "name": "SipPlay 圣诞 Logo · 全版本合集",
-      "preview": "logo-christmas/all-versions.html?v=logo-christmas-20261204-r5",
-      "download": "logo-christmas/reference-idle.html?v=logo-christmas-20261204-r5",
-      "source": "logo-christmas/all-versions.html?v=logo-christmas-20261204-r5",
-      "package": "logo-christmas/all-versions.zip?v=logo-christmas-20261204-r5",
-      "usage": "logo-christmas/USAGE-all.txt?v=logo-christmas-20261204-r5",
+      "preview": "logo-christmas/all-versions.html?v=logo-christmas-20261204-r6",
+      "download": "logo-christmas/reference-idle.html?v=logo-christmas-20261204-r6",
+      "source": "logo-christmas/all-versions.html?v=logo-christmas-20261204-r6",
+      "package": "logo-christmas/all-versions.zip?v=logo-christmas-20261204-r6",
+      "usage": "logo-christmas/USAGE-all.txt?v=logo-christmas-20261204-r6",
       "states": [
         "original-shake",
         "original",
@@ -134,9 +134,9 @@
         "reduced-motion"
       ],
       "duration": 1.49,
-      "size": "画布 1254×1235 / 默认布局宽 80",
+      "size": "画布 1163×1163 / 图标底板1024×1024 / 默认布局宽80",
       "fileSize": 3600,
-      "revision": "logo-christmas-20261204-r5"
+      "revision": "logo-christmas-20261204-r6"
     }
   ],
   "updated": "2026-12-04"

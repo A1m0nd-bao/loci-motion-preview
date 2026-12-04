@@ -426,9 +426,9 @@ const publishedV3 = [
   {
     "id": "sipplay-christmas-ticket",
     "name": "圣诞活动按钮 · Invite & Rewards",
-    "note": "礼盒向左打开约 17°；保留黄色稍收的红黄搅动柔光、丝带表面流光。",
-    "file": "./releases/v3/christmas-ticket/index.html?v=christmas-20261203-r7",
-    "download": "./releases/v3/christmas-ticket/sipplay-christmas-ticket.html?v=christmas-20261203-r7",
+    "note": "修正礼盒左侧金色圆吊饰中的白雪花位置，与圆牌居中并绑定；保留红黄搅动流光、丝带流光和左侧开盖。",
+    "file": "./releases/v3/christmas-ticket/index.html?v=christmas-ticket-20261204-r8",
+    "download": "./releases/v3/christmas-ticket/sipplay-christmas-ticket.html?v=christmas-ticket-20261204-r8",
     "symbol": "✦",
     "tags": "按钮 邀请 奖励 圣诞 christmas invite rewards 流光 礼盒 丝带 搅动 柔光",
     "category": "奖励与活动",
@@ -437,9 +437,9 @@ const publishedV3 = [
   {
     "id": "sipplay-logo-christmas",
     "name": "SipPlay 圣诞 Logo · 全版本合集",
-    "note": "5版统一切换与下载：原版单次抖动、短促片尾、路径生长、纯换装、早期短抖试做。默认展示原版单次抖动，素材与源码已全部打包。",
-    "file": "./releases/v3/logo-christmas/all-versions.html?v=logo-christmas-20261204-r5",
-    "download": "./releases/v3/logo-christmas/reference-idle.html?v=logo-christmas-20261204-r5",
+    "note": "新图标适配：左上松枝积雪、移除旧挂球与散点，S对齐新版；5种出场节奏保留，可切换预览并打包下载。",
+    "file": "./releases/v3/logo-christmas/all-versions.html?v=logo-christmas-20261204-r6",
+    "download": "./releases/v3/logo-christmas/reference-idle.html?v=logo-christmas-20261204-r6",
     "symbol": "S",
     "tags": "SipPlay logo 圣诞 christmas 品牌 全部 合集 原版 抖动 色边 叠影 路径 生长 换装 对齐 L2-54 L2-55 L2-56",
     "category": "品牌与节日",
@@ -2467,7 +2467,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261204-r14`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-art-20261204-r6`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

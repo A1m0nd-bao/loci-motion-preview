@@ -279,4 +279,4 @@ expectNumber({ id: "sipplay-christmas-snow", kind: "web-page", webRelease: "v3",
 
 expectNumber({ id: "sipplay-christmas-gift", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-gift/index.html?v=christmas-20261203-r7" }, "W3-05");
 
-expectNumber({ id: "sipplay-christmas-ticket", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-ticket/index.html?v=christmas-20261203-r7" }, "W3-06");
+expectNumber({ id: "sipplay-christmas-ticket", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-ticket/index.html?v=christmas-ticket-20261204-r8" }, "W3-06");

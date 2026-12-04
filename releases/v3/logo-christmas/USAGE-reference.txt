@@ -1,16 +1,5 @@
-SipPlay Logo · 原版抖动与圣诞换装 · r4
-
-纠正r3：本版直接使用用户指定的两份Lottie，不再使用CSS整体左右晃动。
-A 待机原版取一次：使用5秒源文件第20–90帧的第一轮色边错位与叠影回弹（ip20/op91，独立Lottie原速约1.183秒）。Web时间压到0.65秒，随后0.84秒圣诞换装，总1.49秒。第二轮抖动删除；原始路径、颜色、位移样本及曲线保留。
-B 短促片尾原版：使用原文件第0–36帧（0.6秒出场及叠影落稳），保留自带86%→106%→100%的短促弹入，不另加缩放；停在第36帧的原稿定格，再用0.84秒换装，总1.44秒。
-A：https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/logo-christmas/reference-idle.html?v=logo-christmas-20261204-r4
-B：https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/logo-christmas/reference-quick.html?v=logo-christmas-20261204-r4
-
-两版沿用1254×1235对齐画布；原始1024 S经固定映射(x,y)→(.957x+120,.957y+146)。运动层的布局不变，停止于同一S位置与尺寸，换装时保持同一个Lottie渲染层，无切图跳变。帽子前景保留遮挡。Web组件默认宽80px，展示宽min(84vw,440px)。
-依赖lottie-web5.12.2，MIT许可证附包，独立HTML内嵌可离线打开。source-idle.html、source-quick.html为可读源码入口；配套art-source、data、component、host及vendor必须同目录。两份上传JSON的原文件字节保留，单次裁切版idle-once.json另附。
-
-组件<sipplay-logo-christmas intro>自动播放完整组合；不设intro为已经稳定的普通Logo，christmas属性为圣诞态。两版不要同时在同一window内载入；并列预览可使用独立iframe。playIntro()重播，setState(true/false)在普通与圣诞态连续切换，runTo(ms)/seek(0..1)控制进度；pause/resume、paused/rate有效。最新目标接管，暂停/后台停止，断开清理，减少动态效果直达目标。
-默认独立预览每次完整演示后停留2.4秒再重新演示；一次演示内A仅一次抖动。点击后关闭循环，改为普通/圣诞态切换。站点可关闭循环。
-原长生长版index.html、r3试做short.html及各自旧源码包均保留。
-
-验证：Skia Skottie官方播放器、原版/裁切帧同帧对照；macOS Chrome两版的中间帧、终态、连续播放、反向中断、暂停、减少动态效果、可读源码入口和390px截图。仅Web组合；未新导出整体圣诞Lottie，App真机和手机触控未测。2026-12-04。
+SipPlay 圣诞Logo · 新图标适配 · r6
+源文件：用户2026-12-04提供的「图标本体.svg」，画布1163×1163，图标底板为1024×1024。新增左上松枝积雪，移除旧红色挂球及右侧散点，S的位置/大小与新稿对齐。
+5种版本的原节奏与机制保留：原版单次抖动1.49s、短促片尾1.44s、路径生长3.7s、纯换装1.5s、早期短抖试做1.2s。原生Lottie动画数据未改，使用固定坐标映射x'=0.9374173824x+100.2101243，y'=0.9374171414y+110.5100796；与新S轮廓拟合最大误差<0.001SVG单位。起态/终态沿用同一位置与视觉大小。
+全部HTML自包含且已压缩；all-versions.html可切换与下载。解压后可离线打开。source*.zip包含可读源码、矢量素材、原始动作数据与依赖许可。播放、暂停、速度、循环、反向接管、减少动态效果及移除清理沿用原组件。
+Web组合预览；未新导出整体圣诞Lottie，App真机未测。2026-12-04。
