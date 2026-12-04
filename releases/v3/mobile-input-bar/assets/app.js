@@ -83,6 +83,15 @@
   const composer = document.getElementById("composer");
   const waveform = document.getElementById("waveform");
   const qa = document.querySelector(".qa");
+  const phone = document.getElementById("phone");
+  function fitPhone() {
+    const inset = parseFloat(getComputedStyle(phone).getPropertyValue("--side-inset")) || 16;
+    const scale = Math.min(1, Math.max(1, phone.clientWidth-inset*2)/bar.offsetWidth);
+    phone.style.setProperty("--bar-scale", String(scale));
+  }
+  if (typeof ResizeObserver === "function") new ResizeObserver(fitPhone).observe(phone);
+  else window.addEventListener("resize", fitPhone);
+  fitPhone();
 
   const shaft = actionBtn.querySelector(".shaft");
   const arms = actionBtn.querySelector(".arms");

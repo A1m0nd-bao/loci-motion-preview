@@ -559,13 +559,17 @@
       align-items: center;
     }
     html.site-preview .phone {
-      width: var(--phone-width);
+      width: min(var(--phone-width), 100%);
       height: auto;
       flex: 1 1 auto;
       min-height: 360px;
       border-radius: 0;
       box-shadow: none;
       background: #000;
+    }
+    html.site-preview .bar {
+      transform: scale(var(--bar-scale, 1));
+      transform-origin: bottom left;
     }
 
     html.compact,
@@ -716,6 +720,6 @@
   </div>
 
   <script src="assets/motion-11.18.0.js"></script>
-  <script src="assets/app.js?v=mobile-input-right-20261204"></script>
+  <script src="assets/app.js?v=mobile-input-right-20261204-r2"></script>
 </body>
 </html>

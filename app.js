@@ -394,9 +394,9 @@ const publishedV3 = [
   {
     "id": "sipplay-mobile-input-bar",
     "name": "SipPlay 手机输入框",
-    "note": "点击输入区：加号 → 空输入灰箭头 → 有内容彩色箭头；键盘 / 麦克风固定右侧，左侧无重复按钮。保留按住说话与上滑取消。",
-    "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-right-20261204",
-    "download": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-right-20261204",
+    "note": "点击输入区：加号 → 空输入灰箭头 → 有内容彩色箭头；左侧无重复按钮，键盘 / 麦克风固定右侧。窄屏不裁切，保留按住说话与上滑取消。",
+    "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-right-20261204-r2",
+    "download": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-right-20261204-r2",
     "symbol": "▭",
     "tags": "SipPlay 手机 输入框 按住说话 录音 波形 加号 发送 键盘 麦克风 不可发送 Hold to talk",
     "published": true
@@ -2467,7 +2467,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=mobile-input-right-20261204`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=mobile-input-right-20261204-r2`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }
