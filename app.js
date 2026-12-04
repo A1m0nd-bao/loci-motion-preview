@@ -436,12 +436,12 @@ const publishedV3 = [
   },
   {
     "id": "sipplay-logo-christmas",
-    "name": "SipPlay Logo · 短抖与圣诞换装",
-    "note": "短版 1.2 秒：0.36 秒短抖出场，接 0.84 秒圣诞换装；S 不缩放，收稳后同位。原 3.7 秒路径生长版保留在源码包说明链接。",
-    "file": "./releases/v3/logo-christmas/short.html?v=logo-christmas-20261204-r3",
-    "download": "./releases/v3/logo-christmas/short.html?v=logo-christmas-20261204-r3",
+    "name": "SipPlay Logo · 原版抖动与圣诞换装",
+    "note": "复用 L2-56 第一轮色边/叠影抖动，压到0.65秒，接0.84秒圣诞换装；另附 L2-55 短促片尾组合版。",
+    "file": "./releases/v3/logo-christmas/reference-idle.html?v=logo-christmas-20261204-r4",
+    "download": "./releases/v3/logo-christmas/reference-idle.html?v=logo-christmas-20261204-r4",
     "symbol": "S",
-    "tags": "SipPlay logo 圣诞 christmas 品牌 抖动 短促 出场 换装 转换 对齐 L2-54",
+    "tags": "SipPlay logo 圣诞 christmas 品牌 原版 抖动 色边 叠影 出场 换装 对齐 L2-55 L2-56",
     "category": "品牌与节日",
     "published": true
   }
@@ -2467,7 +2467,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=logo-christmas-20261204-r3`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=logo-christmas-20261204-r4`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }
