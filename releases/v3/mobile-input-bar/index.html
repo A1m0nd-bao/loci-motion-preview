@@ -71,12 +71,12 @@
       --cancel-threshold-px: 56;         /* [tunable] 上滑取消阈值，仅 JS 读取同名常量 */
       --keyboard-toggle-ms: 420ms;       /* [tunable] 麦克风 ↔ 键盘，对齐 W2-04 0.42s */
       --keyboard-toggle-ease: cubic-bezier(0.4, 0, 0.2, 1); /* [tunable] W2-04 */
-      --mic-left-idle: 12px;             /* 语音态键盘按钮 */
+      --mic-left-idle: 259px;            /* 同一右侧槽位：键盘 / 麦克风 */
       --mic-top-idle: 12px;
       --mic-left-input: 259px;           /* 输入态麦克风，与源稿输入行一致 */
       --mic-top-input: 60px;
-      --hold-hit-left: 42px;             /* 12+30，避开左侧键盘按钮 */
-      --hold-hit-width: 217px;           /* 到 x=259 表情按钮为止 */
+      --hold-hit-left: 12px;
+      --hold-hit-width: 247px;           /* 到 x=259 切换按钮为止 */
     }
 
     * { box-sizing: border-box; }
@@ -246,7 +246,7 @@
       position: absolute;
       left: var(--hold-hit-left);
       top: 0;
-      width: var(--hold-hit-width); /* 42→259，不覆盖左侧键盘 / 右侧表情 */
+      width: var(--hold-hit-width); /* 不覆盖右侧切换按钮 */
       height: 100%;
       pointer-events: none;
       cursor: pointer;
@@ -297,7 +297,7 @@
       opacity: var(--btn-fill);
       pointer-events: none;
     }
-    .emoji-btn .btn-fill { opacity: var(--btn-emoji-fill); }
+    .bar.is-idle .mic-btn:not(.is-pressed):not(:active) .btn-fill { opacity: var(--btn-emoji-fill); }
     .btn-blur {
       position: absolute;
       inset: 0;
@@ -306,8 +306,8 @@
       backdrop-filter: blur(var(--btn-blur));
       pointer-events: none;
     }
-    /* 稿面：idle 表情按钮没有额外 backdrop blur，输入态麦克风 / 加号有 */
-    .emoji-btn .btn-blur { display: none; }
+    /* Idle 键盘按钮没有额外 backdrop blur，输入态麦克风 / 加号有 */
+    .bar.is-idle .mic-btn .btn-blur { display: none; }
 
     .icon-btn.is-pressed .btn-fill,
     .icon-btn:active .btn-fill {
@@ -317,7 +317,6 @@
       transition: opacity var(--press-ms) linear;
     }
 
-    .emoji-btn { left: 259px; top: 12px; }
     .mic-btn {
       left: var(--mic-left-idle);
       top: var(--mic-top-idle);
@@ -625,7 +624,6 @@
         <button type="button" data-qa="filled" aria-pressed="false">Filled</button>
         <button type="button" data-qa="reduced" aria-pressed="false" title="仅用于桌面验收，强制 prefers-reduced-motion">Reduced</button>
       </div>
-      <div class="hint">点左侧键盘按钮进入输入（语音条短按不会切换）。按住 “Hold to talk” 录音，原位置松开发送，上滑超过阈值松开取消。语音态显示键盘图标，输入态显示麦克风；点麦克风会边变形边移回左侧，回到语音态，不会开始录音。空输入是灰色不可发送箭头；有字后变为可发送；发出后留在空输入，麦克风图标保持。</div>
       <div class="tokens">hold delay 160ms · cancel threshold 56px · bottom inset 34px · expand 300ms / collapse 240ms · stagger 50ms · plus morph 360ms · keyboard toggle 420ms · press wash 0.22</div>
     </aside>
 
@@ -641,18 +639,6 @@
           <div class="layer layer-idle" id="layerIdle">
             <div class="hold-hit" id="holdHit" role="button" aria-label="Hold to talk"></div>
             <p class="hold-label" id="holdLabel">Hold to talk</p>
-            <button type="button" class="icon-btn emoji-btn" id="emojiBtn" aria-label="Emoji">
-              <span class="btn-fill"></span>
-              <svg viewBox="0 0 30 30" fill="none" aria-hidden="true">
-                <circle cx="15" cy="11.25" r="1.25" fill="#fff"/>
-                <circle cx="8.75" cy="11.25" r="1.25" fill="#fff"/>
-                <circle cx="21.25" cy="11.25" r="1.25" fill="#fff"/>
-                <circle cx="15" cy="16.25" r="1.25" fill="#fff"/>
-                <circle cx="8.75" cy="16.25" r="1.25" fill="#fff"/>
-                <circle cx="21.25" cy="16.25" r="1.25" fill="#fff"/>
-                <rect x="10.625" y="21.25" width="8.75" height="1.60714" rx="0.803571" fill="#fff"/>
-              </svg>
-            </button>
           </div>
 
           <div class="layer layer-record" id="layerRecord">
@@ -730,6 +716,6 @@
   </div>
 
   <script src="assets/motion-11.18.0.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/app.js?v=mobile-input-right-20261204"></script>
 </body>
 </html>

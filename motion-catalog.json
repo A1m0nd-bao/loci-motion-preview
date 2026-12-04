@@ -863,9 +863,9 @@
       "id": "sipplay-mobile-input-bar",
       "window": "Web v3",
       "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-2105",
-      "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-2105；./releases/v3/mobile-input-bar/USAGE.md?v=mobile-input-bar-w3-20261203-2105；./releases/v3/mobile-input-bar/source.zip?v=mobile-input-bar-w3-20261203-2105",
-      "notes": "v3 已上线（批次开放中，尚未生成研发总交付包）；SipPlay 手机输入框，按住说话、上滑取消。单击左侧键盘按钮从语音切到文字（不是短按 Hold to talk）；输入态显示麦克风，点麦克风回到语音。加号 / 不可发送 / 可发送仍对齐 W2-01（空输入仍为灰色不可发送箭头，墨水 20%，无渐变，点击不发送；有字为可发送；Idle 为加号）。麦克风 ↔ 键盘仍对齐 W2-04（0.42 秒，ease [0.4, 0, 0.2, 1]）。波形对齐 W2-05。自 W2-38 移入；W2-38 已下线且不复用。本地 Motion 11.18.0，file:// 可运行。源码包 66828 字节。独立于 W3-01、W3-02。2026-12-03 原地刷新（修订 mobile-input-bar-w3-20261203-2105）。",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/mobile-input-bar/index.html?v=mobile-input-right-20261204",
+      "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-right-20261204；./releases/v3/mobile-input-bar/USAGE.md?v=mobile-input-right-20261204；./releases/v3/mobile-input-bar/source.zip?v=mobile-input-right-20261204",
+      "notes": "v3 已上线（批次开放中，尚未生成研发总交付包）；2026-12-04 修正：点击输入区：加号 → 空输入灰箭头 → 有内容彩色箭头；键盘 / 麦克风固定右侧，左侧无重复按钮。保留按住说话与上滑取消。 点击输入区域本体即可聚焦；空白 / 纯空格不可发送，发送后清空并保持灰箭头。加号三态对齐 W2-01，键盘 / 麦克风对齐 W2-04，波形对齐 W2-05，原时长和原素材不变。源码包 66446 字节。仅更新 W3-03；W2-38、V-16 仍下线，不复用旧编号；不改 W3-01、W3-02。",
       "related": "W2-38 SipPlay 手机输入框（已下线）；V-16 SipPlay 手机输入框（已下线）；W2-01 加号与发送箭头 · 三态切换；W2-04 麦克风与键盘切换；W2-05 语音正在输入",
       "editable_in_tuner": true
     },

@@ -394,9 +394,9 @@ const publishedV3 = [
   {
     "id": "sipplay-mobile-input-bar",
     "name": "SipPlay 手机输入框",
-    "note": "按住说话、上滑取消；单击左侧键盘从语音切到文字（不是短按 Hold to talk）；输入态点麦克风回到语音 · 空输入仍为 W2-01 灰色不可发送，麦克风↔键盘仍对齐 W2-04（0.42 秒），波形对齐 W2-05",
-    "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-2105",
-    "download": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-2105",
+    "note": "点击输入区：加号 → 空输入灰箭头 → 有内容彩色箭头；键盘 / 麦克风固定右侧，左侧无重复按钮。保留按住说话与上滑取消。",
+    "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-right-20261204",
+    "download": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-right-20261204",
     "symbol": "▭",
     "tags": "SipPlay 手机 输入框 按住说话 录音 波形 加号 发送 键盘 麦克风 不可发送 Hold to talk",
     "published": true
@@ -2467,7 +2467,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-art-20261204-r6`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=mobile-input-right-20261204`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

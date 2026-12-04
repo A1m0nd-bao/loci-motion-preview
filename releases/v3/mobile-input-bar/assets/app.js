@@ -41,12 +41,12 @@
     expandedBlur: 12,
     actionTopIdle: 12,
     actionTopInput: 60,
-    micLeftIdle: 12,           // [tunable] idle keyboard button
+    micLeftIdle: 259,          // One right-side slot for keyboard and mic
     micTopIdle: 12,
     micLeftInput: 259,         // input-row mic, matches source art
     micTopInput: 60,
-    holdHitLeft: 42,           // 12+30, keep hold area off the keyboard button
-    holdHitWidth: 217,         // through x=259
+    holdHitLeft: 12,
+    holdHitWidth: 247,         // through x=259, clear of the right-side toggle
   };
 
   const SAMPLE_FILLED =
@@ -79,7 +79,6 @@
   const layerInput = document.getElementById("layerInput");
   const holdHit = document.getElementById("holdHit");
   const actionBtn = document.getElementById("actionBtn");
-  const emojiBtn = document.getElementById("emojiBtn");
   const micBtn = document.getElementById("micBtn");
   const composer = document.getElementById("composer");
   const waveform = document.getElementById("waveform");
@@ -99,6 +98,7 @@
   let running = [];
   let holdTimer = 0;
   let holdPointerId = null;
+  let holdStartX = 0;
   let holdStartY = 0;
   let holding = false;
   let cancelArmed = false;
@@ -470,6 +470,7 @@
 
   function syncActionMorph(instant) {
     const value = currentActionValue();
+    actionBtn.setAttribute("aria-disabled", String(value === "disabled"));
     if (mode === "input") {
       actionBtn.classList.toggle("is-send", value === "ready");
       actionBtn.setAttribute("aria-label", actionAria(value));
@@ -506,6 +507,7 @@
     const show = kind !== "hidden";
     const top = kind === "input" ? TOKENS.actionTopInput : TOKENS.actionTopIdle;
     const value = currentActionValue();
+    actionBtn.setAttribute("aria-disabled", String(value === "disabled"));
     actionBtn.classList.toggle("is-send", value === "ready");
     actionBtn.classList.toggle("is-action-hidden", !show);
     actionBtn.setAttribute("aria-label", actionAria(kind === "hidden" ? "add" : value));
@@ -540,7 +542,7 @@
 
   function setMicSlot(kind, { immediate } = {}) {
     // kind: "idle" | "input" | "hidden"
-    // Move and morph together with the shell so a keyboard never sits at (259, 60).
+    // Keep the same right-side slot; move vertically and morph with the shell.
     const show = kind !== "hidden";
     const left = kind === "input" ? TOKENS.micLeftInput : TOKENS.micLeftIdle;
     const top = kind === "input" ? TOKENS.micTopInput : TOKENS.micTopIdle;
@@ -747,8 +749,7 @@
       setAction("input", { immediate: immediate || prev === "input" });
       setMicSlot("input", { immediate: immediate || prev === "input" });
       if (focus !== false && !immediate) {
-        // Keep keyboard-open affordance after send / entering input.
-        requestAnimationFrame(() => composer.focus());
+        composer.focus({ preventScroll: true });
       }
     }
 
@@ -772,6 +773,7 @@
     if (mode !== "idle") return;
     if (event.button != null && event.button !== 0) return;
     event.preventDefault();
+    holdStartX = event.clientX;
     holdStartY = event.clientY;
     holdPointerId = event.pointerId;
     cancelArmed = false;
@@ -808,7 +810,11 @@
       return;
     }
     if (hadTimer) {
-      // Short tap on the voice bar is a no-op; enter input via the keyboard button.
+      const bounds = holdHit.getBoundingClientRect();
+      const inside = event.clientX >= bounds.left && event.clientX <= bounds.right &&
+        event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+      const tapped = Math.hypot(event.clientX-holdStartX, event.clientY-holdStartY) <= 10;
+      if (inside && tapped) go("input", { focus: true });
     }
   }
 
@@ -871,7 +877,6 @@
   });
 
   bindPress(actionBtn);
-  bindPress(emojiBtn);
   bindPress(micBtn);
   bindPress(document.getElementById("chipJaylo"));
   bindPress(document.getElementById("chipMojito"));
@@ -936,7 +941,7 @@
       snapReducedMorphs();
       updateQa();
     },
-    elements: { bar, shell, clip, holdHit, actionBtn, emojiBtn, micBtn, composer, waveform, layerIdle, layerRecord, layerInput },
+    elements: { bar, shell, clip, holdHit, actionBtn, micBtn, composer, waveform, layerIdle, layerRecord, layerInput },
   };
 
   updateQa();
