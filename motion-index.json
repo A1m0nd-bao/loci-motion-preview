@@ -872,13 +872,13 @@
     {
       "number": "W3-04",
       "alias_of": null,
-      "title": "圣诞飘雪 · 纯净透明叠层",
+      "title": "圣诞飘雪 · 右上来风",
       "id": "sipplay-christmas-snow",
       "window": "Web v3",
       "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-snow/index.html?v=christmas-20261204-r13",
-      "file": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261204-r13；./releases/v3/christmas-snow/USAGE.txt?v=christmas-20261204-r13",
-      "notes": "Web v3 当前调整版（2026-12-04 r13）。原始白色细雪节奏，雪片轻微侧倾与前后摆动，呈现克制的薄片透视感；黑底无文字，附透明叠层。",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-snow/index.html?v=christmas-20261204-r14",
+      "file": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261204-r14；./releases/v3/christmas-snow/USAGE.txt?v=christmas-20261204-r14",
+      "notes": "Web v3 当前调整版（2026-12-04 r14）。纯白细雪由右上往左下斜飘，顶部与右侧持续补雪；近快远慢，少量雪片轻微侧倾；黑底无文字，附透明叠层。",
       "related": "",
       "editable_in_tuner": false
     },

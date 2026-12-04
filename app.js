@@ -403,12 +403,12 @@ const publishedV3 = [
   },
   {
     "id": "sipplay-christmas-snow",
-    "name": "圣诞飘雪 · 纯净透明叠层",
-    "note": "原始白色细雪节奏，雪片轻微侧倾与前后摆动，呈现克制的薄片透视感；黑底无文字，附透明叠层。",
-    "file": "./releases/v3/christmas-snow/index.html?v=christmas-20261204-r13",
-    "download": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261204-r13",
+    "name": "圣诞飘雪 · 右上来风",
+    "note": "纯白细雪由右上往左下斜飘，顶部与右侧持续补雪；近快远慢，少量雪片轻微侧倾；黑底无文字，附透明叠层。",
+    "file": "./releases/v3/christmas-snow/index.html?v=christmas-20261204-r14",
+    "download": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261204-r14",
     "symbol": "❄",
-    "tags": "雪 圣诞 christmas snow 透明 背景 粒子 白色 细雪 纯净",
+    "tags": "雪 圣诞 christmas snow 透明 背景 粒子 白色 细雪 纯净 右上 风向 斜飘",
     "category": "奖励与活动",
     "published": true
   },
@@ -2467,7 +2467,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=cheers-smooth-20261204`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261204-r14`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }
