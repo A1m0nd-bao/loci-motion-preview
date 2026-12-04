@@ -103,7 +103,7 @@
   const micKeys = micBtn.querySelectorAll(".key");
   const micSpace = micBtn.querySelector(".space");
 
-  let mode = "idle"; // idle | record | input
+  let mode = "browse"; // compact text | idle voice | record | input
   let running = [];
   let holdTimer = 0;
   let holdPointerId = null;
@@ -469,7 +469,10 @@
   }
 
   function currentActionValue() {
-    if (mode === "input") return composer.value.trim() ? "ready" : "disabled";
+    if (mode === "input" || mode === "browse") {
+      if (composer.value.trim()) return "ready";
+      return mode === "input" ? "disabled" : "add";
+    }
     return "add";
   }
 
@@ -480,7 +483,7 @@
   function syncActionMorph(instant) {
     const value = currentActionValue();
     actionBtn.setAttribute("aria-disabled", String(value === "disabled"));
-    if (mode === "input") {
+    if (mode === "input" || mode === "browse") {
       actionBtn.classList.toggle("is-send", value === "ready");
       actionBtn.setAttribute("aria-label", actionAria(value));
       setMorphValue(value, instant);
@@ -498,10 +501,10 @@
     }
     if (!isReduced()) return;
     setMorphValue(currentActionValue(), true);
-    if (mode === "input") {
+    if (mode === "input" || mode === "browse") {
       actionBtn.classList.toggle("is-send", currentActionValue() === "ready");
       actionBtn.setAttribute("aria-label", actionAria(currentActionValue()));
-      setMicSlot("input", { immediate: true });
+      setMicSlot(mode === "input" ? "input" : "browse", { immediate: true });
     } else if (mode === "record") {
       setMicSlot("hidden", { immediate: true });
     } else {
@@ -555,7 +558,7 @@
     const show = kind !== "hidden";
     const left = kind === "input" ? TOKENS.micLeftInput : TOKENS.micLeftIdle;
     const top = kind === "input" ? TOKENS.micTopInput : TOKENS.micTopIdle;
-    const glyph = kind === "input" ? "mic" : "keyboard";
+    const glyph = kind === "input" || kind === "browse" ? "mic" : "keyboard";
     micBtn.classList.toggle("is-action-hidden", !show);
     const snap = immediate || isReduced();
     setMicValue(glyph, snap);
@@ -582,7 +585,7 @@
   }
 
   function syncFilledClass() {
-    const filled = mode === "input" && composer.value.trim().length > 0;
+    const filled = (mode === "input" || mode === "browse") && composer.value.trim().length > 0;
     bar.classList.toggle("is-filled", filled);
     syncActionMorph(isReduced());
   }
@@ -696,7 +699,7 @@
     qa.querySelectorAll("[data-qa]").forEach((btn) => {
       const id = btn.getAttribute("data-qa");
       let on = false;
-      if (id === "idle") on = mode === "idle";
+      if (id === "idle") on = mode === "browse";
       else if (id === "record") on = mode === "record";
       else if (id === "empty") on = mode === "input" && !composer.value.trim();
       else if (id === "filled") on = mode === "input" && !!composer.value.trim();
@@ -728,17 +731,27 @@
       ? (composer.value.trim() ? "filled" : "empty")
       : next;
     bar.classList.toggle("is-idle", next === "idle");
+    bar.classList.toggle("is-browse", next === "browse");
     bar.classList.toggle("is-record", next === "record");
     bar.classList.toggle("is-input", next === "input");
+    layerIdle.setAttribute("aria-hidden", String(next !== "idle"));
+    layerRecord.setAttribute("aria-hidden", String(next !== "record"));
+    layerInput.setAttribute("aria-hidden", String(next !== "browse" && next !== "input"));
     syncFilledClass();
 
-    const expanded = next !== "idle";
+    const expanded = next === "input" || next === "record";
     if (immediate || isReduced()) applyShellInstant(expanded);
     else animateShell(expanded);
 
     const delay = immediate || isReduced() ? 0 : TOKENS.staggerMs;
 
-    if (next === "idle") {
+    if (next === "browse") {
+      setLayer(layerIdle, false, 0, 0, immediate);
+      setLayer(layerRecord, false, 0, 0, immediate);
+      setLayer(layerInput, true, 0, 0, immediate);
+      setAction("browse", { immediate: immediate || prev === "browse" });
+      setMicSlot("browse", { immediate: immediate || prev === "browse" });
+    } else if (next === "idle") {
       setLayer(layerIdle, true, prev === "idle" ? 0 : delay, prev === "idle" ? 0 : -TOKENS.enterShift, immediate);
       setLayer(layerRecord, false, 0, 0, immediate);
       setLayer(layerInput, false, 0, 0, immediate);
@@ -857,6 +870,9 @@
     if (holdPointerId != null) onHoldUp(e);
   });
 
+  composer.addEventListener("focus", () => {
+    if (mode === "browse") go("input", { focus: false });
+  });
   composer.addEventListener("input", () => {
     if (mode !== "input") go("input", { immediate: true, focus: false });
     syncFilledClass();
@@ -881,7 +897,7 @@
     e.preventDefault();
     e.stopPropagation();
     if (mode === "record") return;
-    if (mode === "input") go("idle");
+    if (mode === "input" || mode === "browse") go("idle");
     else go("input", { focus: true });
   });
 
@@ -889,6 +905,16 @@
   bindPress(micBtn);
   bindPress(document.getElementById("chipJaylo"));
   bindPress(document.getElementById("chipMojito"));
+  document.addEventListener("pointerdown", event => {
+    if (mode !== "input" || composer.value.trim() || bar.contains(event.target) || event.target.closest(".qa")) return;
+    go("browse", { text: "" });
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && mode === "input" && !composer.value.trim()) {
+      event.preventDefault();
+      go("browse", { text: "" });
+    }
+  });
 
   qa.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-qa]");
@@ -901,7 +927,7 @@
       updateQa();
       return;
     }
-    if (id === "idle") go("idle");
+    if (id === "idle") go("browse", { text: "" });
     else if (id === "record") go("record");
     else if (id === "empty") go("input", { text: "", focus: true });
     else if (id === "filled") go("input", { text: SAMPLE_FILLED, focus: false });
@@ -913,11 +939,11 @@
 
   buildWaveform();
   applyShellInstant(false);
-  setAction("idle", { immediate: true });
-  setMicSlot("idle", { immediate: true });
-  layerIdle.style.opacity = "1";
+  setAction("browse", { immediate: true });
+  setMicSlot("browse", { immediate: true });
+  layerIdle.style.opacity = "0";
   layerRecord.style.opacity = "0";
-  layerInput.style.opacity = "0";
+  layerInput.style.opacity = "1";
 
   window.__mobileInput = {
     tokens: TOKENS,

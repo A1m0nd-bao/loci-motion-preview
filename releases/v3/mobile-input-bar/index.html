@@ -387,6 +387,12 @@
       opacity: 1;
     }
     .composer:focus { outline: none; }
+    .bar.is-browse .composer {
+      right: 96px;
+      height: var(--idle-height);
+      padding-top: 19px;
+    }
+    .bar.is-browse .chip { visibility: hidden; }
 
     /* Chips */
     .chip {
@@ -508,6 +514,8 @@
     .layer-record,
     .layer-input { opacity: 0; pointer-events: none; }
     .layer-idle { opacity: 1; }
+    .bar.is-browse .layer-idle { opacity: 0; }
+    .bar.is-browse .layer-input { opacity: 1; }
     .bar.is-record .layer-idle,
     .bar.is-input .layer-idle { pointer-events: none; }
     .bar.is-record .layer-record { pointer-events: none; /* 录音时手势在 hold-hit / 捕获上 */ }
@@ -517,6 +525,9 @@
     .bar.is-idle .layer-idle .icon-btn,
     .bar.is-idle .action-btn,
     .bar.is-idle .mic-btn,
+    .bar.is-browse .layer-input .composer,
+    .bar.is-browse .action-btn,
+    .bar.is-browse .mic-btn,
     .bar.is-input .layer-input .composer,
     .bar.is-input .layer-input .chip,
     .bar.is-input .action-btn,
@@ -632,7 +643,7 @@
     </aside>
 
     <div class="phone" id="phone" data-testid="phone-well">
-      <div class="bar is-idle" id="bar" data-state="idle">
+      <div class="bar is-browse" id="bar" data-state="browse">
         <div class="shell" id="shell">
           <div class="shell-blur" id="shellBlur"></div>
           <div class="shell-fill" id="shellFill"></div>
@@ -640,17 +651,17 @@
 
         <div class="clip" id="clip">
           <div class="artboard" id="artboard">
-          <div class="layer layer-idle" id="layerIdle">
+          <div class="layer layer-idle" id="layerIdle" aria-hidden="true">
             <div class="hold-hit" id="holdHit" role="button" aria-label="Hold to talk"></div>
             <p class="hold-label" id="holdLabel">Hold to talk</p>
           </div>
 
-          <div class="layer layer-record" id="layerRecord">
+          <div class="layer layer-record" id="layerRecord" aria-hidden="true">
             <svg class="waveform" id="waveform" viewBox="0 0 343 102" fill="none" aria-hidden="true"></svg>
             <p class="caption" id="caption"><span class="cap-send">Release to Send,</span> <span class="cap-cancel">swipe up to Cancel</span></p>
           </div>
 
-          <div class="layer layer-input" id="layerInput">
+          <div class="layer layer-input" id="layerInput" aria-hidden="false">
             <textarea class="composer" id="composer" rows="2" spellcheck="false" placeholder="Your message" aria-label="Your message"></textarea>
 
             <button type="button" class="chip chip-jaylo" id="chipJaylo" aria-label="Jaylo br...">
@@ -675,7 +686,7 @@
             </button>
           </div>
           <!-- 键盘 / 麦克风：跨 idle 与 input，同一控件移动 + W2-04 变形 -->
-            <button type="button" class="icon-btn mic-btn" id="micBtn" aria-label="Keyboard" aria-pressed="true">
+            <button type="button" class="icon-btn mic-btn" id="micBtn" aria-label="Voice" aria-pressed="false">
               <span class="btn-blur"></span>
               <span class="btn-fill"></span>
               <svg class="mic-glyph" viewBox="0 0 30 30" fill="none" aria-hidden="true">
@@ -720,6 +731,6 @@
   </div>
 
   <script src="assets/motion-11.18.0.js"></script>
-  <script src="assets/app.js?v=mobile-input-right-20261204-r2"></script>
+  <script src="assets/app.js?v=mobile-input-text-default-20261204"></script>
 </body>
 </html>
