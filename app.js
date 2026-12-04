@@ -374,9 +374,9 @@ const publishedV3 = [
   {
     "id": "sipplay-auto-photos",
     "name": "Auto Photos · 主动收图引导",
-    "note": "引导重构 · 窗口保持显示，引导约 5.6 秒后停在末帧；重播只刷新内容。流光与实际开关独立，支持暂停、重播和变速。",
-    "file": "./releases/v3/auto-photos/index.html?v=20261126-copy",
-    "download": "./releases/v3/auto-photos/auto-photos.html?v=20261126-copy",
+    "note": "单文件 521649 字节。默认 5.6 秒循环引导，带播放与重播。没有独立滚动流光层，也没有流光开关。手势在 5/5 右下角。prefers-reduced-motion 时跳过动效。未单独验收原生播放器。",
+    "file": "./releases/v3/auto-photos/index.html?v=auto-photos-20261204-1640",
+    "download": "./releases/v3/auto-photos/auto-photos.html?v=auto-photos-20261204-1640",
     "symbol": "✦",
     "tags": "auto photos 主动 收图 照片 引导 开关 引导重构",
     "published": true

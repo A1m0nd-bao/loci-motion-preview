@@ -1,25 +1,28 @@
 # Auto Photos · 主动收图引导
 
-打开 `index.html` 预览；`auto-photos.html` 为独立单文件。
+打开 `index.html` 预览；`auto-photos.html` 与它是同一份独立单文件，无外部资源。
 
-- 引导约 5.6 秒：文字上移 576 毫秒（缓动 cubic-bezier(.4, 0, .2, 1)），演示开关退场 384 毫秒，图片 160 毫秒淡入，聊天滚动 640 毫秒。
-- 窗口打开后保持显示，演示播完停留；重播只更新内容。
-- 底部流光（3.6 秒循环）与实际开关独立运行，互不影响引导。
-- 支持暂停引导、重播引导、收起/展开引导，以及 0.5× / 1× / 1.5× 播放。
-- 图形视窗为 313×240，整页预览最大显示宽度为 626 px。
+- 页面标题为「SipPlay · Auto Photos 引导」。图形视窗 313×240，页面画布 280×240。
+- 引导约 5.6 秒，默认循环。约 1.00 秒打开 5/5 开关，约 1.38 秒演示开关退场；文案上移 576 毫秒（缓动 cubic-bezier(.4, 0, .2, 1)）；用户消息约 2.02 秒进入，角色回复约 2.39 秒进入，图片与聊天上移约 2.92 秒（上移 640 毫秒）。
+- 点击手势出现在约 0.77–1.34 秒，位置在 5/5 右下角（161.6932 / 70.3567）。Lottie 与播放器已内嵌。
+- 打开后徽章变为粉色，胶囊填充为 `#ED78F4`、透明度 23%。没有独立的滚动流光层，也没有流光开关。
+- 页面下方有「重新演示」和「暂停 / 播放」。
+- 单文件 521,649 字节。本包未改用户交来的 HTML。
+- 支持系统「减少动态效果」：不循环、不显示手势。关闭态会停在第 0 毫秒，此时演示内容透明度为 0，卡片看起来是空的；打开开关后会跳到约 4 秒的出图画面。未在真机系统设置里复验。
 
-将内嵌 PNG 转成质量 88 的 WebP，保留 1254×1254 分辨率。
-HTML 从 2,241,176 字节减少为 192,909 字节。压缩只替换图片编码，SVG 图形与交互脚本与这份原稿一致。
-相对上一版已发布页面，只改了 `class="copy"` 中浅色描边文字路径（`fill="#F6F5F4"`）。同一暂停帧上，可见差别是标题 “Turn it on for the full story” 去掉了句末句号。另一条描边路径、样式、脚本、标题、说明和内嵌图片未变；WebP 与上一版字节相同。
-原始 2.2MB 文件未提交；图片已内嵌，无外部依赖。
+相对现网 `?v=20261126-copy`：改为默认循环；去掉收起/展开、底部流光开关、变速档位，以及 `reset` / `setCollapsed` / `toggleActual` / `flow` API。
 
 ```js
 window.preview.seek(1400); // 毫秒，暂停到指定帧
-window.preview.reset(); // 等同重播引导
-window.preview.setCollapsed(true); // true 收起，false 展开
-window.preview.toggleActual(); // 切换底部实际开关
-window.preview.flow.setEnabled(false); // 关闭流光
+window.preview.replay();
+window.preview.pause();
+window.preview.play();
+window.preview.setLoop(false);
+window.preview.setSpeed(1.5);
+window.preview.time;
+window.preview.phase;
+window.preview.switch; // 当前开关是否打开
 ```
 
 这是引导与开关的前端演示，真实收图能力和业务状态需由宿主接入。
-未转换为 Lottie，未验收原生 App 播放器或真机 WebView。
+未单独验收原生 App 播放器或真机 WebView。
