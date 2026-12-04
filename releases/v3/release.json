@@ -119,23 +119,24 @@
     },
     {
       "id": "sipplay-logo-christmas",
-      "name": "SipPlay Logo · 圣诞换装转换",
-      "preview": "logo-christmas/index.html?v=logo-christmas-20261204-r1",
-      "download": "logo-christmas/sipplay-logo-christmas.html?v=logo-christmas-20261204-r1",
-      "source": "logo-christmas/logo-transition.js?v=logo-christmas-20261204-r1",
-      "package": "logo-christmas/source.zip?v=logo-christmas-20261204-r1",
-      "usage": "logo-christmas/USAGE.txt?v=logo-christmas-20261204-r1",
+      "name": "SipPlay Logo · 生长与圣诞换装",
+      "preview": "logo-christmas/index.html?v=logo-christmas-20261204-r2",
+      "download": "logo-christmas/sipplay-logo-christmas.html?v=logo-christmas-20261204-r2",
+      "source": "logo-christmas/logo-growth-transition.js?v=logo-christmas-20261204-r2",
+      "package": "logo-christmas/source.zip?v=logo-christmas-20261204-r2",
+      "usage": "logo-christmas/USAGE.txt?v=logo-christmas-20261204-r2",
       "states": [
+        "growing",
         "original",
         "christmas",
         "transitioning",
         "paused",
         "reduced-motion"
       ],
-      "duration": 1.5,
+      "duration": 3.7,
       "size": "画布 1254×1235 / 默认布局宽 80",
-      "fileSize": 73287,
-      "revision": "logo-christmas-20261204-r1"
+      "fileSize": 455971,
+      "revision": "logo-christmas-20261204-r2"
     }
   ],
   "updated": "2026-12-04"

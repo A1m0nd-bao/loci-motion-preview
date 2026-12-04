@@ -1,14 +1,17 @@
-SipPlay 原始 Logo ↔ 圣诞 Logo · 同尺寸对齐转换
+SipPlay Logo · 路径生长与圣诞换装 · r2
 
-两份原 SVG 统一到 viewBox 0 0 1254 1235；以共同的 S 轮廓对齐位置和大小，背景卡片统一边界，修正画布留白差。转换过程 S 不移动、不缩放。original-aligned.svg 和 christmas-aligned.svg 可直接用于同位置切换；original-source.svg 和 christmas-source.svg 是未修改的用户原始素材。
+组合来源：库内 L2-54「S logo - transparent path entrance 2s」及 W3-07 已对齐的圣诞换装。生长直接使用原 Lottie JSON，未改动路径与原始 60 FPS / 2 秒时间线。
 
-单次转换 1.5 秒：背景柔和变色，松枝、冬青、灯串错峰进入，圣诞帽轻轻落位，挂饰小幅摆动收稳，灯光与星芒最后点亮。切回按当前进度反向衔接。图形保留原路径、渐变、蒙版和裁切。
+时间线：0–2 秒路径生长、叠影与渐变成型；2–2.2 秒停留；2.2–3.7 秒帽子、松枝、灯饰顺滑进入；之后停在圣诞终态。生长段的最后一帧保持在原渲染层上，继续承接圣诞装饰。S 的布局坐标和大小全程固定，生长之后没有切图或缩放。
+画布统一为 1254×1235；原始 S 坐标经固定仿射映射 (x,y)→(.957x+120,.957y+146) 对齐圣诞版。帽子在独立前景 SVG 中，保持遮挡关系。底板边界沿用对齐版本。
 
-预览：sipplay-logo-christmas.html，HTML 自包含。默认自动往返预览，两端停留；点击 Logo 关闭自动往返并切换状态。站点播放/暂停、速度和循环开关有效。
-组件：logo-transition.js 中注册 <sipplay-logo-christmas>。默认布局宽 80px，宽高比 1254/1235，透明留白已计入；主体卡片约占画布宽 88.6%。用 CSS 宽度控制布局。组件内部已有按钮，不要再嵌套按钮。
-调用 el.setState(true/false)，或设置/移除 christmas 属性。支持 paused / rate 属性、pause()/resume()。组件默认静止，示例 HTML 的宿主脚本提供自动往返。后台暂停，卸载清理。减少动态效果时直接切换终态。
-事件：activate、motion-start、motion-finish。真实节日状态、路由和业务由宿主管理。
+预览 HTML 默认播放完整序列、停留并反向循环。点击 Logo 后关闭自动循环，在「已成型原始 Logo」与「圣诞版」之间切换。站点播放/暂停、速度、循环开关有效。
+组件 <sipplay-logo-christmas intro> 自动播放入场；不设 intro 时默认显示已成型原始 Logo。el.playIntro() 重播，setState(true/false) 在原始与圣诞态间连续切换；pause()/resume()、paused / rate 属性有效。后台暂停、移除清理，减少动态效果时直达目标静态状态。
+运行时：Web SVG + lottie-web 5.12.2，已内嵌到 HTML 和 logo-growth-transition.js，独立 HTML 可离线打开。source-preview.html 及配套 JS 是可读源码版本。MIT 运行时许可证已附。无需网络和外部图片。
 
-W3-07，2026-12-04，Web SVG 动效。已检查首态、过渡关键态、终态、反向与中途切换、减少动态效果。未转换为 Lottie，未进行原生 App 真机验收。
+原始生长文件：source-growth.json，与库内 L2-54 字节一致。
+原始生长库地址：./lotties/未分类/01-路径出场-2秒-Lottie-21dbac89.json。
+对齐后的两份 SVG 另附，前一版单独换装素材在旧交付包中保留。
 
-可读源码：先载入 art-source.js，再载入 component-source.js；正式使用可直接载入 logo-transition.js 单文件。
+验证：Chrome，生长、接缝、换装、反向和中途切换、暂停与减少动态效果；原生 App 真机未验证。这是 Web 组合预览，不是新导出的整体 Lottie 文件。
+W3-07，2026-12-04 r2。
