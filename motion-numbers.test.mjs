@@ -18,13 +18,13 @@ const index = createMotionIndex(catalog);
 
 const counts = {};
 for (const entry of catalog.entries) counts[seriesKey(entry)] = (counts[seriesKey(entry)] || 0) + 1;
-assert.equal(catalog.entries.length, 239);
-assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 238);
-assert.deepEqual(counts, { W1: 23, W2: 38, W3: 6, L1: 20, LP: 24, L2: 60, R: 37, V: 16, G: 6, M: 6, P: 3 });
+assert.equal(catalog.entries.length, 240);
+assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 239);
+assert.deepEqual(counts, { W1: 23, W2: 38, W3: 7, L1: 20, LP: 24, L2: 60, R: 37, V: 16, G: 6, M: 6, P: 3 });
 assert.equal(catalog.next_free.W2, "W2-39");
-assert.equal(catalog.next_free.W3, "W3-07");
+assert.equal(catalog.next_free.W3, "W3-08");
 assert.equal(catalog.counts.W2, 38);
-assert.equal(catalog.counts.W3, 6);
+assert.equal(catalog.counts.W3, 7);
 assert.deepEqual(
   catalog.entries.filter((entry) => entry.status === "已下线").map((entry) => entry.number).sort(),
   ["L2-57", "V-16", "W2-35", "W2-36", "W2-37", "W2-38"],
@@ -67,7 +67,7 @@ for (const id of webIds) {
 
 const pageSource = `${slice(app, "const publishedV2", "const localDrafts")}\n${slice(app, "const publishedV3", "const pageGroups")}`;
 const pages = [...pageSource.matchAll(/"id":\s*"([^"]+)"[\s\S]*?"file":\s*"([^"]+)"/g)].map((match) => ({ id: match[1], file: match[2] }));
-assert.equal(pages.length, 40);
+assert.equal(pages.length, 41);
 for (const page of pages) {
   const webRelease = page.file.includes("/releases/v3/") ? "v3" : "v2";
   const windowName = webRelease === "v3" ? "Web v3" : "Web v2";
@@ -275,7 +275,7 @@ function slice(source, start, end) {
 
 console.log(`motion numbers: ${catalog.entries.length} entries, ${manifest.items.length} manifest items, ${l1.items.length} L1 segments, ${webIds.length + pages.length + motionIds.length} interactive ids`);
 
-expectNumber({ id: "sipplay-christmas-snow", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-snow/index.html?v=christmas-20261203-r12" }, "W3-04");
+expectNumber({ id: "sipplay-christmas-snow", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-snow/index.html?v=christmas-20261204-r13" }, "W3-04");
 
 expectNumber({ id: "sipplay-christmas-gift", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-gift/index.html?v=christmas-20261203-r7" }, "W3-05");
 

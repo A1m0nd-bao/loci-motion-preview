@@ -404,9 +404,9 @@ const publishedV3 = [
   {
     "id": "sipplay-christmas-snow",
     "name": "圣诞飘雪 · 纯净透明叠层",
-    "note": "恢复最初的白色细雪：小雪粒、轻风自然漂移、少量白色雪花；黑底无文字，另附透明叠层。",
-    "file": "./releases/v3/christmas-snow/index.html?v=christmas-20261203-r12",
-    "download": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r12",
+    "note": "原始白色细雪节奏，雪片轻微侧倾与前后摆动，呈现克制的薄片透视感；黑底无文字，附透明叠层。",
+    "file": "./releases/v3/christmas-snow/index.html?v=christmas-20261204-r13",
+    "download": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261204-r13",
     "symbol": "❄",
     "tags": "雪 圣诞 christmas snow 透明 背景 粒子 白色 细雪 纯净",
     "category": "奖励与活动",
@@ -432,6 +432,17 @@ const publishedV3 = [
     "symbol": "✦",
     "tags": "按钮 邀请 奖励 圣诞 christmas invite rewards 流光 礼盒 丝带 搅动 柔光",
     "category": "奖励与活动",
+    "published": true
+  },
+  {
+    "id": "sipplay-logo-christmas",
+    "name": "SipPlay Logo · 圣诞换装转换",
+    "note": "两版按 S 轮廓对齐，字标保持同一位置和大小；帽子、松枝与灯饰顺滑进入，支持反向切换。",
+    "file": "./releases/v3/logo-christmas/index.html?v=logo-christmas-20261204-r1",
+    "download": "./releases/v3/logo-christmas/sipplay-logo-christmas.html?v=logo-christmas-20261204-r1",
+    "symbol": "S",
+    "tags": "SipPlay logo 圣诞 christmas 品牌 换装 转换 对齐",
+    "category": "品牌与节日",
     "published": true
   }
 ];
@@ -2456,7 +2467,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261203-r12`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=logo-christmas-20261204-r1`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

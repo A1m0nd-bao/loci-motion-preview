@@ -1,0 +1,14 @@
+SipPlay 原始 Logo ↔ 圣诞 Logo · 同尺寸对齐转换
+
+两份原 SVG 统一到 viewBox 0 0 1254 1235；以共同的 S 轮廓对齐位置和大小，背景卡片统一边界，修正画布留白差。转换过程 S 不移动、不缩放。original-aligned.svg 和 christmas-aligned.svg 可直接用于同位置切换；original-source.svg 和 christmas-source.svg 是未修改的用户原始素材。
+
+单次转换 1.5 秒：背景柔和变色，松枝、冬青、灯串错峰进入，圣诞帽轻轻落位，挂饰小幅摆动收稳，灯光与星芒最后点亮。切回按当前进度反向衔接。图形保留原路径、渐变、蒙版和裁切。
+
+预览：sipplay-logo-christmas.html，HTML 自包含。默认自动往返预览，两端停留；点击 Logo 关闭自动往返并切换状态。站点播放/暂停、速度和循环开关有效。
+组件：logo-transition.js 中注册 <sipplay-logo-christmas>。默认布局宽 80px，宽高比 1254/1235，透明留白已计入；主体卡片约占画布宽 88.6%。用 CSS 宽度控制布局。组件内部已有按钮，不要再嵌套按钮。
+调用 el.setState(true/false)，或设置/移除 christmas 属性。支持 paused / rate 属性、pause()/resume()。组件默认静止，示例 HTML 的宿主脚本提供自动往返。后台暂停，卸载清理。减少动态效果时直接切换终态。
+事件：activate、motion-start、motion-finish。真实节日状态、路由和业务由宿主管理。
+
+W3-07，2026-12-04，Web SVG 动效。已检查首态、过渡关键态、终态、反向与中途切换、减少动态效果。未转换为 Lottie，未进行原生 App 真机验收。
+
+可读源码：先载入 art-source.js，再载入 component-source.js；正式使用可直接载入 logo-transition.js 单文件。

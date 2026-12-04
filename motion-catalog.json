@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03",
+  "version": "2026-12-04",
   "source": "Frozen numbers from /workspace/motion-index-20261201 plus new prefixes for previously unnumbered entries.",
   "rules": [
     "Numbers are frozen. Never renumber. Never reuse a number.",
@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-07",
+    "W3": "W3-08",
     "L1": "L1-20",
     "L2": "L2-61",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 6
+    "W3": 7
   },
   "entries": [
     {
@@ -876,9 +876,9 @@
       "id": "sipplay-christmas-snow",
       "window": "Web v3",
       "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-snow/index.html?v=christmas-20261203-r12",
-      "file": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r12；./releases/v3/christmas-snow/USAGE.txt?v=christmas-20261203-r12",
-      "notes": "Web v3 当前调整版（2026-12-03 r12）。恢复最初的白色细雪：小雪粒、轻风自然漂移、少量白色雪花；黑底无文字，另附透明叠层。",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-snow/index.html?v=christmas-20261204-r13",
+      "file": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261204-r13；./releases/v3/christmas-snow/USAGE.txt?v=christmas-20261204-r13",
+      "notes": "Web v3 当前调整版（2026-12-04 r13）。原始白色细雪节奏，雪片轻微侧倾与前后摆动，呈现克制的薄片透视感；黑底无文字，附透明叠层。",
       "related": "",
       "editable_in_tuner": false
     },
@@ -3142,6 +3142,19 @@
       "file": "./lotties/圣诞活动/christmas-gift-loop.lottie；./lotties/圣诞活动/christmas-gift-loop.json",
       "notes": "2026-12-03，Web r7 礼盒 18° 左开盖转换。循环 2.15 秒；JSON 约 155KB，dotLottie 约 34KB。保留渐变、遮罩与庆祝；Skottie 已检查，原生端未验收。",
       "related": "W3-05 圣诞礼盒 · 向左开盖庆祝",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-07",
+      "alias_of": null,
+      "title": "SipPlay Logo · 圣诞换装转换",
+      "id": "sipplay-logo-christmas",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/logo-christmas/index.html?v=logo-christmas-20261204-r1",
+      "file": "./releases/v3/logo-christmas/sipplay-logo-christmas.html?v=logo-christmas-20261204-r1；./releases/v3/logo-christmas/USAGE.txt?v=logo-christmas-20261204-r1",
+      "notes": "Web v3 当前调整版（2026-12-04）。两版按 S 轮廓对齐，字标保持同一位置和大小；帽子、松枝与灯饰顺滑进入，支持反向切换。",
+      "related": "",
       "editable_in_tuner": false
     }
   ]

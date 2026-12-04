@@ -62,11 +62,11 @@
     {
       "id": "sipplay-christmas-snow",
       "name": "圣诞飘雪 · 纯净透明叠层",
-      "preview": "christmas-snow/index.html?v=christmas-20261203-r12",
-      "download": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r12",
-      "source": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261203-r12",
-      "package": "christmas-snow/source.zip?v=christmas-20261203-r12",
-      "usage": "christmas-snow/USAGE.txt?v=christmas-20261203-r12",
+      "preview": "christmas-snow/index.html?v=christmas-20261204-r13",
+      "download": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261204-r13",
+      "source": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261204-r13",
+      "package": "christmas-snow/source.zip?v=christmas-20261204-r13",
+      "usage": "christmas-snow/USAGE.txt?v=christmas-20261204-r13",
       "states": [
         "idle",
         "paused",
@@ -74,8 +74,8 @@
       ],
       "size": "随容器自适应",
       "duration": null,
-      "fileSize": 4512,
-      "revision": "christmas-20261203-r12"
+      "fileSize": 5213,
+      "revision": "christmas-20261204-r13"
     },
     {
       "id": "sipplay-christmas-gift",
@@ -116,7 +116,27 @@
       "duration": 1.36,
       "fileSize": 166070,
       "revision": "christmas-20261203-r7"
+    },
+    {
+      "id": "sipplay-logo-christmas",
+      "name": "SipPlay Logo · 圣诞换装转换",
+      "preview": "logo-christmas/index.html?v=logo-christmas-20261204-r1",
+      "download": "logo-christmas/sipplay-logo-christmas.html?v=logo-christmas-20261204-r1",
+      "source": "logo-christmas/logo-transition.js?v=logo-christmas-20261204-r1",
+      "package": "logo-christmas/source.zip?v=logo-christmas-20261204-r1",
+      "usage": "logo-christmas/USAGE.txt?v=logo-christmas-20261204-r1",
+      "states": [
+        "original",
+        "christmas",
+        "transitioning",
+        "paused",
+        "reduced-motion"
+      ],
+      "duration": 1.5,
+      "size": "画布 1254×1235 / 默认布局宽 80",
+      "fileSize": 73287,
+      "revision": "logo-christmas-20261204-r1"
     }
   ],
-  "updated": "2026-12-03"
+  "updated": "2026-12-04"
 }
