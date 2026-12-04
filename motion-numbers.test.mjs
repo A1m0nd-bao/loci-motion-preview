@@ -139,7 +139,7 @@ for (const [name, size, digest] of [
 }
 assert.equal(existsSync(new URL("releases/v2/input-bar/index.html", root)), false);
 const v2Release = JSON.parse(read("releases/v2/release.json"));
-assert.equal(v2Release.catalogRevision, "cheers-kinetic-20261203-r2");
+assert.equal(v2Release.catalogRevision, "cheers-smooth-20261204");
 assert.equal(v2Release.handoff.file, "sipplay-motion-v2.zip");
 assert.equal(v2Release.handoff.date, "2026-11-25");
 assert.equal(v2Release.handoff.webComponents, 34);
