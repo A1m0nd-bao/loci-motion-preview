@@ -1,5 +1,5 @@
 import { previewClock } from './release-runtime.js?v=20261126';
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from './page-preview.js?v=christmas-bottom-bar-20261207';
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from './page-preview.js?v=christmas-bottom-bar-20261207-clean';
 
 const sources = new Map();
 

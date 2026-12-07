@@ -1,32 +1,7 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SipPlay · 圣诞底部导航</title>
-<style>
-:root{color-scheme:dark;font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#f9eee3;background:#130d10;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 44%,#35202a 0,transparent 58%),#130d10}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #eed9a7;outline-offset:5px}button{touch-action:manipulation}header{height:104px;max-width:1180px;margin:auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:650;letter-spacing:-.6px}.brand svg{width:22px;height:25px}.edition{font-size:11px;color:#af9a9e;letter-spacing:2px}main{max-width:1020px;margin:0 auto;padding:56px 32px 50px;text-align:center}h1{font-size:clamp(30px,4.2vw,44px);line-height:1.3;letter-spacing:-1.5px;font-weight:520;margin:0 0 17px}.intro{font-size:13px;color:#b49fa4;letter-spacing:.4px;margin:0}.stage{position:relative;min-height:302px;display:flex;align-items:center;justify-content:center;margin:18px 0 0}.bar-frame{width:562.5px;max-width:100%;transition:width .28s ease}body.original .bar-frame{width:375px}.underlight{position:absolute;pointer-events:none;width:55%;height:1px;bottom:58px;background:linear-gradient(90deg,transparent,#a2746d50,transparent)}.state{display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px;min-height:22px;color:#d2bebe}.state .dot{width:4px;height:4px;border-radius:50%;background:#edce90}.state small{font-size:11px;color:#8c757e}.controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:24px;margin:36px auto 0}.size-control{padding:3px;border:1px solid #5e424b80;border-radius:8px;display:flex;gap:2px;background:#20151c}.size-control button{padding:8px 15px;border:0;border-radius:5px;color:#ab949c;background:transparent;font-size:12px}.size-control button[aria-pressed=true]{color:#f3e3d7;background:#50343e;box-shadow:0 1px 3px #0003}.play{display:flex;align-items:center;gap:7px;border:0;padding:10px 0;background:transparent;color:#d9c5c5;font-size:12px}.play svg{width:13px;height:13px}select{color:#bda9af;border:0;background:#20151c;border-radius:5px;padding:8px;font-size:12px}.hints{margin:36px 0 0;color:#806d76;font-size:11px;letter-spacing:.3px}footer{max-width:1084px;margin:28px auto 0;padding:22px 32px;display:flex;justify-content:space-between;border-top:1px solid #3a273180;font-size:10px;letter-spacing:1px;color:#765f6a}footer span:last-child{letter-spacing:.3px}.reduced-control{display:flex;align-items:center;gap:6px;color:#ac969e;font-size:11px;cursor:pointer}.reduced-control input{accent-color:#d6b57a}
-@media(max-width:600px){header{padding:0 24px;height:88px}.edition{letter-spacing:1px;font-size:9px}main{padding:54px 10px 20px}.intro{font-size:12px}.stage{min-height:248px;margin:8px -10px 0}.underlight{bottom:35px}.controls{gap:18px 24px;margin:32px auto 0;max-width:330px}.hints{font-size:10px;letter-spacing:0}footer{margin:32px 24px 0;padding:20px 0;font-size:9px}h1{letter-spacing:-1px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-body.embed{background:transparent;min-height:0;width:375px;max-width:100%;overflow:hidden}body.embed header,body.embed footer,body.embed main>:not(.stage){display:none}body.embed main{margin:0;padding:0;width:100%}body.embed .stage{min-height:0;margin:0}body.embed .bar-frame{width:375px}body.embed .underlight{display:none}
-</style>
-</head>
-<body>
-<header><div class="brand"><svg viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="M12 1 20 11h-4l6 9H2l6-9H4L12 1Z" fill="#bfcab6"/><path d="M12 20v6" stroke="#bfcab6" stroke-width="3"/><circle cx="12" cy="8" r="1.5" fill="#9a3d49"/><circle cx="8" cy="16" r="1.5" fill="#9a3d49"/><circle cx="16" cy="17" r="1" fill="#d2ae6f"/></svg>SipPlay</div><span class="edition">CHRISTMAS EDITION</span></header>
-<main>
-<h1>圣诞，轻轻一点。</h1>
-<p class="intro">积雪、暖灯，还有每一次切换的小小回应。</p>
-<div class="stage"><div class="bar-frame"><sipplay-christmas-bar value="home"></sipplay-christmas-bar></div><div class="underlight"></div></div>
-<div class="state" role="status" aria-live="polite"><span class="dot"></span><span id="current">首页</span><small id="description">小屋亮灯，轻轻落定</small></div>
-<div class="controls">
-<div class="size-control" role="group" aria-label="预览尺寸"><button id="actual" aria-pressed="false">原始尺寸</button><button id="enlarge" aria-pressed="true">放大预览</button></div>
-<button class="play" id="autoplay" aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11L13 8z"/></svg><span>自动演示</span></button>
-<select id="speed" aria-label="播放速度"><option value="1">1× 速度</option><option value="0.5">0.5× 慢放</option></select>
-<label class="reduced-control"><input id="reduced" type="checkbox">减少动态</label>
-</div>
-<p class="hints">点击图标切换 · 再点重播 · 支持 ← → 方向键</p>
-</main>
-<footer><span>FOUR LITTLE CHRISTMAS MOMENTS</span><span>375 × 106 · SVG / HTML</span></footer>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圣诞底部 Tab</title>
+<style>:root{color-scheme:dark;background:#130d10}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}body{display:grid;place-items:center;overflow:hidden}main{width:min(562.5px,100%)}body.embed{display:block;width:375px;max-width:100%;height:106px;background:transparent}body.embed main{width:100%}</style></head>
+<body><main><sipplay-christmas-bar value="home"></sipplay-christmas-bar></main>
 <template id="christmas-template">
 <style>
 :host{display:block;width:100%;aspect-ratio:375/106;position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent}.art{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}.icon-motion{transform-box:view-box;transform:translateY(0) scale(1) rotate(0deg)}.home{transform-origin:66.6px 59px}.chat{transform-origin:147px 45px}.add{transform-origin:227.7px 35px}.user{transform-origin:307px 60px}.icon-tone{opacity:1;filter:none}.selected .icon-tone{opacity:1;filter:none}nav{position:absolute;inset:0}button{position:absolute;top:24.5%;width:17%;height:44%;min-height:44px;padding:0;background:transparent;border:0;border-radius:15px;cursor:pointer;touch-action:manipulation;outline-offset:1px}button:nth-child(1){left:9.2%}button:nth-child(2){left:30.7%}button:nth-child(3){left:52.3%}button:nth-child(4){left:73.5%}button:focus-visible{outline:1.5px solid #ffe4a6}button:disabled{cursor:default}.selection-light{transform-box:view-box;pointer-events:none;transition:transform .32s cubic-bezier(.2,.8,.2,1)}.current-marker{position:absolute;left:9.2%;top:63%;width:17%;height:4px;display:grid;place-items:center;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.current-marker::after{content:"";width:3px;height:3px;border-radius:50%;background:#ffdda1;box-shadow:0 0 5px #ffc26c90}.snow-spark{position:absolute;left:0;top:0;width:3px;height:3px;border-radius:50%;background:#fff1d5;pointer-events:none;opacity:0}.sparkles{position:absolute;inset:0;pointer-events:none;overflow:visible}.reduced .icon-tone{transition:none}.reduced .selection-light,.reduced .current-marker{transition:none}@media(prefers-reduced-motion:reduce){.icon-tone,.selection-light,.current-marker{transition:none}}
@@ -993,13 +968,6 @@ class ChristmasBar extends HTMLElement{
  finish(){for(const a of this.runs.values())a.cancel();this.runs.clear();this.clearSparks()}
 }
 customElements.define('sipplay-christmas-bar',ChristmasBar);
-const bar=document.querySelector('sipplay-christmas-bar');const descriptions=['小屋亮灯，轻轻落定','花环轻摇，暖意回应','挂饰回弹，灵感就位','雪人跳起，向你问好'];let timer=null;const demo=document.getElementById('autoplay');
-function stop(){clearTimeout(timer);timer=null;demo.setAttribute('aria-pressed','false');demo.querySelector('span').textContent='自动演示'}
-function start(){demo.setAttribute('aria-pressed','true');demo.querySelector('span').textContent='停止演示';const tick=()=>{if(document.hidden){stop();return}bar.select(values[(values.indexOf(bar.value)+1)%4]);timer=setTimeout(tick,1600/bar.speed)};tick()}
-bar.addEventListener('nav-change',e=>{document.getElementById('current').textContent=e.detail.label;document.getElementById('description').textContent=descriptions[e.detail.index]});bar.addEventListener('pointerdown',stop);bar.addEventListener('keydown',stop);
-demo.addEventListener('click',()=>timer?stop():start());
-document.getElementById('actual').onclick=()=>{document.body.classList.add('original');document.getElementById('actual').setAttribute('aria-pressed','true');document.getElementById('enlarge').setAttribute('aria-pressed','false')};document.getElementById('enlarge').onclick=()=>{document.body.classList.remove('original');document.getElementById('actual').setAttribute('aria-pressed','false');document.getElementById('enlarge').setAttribute('aria-pressed','true')};
-document.getElementById('speed').onchange=e=>bar.setAttribute('speed',e.target.value);document.getElementById('reduced').onchange=e=>{stop();bar.toggleAttribute('reduced',e.target.checked)};document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});window.addEventListener('pagehide',()=>{stop();bar.finish()});
-})();
-</script>
-</body></html>
+
+window.addEventListener('pagehide',()=>document.querySelector('sipplay-christmas-bar')?.finish());
+})();</script></body></html>

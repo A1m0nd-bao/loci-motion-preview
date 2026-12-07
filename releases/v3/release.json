@@ -142,11 +142,11 @@
     {
       "id": "sipplay-christmas-bottom-bar",
       "name": "圣诞底部 Tab · 小剧场",
-      "preview": "christmas-bottom-bar/index.html?v=christmas-bottom-bar-20261207",
-      "download": "christmas-bottom-bar/sipplay-christmas-bottom-bar-v2.html?v=christmas-bottom-bar-20261207",
-      "source": "christmas-bottom-bar/sipplay-christmas-bar-v2.js?v=christmas-bottom-bar-20261207",
-      "package": "christmas-bottom-bar/source.zip?v=christmas-bottom-bar-20261207",
-      "usage": "christmas-bottom-bar/USAGE.md?v=christmas-bottom-bar-20261207",
+      "preview": "christmas-bottom-bar/index.html?v=christmas-bottom-bar-20261207-clean",
+      "download": "christmas-bottom-bar/sipplay-christmas-bottom-bar-v2.html?v=christmas-bottom-bar-20261207-clean",
+      "source": "christmas-bottom-bar/sipplay-christmas-bar-v2.js?v=christmas-bottom-bar-20261207-clean",
+      "package": "christmas-bottom-bar/source.zip?v=christmas-bottom-bar-20261207-clean",
+      "usage": "christmas-bottom-bar/USAGE.md?v=christmas-bottom-bar-20261207-clean",
       "states": [
         "home",
         "chat",
@@ -156,8 +156,8 @@
       ],
       "size": "375×106",
       "duration": 1.23,
-      "fileSize": 3155821,
-      "revision": "christmas-bottom-bar-20261207"
+      "fileSize": 3149142,
+      "revision": "christmas-bottom-bar-20261207-clean"
     }
   ],
   "updated": "2026-12-07"
