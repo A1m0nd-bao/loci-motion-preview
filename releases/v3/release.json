@@ -63,11 +63,11 @@
     {
       "id": "sipplay-christmas-snow",
       "name": "圣诞飘雪 · 立体雪花与暖光",
-      "preview": "christmas-snow/index.html?v=christmas-20261207-r17",
-      "download": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r17",
-      "source": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r17",
-      "package": "christmas-snow/source.zip?v=christmas-20261207-r17",
-      "usage": "christmas-snow/USAGE.txt?v=christmas-20261207-r17",
+      "preview": "christmas-snow/index.html?v=christmas-20261207-r18",
+      "download": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r18",
+      "source": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r18",
+      "package": "christmas-snow/source.zip?v=christmas-20261207-r18",
+      "usage": "christmas-snow/USAGE.txt?v=christmas-20261207-r18",
       "states": [
         "idle",
         "paused",
@@ -75,8 +75,8 @@
       ],
       "size": "随容器自适应",
       "duration": null,
-      "fileSize": 12111,
-      "revision": "christmas-20261207-r17"
+      "fileSize": 12534,
+      "revision": "christmas-20261207-r18"
     },
     {
       "id": "sipplay-christmas-gift",
