@@ -360,9 +360,9 @@ const publishedV2 = [
   {
     "id": "sipplay-cheers-popup",
     "name": "Sipplay Plus · 碰杯弹窗",
-    "note": "3.9 秒碰杯循环 · 靠近段连续衔接，保留双手淡入、杯沿闪光与暖色 / 淡紫背光；Done / Escape 关闭，支持重播。",
-    "file": "./releases/v2/cheers-popup/index.html?v=cheers-smooth-20261204",
-    "download": "./releases/v2/cheers-popup/cheers-popup.html?v=cheers-smooth-20261204",
+    "note": "3.9 秒碰杯循环 · 手腕不再拉伸，前臂随手自然跟随；保留双手淡入、杯沿闪光与暖色 / 淡紫背光。",
+    "file": "./releases/v2/cheers-popup/index.html?v=cheers-wrist-20261207",
+    "download": "./releases/v2/cheers-popup/cheers-popup.html?v=cheers-wrist-20261207",
     "symbol": "✦",
     "tags": "Sipplay Plus · 碰杯弹窗 道具 数量 碰杯 弹窗",
     "published": true
@@ -2467,7 +2467,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261207-r16`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=cheers-wrist-20261207`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }
