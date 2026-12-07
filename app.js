@@ -1,4 +1,4 @@
-import { createPageController } from './page-controller.js?v=christmas-bottom-bar-20261207-clean';
+import { createPageController } from './page-controller.js?v=christmas-invitation-20261207-r1';
 import { motionMotions } from "./motion/catalog.js?v=20261029-release-v1";
 import { renderFamilyPanel } from "./lottie-families.js?v=20261030-isolated";
 import { setupConvertedWindow, showConvertedEntry } from "./motion-lottie-window.js?v=20261201-quiet";
@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=christmas-bottom-bar-20261207-clean";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=christmas-invitation-20261207-r1";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -455,6 +455,17 @@ const publishedV3 = [
     "tags": "圣诞 底部 导航 Tab 切换 christmas home chat add user 小屋 花环 挂饰 雪人",
     "category": "基础控件",
     "published": true
+  },
+  {
+    "id": "sipplay-christmas-invitation",
+    "name": "圣诞邀请函 · 邀请码领取",
+    "note": "按圣诞四状态稿还原：雪景信封与火漆拆封、礼盒邀请码页、错误反馈和200蓝宝石奖励杯；沿用参考2秒抽卡节奏，附可编辑素材与独立HTML。",
+    "file": "./releases/v3/christmas-invitation/sipplay-christmas-invitation.html?v=christmas-invitation-20261207-r1",
+    "download": "./releases/v3/christmas-invitation/sipplay-christmas-invitation.html?v=christmas-invitation-20261207-r1",
+    "symbol": "✉",
+    "tags": "圣诞 christmas 邀请 邀请码 信封 火漆 礼盒 蓝宝石 奖励 invitation code redeem",
+    "category": "奖励与活动",
+    "published": true
   }
 ];
 const v3Entries = [...publishedV3];
@@ -678,7 +689,7 @@ seedHomeChrome();
 async function loadMotionCatalog() {
   if (motionCatalogReady()) return;
   try {
-    const response = await fetch("./motion-catalog.json");
+    const response = await fetch("./motion-catalog.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(String(response.status));
     setMotionCatalog(await response.json());
   } catch (error) {
@@ -2478,7 +2489,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-bottom-bar-20261207-clean`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-invitation-20261207-r1`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

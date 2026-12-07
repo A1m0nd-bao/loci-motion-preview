@@ -158,6 +158,30 @@
       "duration": 1.23,
       "fileSize": 3149142,
       "revision": "christmas-bottom-bar-20261207-clean"
+    },
+    {
+      "id": "sipplay-christmas-invitation",
+      "name": "圣诞邀请函 · 邀请码领取",
+      "preview": "christmas-invitation/index.html?v=christmas-invitation-20261207-r1",
+      "download": "christmas-invitation/sipplay-christmas-invitation.html?v=christmas-invitation-20261207-r1",
+      "source": "christmas-invitation/sipplay-christmas-invitation.html?v=christmas-invitation-20261207-r1",
+      "package": "christmas-invitation/source.zip?v=christmas-invitation-20261207-r1",
+      "usage": "christmas-invitation/USAGE.md?v=christmas-invitation-20261207-r1",
+      "states": [
+        "closed",
+        "opening",
+        "empty",
+        "filled",
+        "error",
+        "redeeming",
+        "success",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "375×812，随容器宽度缩放",
+      "duration": 2,
+      "fileSize": 627789,
+      "revision": "christmas-invitation-20261207-r1"
     }
   ],
   "updated": "2026-12-07"

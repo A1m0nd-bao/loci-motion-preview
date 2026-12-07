@@ -9,6 +9,7 @@ const PHONE_SCENES = new Set([
   "sipplay-relic-journey",
   "sipplay-invitation-code",
   "sipplay-invitation-code-autumn",
+  "sipplay-christmas-invitation",
   "sipplay-gems-pack-popup",
   "sipplay-welcome-gift-collect",
 ]);

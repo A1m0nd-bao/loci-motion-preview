@@ -12,6 +12,8 @@ import {
 const chest = pageSceneSize("sipplay-chest-two-state");
 assert.deepEqual(chest, { width: 760, height: 685 });
 assert.deepEqual(pageSceneSize("sipplay-invitation-code"), { width: 375, height: 812 });
+assert.deepEqual(pageSceneSize("sipplay-christmas-invitation"), { width: 375, height: 812 });
+assert.equal(indexRowScene("sipplay-christmas-invitation"), "phone");
 assert.equal(indexRowScene("sipplay-invitation-code"), "phone");
 assert.equal(indexRowScene("sipplay-gift-pop"), "wide");
 assert.deepEqual(pageSceneSize("sipplay-relic-journey"), { width: 375, height: 812 });
@@ -69,7 +71,7 @@ assert.match(css, /\.item-comments\b/);
 assert.equal(css.includes(".item-comments-frame:empty"), false);
 const html = await readFile(new URL("./index.html", import.meta.url), "utf8");
 assert.match(html, /styles\.css\?v=quiet-fit-20261203/);
-assert.match(html, /app\.js\?v=christmas-20261207-r20/);
+assert.match(html, /app\.js\?v=christmas-invitation-20261207-r1/);
 assert.equal(css.toLowerCase().includes("f6d7a8"), false);
 assert.match(css, /\.is-web-detail \.detail-preview \{[^}]*min-height: min\(52dvh, 640px\)/);
 assert.match(css, /\.is-web-detail \.detail-frame \{[^}]*grid-template-rows: auto minmax\(0, 1fr\) min\(152px, 24dvh\)/);
@@ -78,7 +80,7 @@ assert.match(css, /\.is-web-detail \.detail-shell > \.item-comments \{[^}]*overf
 assert.equal(css.includes(".is-web-detail .detail-shell > .item-comments {") && css.includes("max-height: min(152px, 24dvh)"), false);
 assert.equal(css.includes(".is-web-detail .item-comments-frame"), false);
 const app = await readFile(new URL("./app.js", import.meta.url), "utf8");
-assert.match(app, /page-preview\.js\?v=quiet-fit-20261203/);
+assert.match(app, /page-preview\.js\?v=christmas-invitation-20261207-r1/);
 assert.match(app, /integration\.js\?v=preview-viewport-20261126/);
 const comments = await readFile(new URL("./comments/item-comments.js", import.meta.url), "utf8");
 assert.match(comments, /dataset\.mapping = "specific"/);
