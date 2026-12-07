@@ -1,4 +1,4 @@
-import { createPageController } from './page-controller.js?v=quiet-fit-20261203';
+import { createPageController } from './page-controller.js?v=christmas-bottom-bar-20261207';
 import { motionMotions } from "./motion/catalog.js?v=20261029-release-v1";
 import { renderFamilyPanel } from "./lottie-families.js?v=20261030-isolated";
 import { setupConvertedWindow, showConvertedEntry } from "./motion-lottie-window.js?v=20261201-quiet";
@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=quiet-fit-20261203";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=christmas-bottom-bar-20261207";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -443,6 +443,17 @@ const publishedV3 = [
     "symbol": "S",
     "tags": "SipPlay logo 圣诞 christmas 品牌 全部 合集 原版 抖动 色边 叠影 路径 生长 换装 对齐 L2-54 L2-55 L2-56",
     "category": "品牌与节日",
+    "published": true
+  },
+  {
+    "id": "sipplay-christmas-bottom-bar",
+    "name": "圣诞底部 Tab · 小剧场",
+    "note": "四项切换：小屋亮灯与炊烟、花环回摆、挂饰摇动、雪人点头；图标保持原色，暖光跟随选中，支持重复点击、键盘及减少动态。",
+    "file": "./releases/v3/christmas-bottom-bar/index.html?v=christmas-bottom-bar-20261207",
+    "download": "./releases/v3/christmas-bottom-bar/sipplay-christmas-bottom-bar-v2.html?v=christmas-bottom-bar-20261207",
+    "symbol": "T",
+    "tags": "圣诞 底部 导航 Tab 切换 christmas home chat add user 小屋 花环 挂饰 雪人",
+    "category": "基础控件",
     "published": true
   }
 ];
@@ -2467,7 +2478,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261207-r20`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-bottom-bar-20261207`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

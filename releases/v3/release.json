@@ -138,7 +138,27 @@
       "size": "画布 1163×1163 / 图标底板1024×1024 / 默认布局宽80",
       "fileSize": 3600,
       "revision": "logo-christmas-20261204-r6"
+    },
+    {
+      "id": "sipplay-christmas-bottom-bar",
+      "name": "圣诞底部 Tab · 小剧场",
+      "preview": "christmas-bottom-bar/index.html?v=christmas-bottom-bar-20261207",
+      "download": "christmas-bottom-bar/sipplay-christmas-bottom-bar-v2.html?v=christmas-bottom-bar-20261207",
+      "source": "christmas-bottom-bar/sipplay-christmas-bar-v2.js?v=christmas-bottom-bar-20261207",
+      "package": "christmas-bottom-bar/source.zip?v=christmas-bottom-bar-20261207",
+      "usage": "christmas-bottom-bar/USAGE.md?v=christmas-bottom-bar-20261207",
+      "states": [
+        "home",
+        "chat",
+        "add",
+        "user",
+        "reduced-motion"
+      ],
+      "size": "375×106",
+      "duration": 1.23,
+      "fileSize": 3155821,
+      "revision": "christmas-bottom-bar-20261207"
     }
   ],
-  "updated": "2026-12-04"
+  "updated": "2026-12-07"
 }

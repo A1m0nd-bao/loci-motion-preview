@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04",
+  "version": "2026-12-07",
   "source": "Frozen numbers from /workspace/motion-index-20261201 plus new prefixes for previously unnumbered entries.",
   "rules": [
     "Numbers are frozen. Never renumber. Never reuse a number.",
@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-08",
+    "W3": "W3-09",
     "L1": "L1-20",
     "L2": "L2-61",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 7
+    "W3": 8
   },
   "entries": [
     {
@@ -3155,6 +3155,19 @@
       "file": "./releases/v3/logo-christmas/all-versions.html?v=logo-christmas-20261204-r6；./releases/v3/logo-christmas/reference-idle.html?v=logo-christmas-20261204-r6；./releases/v3/logo-christmas/reference-quick.html?v=logo-christmas-20261204-r6；./releases/v3/logo-christmas/index.html?v=logo-christmas-20261204-r6；./releases/v3/logo-christmas/reference-transition.html?v=logo-christmas-20261204-r6；./releases/v3/logo-christmas/short.html?v=logo-christmas-20261204-r6；./releases/v3/logo-christmas/USAGE-all.txt?v=logo-christmas-20261204-r6",
       "notes": "Web v3 新图标适配（2026-12-04 r6）。新图标适配：左上松枝积雪、移除旧挂球与散点，S对齐新版；5种出场节奏保留，可切换预览并打包下载。",
       "related": "L2-54 路径生长；L2-55 短促片尾；L2-56 原版待机抖动（取一次）",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-08",
+      "alias_of": null,
+      "title": "圣诞底部 Tab · 小剧场",
+      "id": "sipplay-christmas-bottom-bar",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-bottom-bar/index.html?v=christmas-bottom-bar-20261207",
+      "file": "./releases/v3/christmas-bottom-bar/sipplay-christmas-bottom-bar-v2.html?v=christmas-bottom-bar-20261207；./releases/v3/christmas-bottom-bar/sipplay-christmas-bar-v2.js?v=christmas-bottom-bar-20261207；./releases/v3/christmas-bottom-bar/USAGE.md?v=christmas-bottom-bar-20261207；./releases/v3/christmas-bottom-bar/source.zip?v=christmas-bottom-bar-20261207",
+      "notes": "2026-12-07 新增。四项切换：小屋亮灯与炊烟、花环回摆、挂饰摇动、雪人点头；图标保持原色，暖光跟随选中，支持重复点击、键盘及减少动态。 原始画布375×106；主动作680–880ms，细节尾段最长约1.23秒。独立HTML与组件JS均内嵌素材，无第三方运行库。产品路由和安全区由宿主接入；原生App及真机性能未验收。",
+      "related": "",
       "editable_in_tuner": false
     }
   ]
