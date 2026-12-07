@@ -62,12 +62,12 @@
     },
     {
       "id": "sipplay-christmas-snow",
-      "name": "圣诞飘雪 · 远近雪与柔光点",
-      "preview": "christmas-snow/index.html?v=christmas-20261207-r16",
-      "download": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r16",
-      "source": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r16",
-      "package": "christmas-snow/source.zip?v=christmas-20261207-r16",
-      "usage": "christmas-snow/USAGE.txt?v=christmas-20261207-r16",
+      "name": "圣诞飘雪 · 立体雪花与暖光",
+      "preview": "christmas-snow/index.html?v=christmas-20261207-r17",
+      "download": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r17",
+      "source": "christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r17",
+      "package": "christmas-snow/source.zip?v=christmas-20261207-r17",
+      "usage": "christmas-snow/USAGE.txt?v=christmas-20261207-r17",
       "states": [
         "idle",
         "paused",
@@ -75,8 +75,8 @@
       ],
       "size": "随容器自适应",
       "duration": null,
-      "fileSize": 7845,
-      "revision": "christmas-20261207-r16"
+      "fileSize": 12111,
+      "revision": "christmas-20261207-r17"
     },
     {
       "id": "sipplay-christmas-gift",
