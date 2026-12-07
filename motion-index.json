@@ -872,13 +872,13 @@
     {
       "number": "W3-04",
       "alias_of": null,
-      "title": "圣诞飘雪 · 立体雪花与暖光",
+      "title": "圣诞飘雪 · 风感与远近景深",
       "id": "sipplay-christmas-snow",
       "window": "Web v3",
       "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-snow/index.html?v=christmas-20261207-r19",
-      "file": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r19；./releases/v3/christmas-snow/USAGE.txt?v=christmas-20261207-r19",
-      "notes": "Web v3 当前调整版（2026-12-07 r19）。圆形雪点拉开远近尺寸：细小清晰远雪与大颗虚焦近雪交错，保留右上往左下与短拖影；少量淡暖柔光，六角冰晶恢复适中尺寸，附透明叠层。",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/christmas-snow/index.html?v=christmas-20261207-r20",
+      "file": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r20；./releases/v3/christmas-snow/USAGE.txt?v=christmas-20261207-r20",
+      "notes": "Web v3 当前调整版（2026-12-07 r20）。右上往左下的缓慢阵风，近景雪点逐渐变大失焦、轮廓微变，远景细雪清晰慢飘；六角冰晶立体翻转，淡暖柔光轻微呼吸，附透明叠层。",
       "related": "",
       "editable_in_tuner": false
     },

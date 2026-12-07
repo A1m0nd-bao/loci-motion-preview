@@ -403,10 +403,10 @@ const publishedV3 = [
   },
   {
     "id": "sipplay-christmas-snow",
-    "name": "圣诞飘雪 · 立体雪花与暖光",
-    "note": "圆形雪点拉开远近尺寸：细小清晰远雪与大颗虚焦近雪交错，保留右上往左下与短拖影；少量淡暖柔光，六角冰晶恢复适中尺寸，附透明叠层。",
-    "file": "./releases/v3/christmas-snow/index.html?v=christmas-20261207-r19",
-    "download": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r19",
+    "name": "圣诞飘雪 · 风感与远近景深",
+    "note": "右上往左下的缓慢阵风，近景雪点逐渐变大失焦、轮廓微变，远景细雪清晰慢飘；六角冰晶立体翻转，淡暖柔光轻微呼吸，附透明叠层。",
+    "file": "./releases/v3/christmas-snow/index.html?v=christmas-20261207-r20",
+    "download": "./releases/v3/christmas-snow/sipplay-christmas-snow.html?v=christmas-20261207-r20",
     "symbol": "❄",
     "tags": "雪 圣诞 christmas snow 透明 白色 细雪 右上 斜飘 动态模糊 柔焦 拖影 景深 暖光 冰晶 立体 倒角",
     "category": "奖励与活动",
@@ -2467,7 +2467,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261207-r19`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-20261207-r20`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }
