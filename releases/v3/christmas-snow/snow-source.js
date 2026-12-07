@@ -4,7 +4,7 @@
   const seeded=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   class ChristmasSnow extends HTMLElement {
     static observedAttributes=['density','speed','wind','size','motion-blur','paused'];
-    constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.innerHTML=`<style>:host{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;background:transparent;contain:layout paint}.field{position:absolute;inset:0;background:transparent}.flake{position:absolute;top:0;left:0;border-radius:50%;background:#fff;pointer-events:none}.crystal{background:transparent;border-radius:0;perspective:90px;perspective-origin:50% 50%}.crystal-plane{display:block;width:100%;height:100%;transform-origin:50% 50%;backface-visibility:visible}.flake svg{display:block;width:100%;height:100%}</style><div class="field" aria-hidden="true"></div>`;this.field=this.shadowRoot.querySelector('.field');this.animations=[];this.optics=[];this.media=matchMedia('(prefers-reduced-motion: reduce)');this.sync=()=>{this.field.style.visibility=this.media.matches?'hidden':'visible';for(const a of this.animations){if(this.hasAttribute('paused')||document.hidden||this.media.matches)a.pause();else a.play()}};this.refresh=()=>this.build();}
+    constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.innerHTML=`<style>:host{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;background:transparent;contain:layout paint}.field{position:absolute;inset:0;background:transparent}.flake{position:absolute;top:0;left:0;border-radius:50%;background:#fff;pointer-events:none}.crystal{background:transparent;border-radius:0;perspective:90px;perspective-origin:50% 50%}.crystal-plane{display:block;width:100%;height:100%;transform-origin:50% 50%;backface-visibility:visible}.flake svg{display:block;width:100%;height:100%}.glow-point{background:transparent}.light-core{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fffef9 15%,rgba(var(--light-rgb),.95) 38%,rgba(var(--light-rgb),0) 75%);filter:blur(.25px)}.light-halo{position:absolute;left:50%;top:50%;width:600%;height:600%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(var(--light-rgb),.40) 0%,rgba(var(--light-rgb),.16) 26%,rgba(var(--light-rgb),0) 70%)}</style><div class="field" aria-hidden="true"></div>`;this.field=this.shadowRoot.querySelector('.field');this.animations=[];this.optics=[];this.media=matchMedia('(prefers-reduced-motion: reduce)');this.sync=()=>{this.field.style.visibility=this.media.matches?'hidden':'visible';for(const a of this.animations){if(this.hasAttribute('paused')||document.hidden||this.media.matches)a.pause();else a.play()}};this.refresh=()=>this.build();}
     connectedCallback(){this.observer=new ResizeObserver(()=>{const {width,height}=this.getBoundingClientRect();if(Math.abs(width-this.w)>1||Math.abs(height-this.h)>1)this.build()});this.observer.observe(this);this.media.addEventListener('change',this.sync);document.addEventListener('visibilitychange',this.sync);this.build()}
     disconnectedCallback(){this.observer?.disconnect();this.media.removeEventListener('change',this.sync);document.removeEventListener('visibilitychange',this.sync);for(const a of this.animations)a.cancel();this.animations=[];this.optics=[];this.field.replaceChildren()}
     attributeChangedCallback(name){if(!this.isConnected)return;if(name==='paused')this.sync();else if(name==='motion-blur')this.paintOptics();else if(name==='speed'){for(const a of this.animations)a.updatePlaybackRate(num(this,'speed',1,.2,3));this.paintOptics()}else this.build()}
@@ -38,14 +38,18 @@
       for(const a of this.animations)a.cancel();this.animations=[];this.optics=[];this.field.replaceChildren();
       const random=seeded(251225),density=num(this,'density',1,.15,2.5),size=num(this,'size',1,.5,2);
       const wind=this.hasAttribute('wind')?clamp(Number(this.getAttribute('wind'))||0,-1,1):-.72;
-      const count=clamp(Math.round(Math.max(34,W*H/10200)*density),12,240);const fragment=document.createDocumentFragment();
-      for(let i=0;i<count;i++){
-        const depth=random(),crystal=i%12===0;
-        const diameter=(crystal?7+random()*5:1.2+depth*3.5)*size;
+      const count=clamp(Math.round(Math.max(34,W*H/10200)*density),12,240);const lightCount=clamp(Math.round(Math.sqrt(W*H)/220),2,7),fragment=document.createDocumentFragment();
+      for(let i=0;i<count+lightCount;i++){
+        const light=i>=count,raw=random(),crystal=!light&&i%12===0;
+        const layer=light?'light':crystal?'mid':raw<.60?'far':raw>.84?'near':'mid';
+        const local=layer==='far'?raw/.60:layer==='near'?(raw-.84)/.16:raw;
+        const depth=layer==='far'?.10+local*.25:layer==='near'?.84+local*.16:layer==='light'?.65+raw*.16:.44+raw*.16;
+        const diameter=(light?2.3+random()*1.3:crystal?8+random()*4:layer==='far'?1.05+local*1.15:layer==='near'?3.8+local*1.3:2.2+raw*1.4)*size;
         // Seed a visible point, then trace its whole flight back to the top/right
         // and forward to the bottom/left. This fills portrait and landscape evenly.
         const pad=32,anchorX=random()*W,anchorY=random()*H;
-        const fall=28+depth*38+random()*10,slope=wind*(.72+depth*.25),vx=fall*slope;
+        const fall=layer==='far'?16+local*12+random()*3:layer==='near'?64+local*29+random()*4:layer==='light'?22+raw*12:33+raw*15+random()*3;
+        const slope=wind*(.72+depth*.25),vx=fall*slope;
         const backY=(anchorY+pad)/fall,forwardY=(H+pad-anchorY)/fall;
         const backX=vx<-.001?(W+pad-anchorX)/-vx:vx>.001?(anchorX+pad)/vx:Infinity;
         const forwardX=vx<-.001?(anchorX+pad)/-vx:vx>.001?(W+pad-anchorX)/vx:Infinity;
@@ -54,13 +58,19 @@
         const travel=fall*seconds,drift=vx*seconds,duration=seconds*1000;
         const phase=random()*Math.PI*2,cycles=.65+random()*.45;
         const sway=Math.min(3+depth*6,Math.abs(drift)*.025);
-        const flake=document.createElement('i');flake.className='flake'+(crystal?' crystal':'');flake.style.width=flake.style.height=diameter+'px';
-        if(crystal)flake.innerHTML='<span class="crystal-plane"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9 4.5l3 3 3-3M9 19.5l3-3 3 3M4 10.8l4.1-1.1-1.1-4.1M17 18.4l-1.1-4.1 4.1-1.1M4 13.2l4.1 1.1-1.1 4.1M17 5.6l-1.1 4.1 4.1 1.1"/></svg></span>';
-        else if(depth>.82)flake.style.background='radial-gradient(circle,#fff 12%,#ffffffb8 40%,#ffffff00 75%)';
-        if(!crystal&&depth>.58){flake.classList.add('soft-near');this.optics.push({el:flake,depth,diameter,vx,fall})}
-        const alpha=crystal?.58:.28+depth*.62,rotation=random()*160,spin=(random()-.5)*130,keys=[];
+        const flake=document.createElement('i');flake.className='flake'+(crystal?' crystal':'')+(light?' glow-point':'');flake.dataset.layer=layer;flake.style.width=flake.style.height=diameter+'px';
+        if(light){const warm=i===count;flake.dataset.tone=warm?'pale-warm':'soft-white';flake.style.setProperty('--light-rgb',warm?'255,236,208':'248,251,255');flake.innerHTML='<i class="light-halo"></i><i class="light-core"></i>'}
+        else if(crystal)flake.innerHTML='<span class="crystal-plane"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9 4.5l3 3 3-3M9 19.5l3-3 3 3M4 10.8l4.1-1.1-1.1-4.1M17 18.4l-1.1-4.1 4.1-1.1M4 13.2l4.1 1.1-1.1 4.1M17 5.6l-1.1 4.1 4.1 1.1"/></svg></span>';
+        else if(!light&&depth>.82)flake.style.background='radial-gradient(circle,#fff 12%,#ffffffb8 40%,#ffffff00 75%)';
+        if(layer==='near'){flake.classList.add('soft-near');this.optics.push({el:flake,depth,diameter,vx,fall})}
+        const alpha=light?.65+raw*.12:crystal?.58:layer==='far'?.20+local*.28:layer==='near'?.58+local*.16:.42+raw*.16,rotation=random()*160,spin=(random()-.5)*130,keys=[];
         for(let k=0;k<=48;k++){const p=k/48,x=x0+drift*p+(Math.sin(phase+p*Math.PI*2*cycles)-Math.sin(phase))*sway;const y=y0+travel*p;const fade=Math.min(1,p/.035,(1-p)/.035);keys.push({offset:p,transform:`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${(crystal?rotation+spin*p:0).toFixed(2)}deg)`,opacity:Math.max(0,fade)*alpha})}
         fragment.append(flake);const animation=flake.animate(keys,{duration,iterations:Infinity,easing:'linear'});animation.currentTime=before*1000;animation.updatePlaybackRate(num(this,'speed',1,.2,3));this.animations.push(animation);
+        if(light){
+          const halo=flake.querySelector('.light-halo'),period=4300+raw*1900;
+          const pulse=halo.animate([{opacity:.55},{opacity:.85},{opacity:.55}],{duration:period,iterations:Infinity,easing:'ease-in-out'});
+          pulse.currentTime=period*((i*.38196601125+.23)%1);pulse.updatePlaybackRate(num(this,'speed',1,.2,3));this.animations.push(pulse);
+        }
         if(crystal){
           const side=(i/12)%2===0?-1:1,yawBase=side*(30+depth*16),pitchBase=((i/12)%3-1)*8;
           const tiltDuration=10500+depth*5000,tiltKeys=[];
@@ -73,7 +83,7 @@
           tilt.currentTime=tiltDuration*((i*.38196601125+.29)%1);tilt.updatePlaybackRate(num(this,'speed',1,.2,3));this.animations.push(tilt);
         }
       }
-      this.field.append(fragment);this.paintOptics();this.sync();this.dispatchEvent(new CustomEvent('snow-change',{detail:{count},bubbles:true}));
+      this.field.append(fragment);this.paintOptics();this.sync();this.dispatchEvent(new CustomEvent('snow-change',{detail:{count:count+lightCount,snowCount:count,lightCount},bubbles:true}));
     }
   }
   if(!customElements.get('sipplay-christmas-snow'))customElements.define('sipplay-christmas-snow',ChristmasSnow);
