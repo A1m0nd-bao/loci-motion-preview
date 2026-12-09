@@ -117,6 +117,58 @@
       flex: 0 0 auto;
       transform-origin: bottom center;
     }
+    .attach-chip {
+      position: absolute;
+      left: 0;
+      bottom: 78px;
+      height: 36px;
+      padding: 6px 10px 6px 6px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(88, 60, 58, 0.92), rgba(44, 72, 58, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 13px;
+      line-height: 1;
+      z-index: 9;
+      opacity: 0;
+      transform: translateY(6px) scale(0.96);
+      pointer-events: none;
+      transition:
+        opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .stage.has-attached-image:has(.bar:not(.is-expanded)) .attach-chip {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .attach-chip img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+    .attach-chip-remove {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      margin-left: 2px;
+    }
+    .attach-chip-remove:hover {
+      color: #fff;
+    }
     .bar {
       position: absolute;
       left: 0;
@@ -659,9 +711,9 @@
     .field {
       position: absolute;
       z-index: 6;
-      left: calc(72px - 52px * var(--p));
+      left: calc(116px - 96px * var(--p));
       top: calc(12px + 8px * var(--p) + 112px * var(--img));
-      width: calc(561px + 131px * var(--typed) + (243px - 131px * var(--typed)) * var(--p));
+      width: calc(517px + 131px * var(--typed) + (287px - 131px * var(--typed)) * var(--p));
       height: calc(44px + 9px * var(--p));
       background: transparent;
       border: 0;
@@ -676,6 +728,115 @@
       padding: calc(12.5px - 12.5px * var(--p)) 12px calc(12.5px - 12.5px * var(--p)) calc(12.54px - 12px * var(--p));
       caret-color: #fff;
       pointer-events: auto;
+    }
+    .bulb-toggle {
+      position: absolute;
+      z-index: 7;
+      left: calc(78px - 52px * var(--p));
+      top: calc(17px + 8px * var(--p) + 112px * var(--img));
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #18181a;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      outline: none;
+      pointer-events: auto;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bar.is-expanded .bulb-toggle {
+      opacity: 0;
+      transform: scale(0.8);
+      pointer-events: none;
+    }
+    .bulb-toggle:hover {
+      background: #202024;
+      transform: scale(1.05);
+    }
+    .bulb-toggle:active {
+      transform: scale(0.9);
+      transition-duration: 0.08s;
+    }
+    .bulb-toggle.is-active {
+      background: #1d1721;
+      border-color: rgba(235, 130, 255, 0.3);
+      box-shadow: 0 0 14px rgba(232, 107, 255, 0.32);
+    }
+    .bulb-toggle .inner-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 45%, rgba(238, 120, 255, 0.4), transparent 72%);
+      opacity: 0;
+      transform: scale(0.7);
+      pointer-events: none;
+      transition:
+        opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bulb-toggle.is-active .inner-glow {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .bulb-toggle svg {
+      width: 22px;
+      height: 22px;
+      position: relative;
+      z-index: 2;
+    }
+    .bulb-toggle .bulb-outline {
+      opacity: 1;
+      transform-origin: 24px 22px;
+      transition:
+        opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bulb-toggle.is-active .bulb-outline {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+    .bulb-toggle .bulb-solid {
+      opacity: 0;
+      transform: scale(0.8);
+      transform-origin: 24px 22px;
+      transition:
+        opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bulb-toggle.is-active .bulb-solid {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .bulb-toggle .bolt-group {
+      transform-origin: 24px 20px;
+    }
+    .bulb-toggle.is-active .bolt-group {
+      animation: bulbBoltZap 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes bulbBoltZap {
+      0% { transform: scale(0.72) rotate(-6deg); }
+      48% { transform: scale(1.16) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .bulb-toggle .base-bar {
+      transform-origin: 24px 37px;
+      transition:
+        fill 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bulb-toggle.is-active .base-bar {
+      fill: #E566FF;
+      transform: scaleX(1.08);
     }
     .field::placeholder {
       color: rgba(255,255,255,0.4);
@@ -1496,6 +1657,15 @@ button:disabled{cursor:default;opacity:.4}
           </div>
         </div>
         <div class="stage" id="stage">
+          <div class="attach-chip" id="attach-chip">
+            <img src="assets/attach.png" width="24" height="24" alt="">
+            <span>1 image</span>
+            <button type="button" class="attach-chip-remove" id="attach-chip-remove" aria-label="删除图片">
+              <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
+                <path d="M5 5L13 13M13 5L5 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
         <div class="bar" id="bar" role="group" aria-label="Message composer">
 
           <div class="slot" id="slot" aria-hidden="true"></div>
@@ -1616,6 +1786,40 @@ button:disabled{cursor:default;opacity:.4}
             <span class="browse-wash" aria-hidden="true"></span>
           </div>
 
+          <button type="button" class="bulb-toggle" id="bulb-toggle" aria-pressed="false" aria-label="灵感开关">
+            <span class="inner-glow" aria-hidden="true"></span>
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="inputBulbGrad" x1="24" y1="8" x2="24" y2="33" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="48%" stop-color="#F7C6FF" />
+                  <stop offset="100%" stop-color="#E566FF" />
+                </linearGradient>
+                <mask id="inputBoltCutout">
+                  <rect width="48" height="48" fill="white" />
+                  <path class="bolt-group" d="M25.2 14.5L19.8 21.4H23.6L22.5 26.5L28.2 19.6H24.3L25.2 14.5Z" fill="black" />
+                </mask>
+              </defs>
+              <g class="bulb-outline">
+                <path
+                  d="M24 9.5C17.65 9.5 12.5 14.45 12.5 20.55C12.5 24.45 14.6 27.85 17.75 29.8C18.35 30.18 18.75 30.82 18.85 31.52L19.05 32.8H28.95L29.15 31.52C29.25 30.82 29.65 30.18 30.25 29.8C33.4 27.85 35.5 24.45 35.5 20.55C35.5 14.45 30.35 9.5 24 9.5Z"
+                  stroke="#9E9E9E"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path class="bolt-group" d="M25.2 14.5L19.8 21.4H23.6L22.5 26.5L28.2 19.6H24.3L25.2 14.5Z" fill="#9E9E9E" />
+              </g>
+              <g class="bulb-solid" mask="url(#inputBoltCutout)">
+                <path
+                  d="M24 8.3C17.0 8.3 11.3 13.78 11.3 20.55C11.3 24.88 13.62 28.66 17.12 30.82C17.56 31.1 17.86 31.56 17.93 32.08L18.18 33.8H29.82L30.07 32.08C30.14 31.56 30.44 31.1 30.88 30.82C34.38 28.66 36.7 24.88 36.7 20.55C36.7 13.78 31.0 8.3 24 8.3Z"
+                  fill="url(#inputBulbGrad)"
+                />
+              </g>
+              <rect class="base-bar" x="18.5" y="35.8" width="11" height="2.8" rx="1.4" fill="#9E9E9E" />
+            </svg>
+          </button>
+
           <label class="hint-screenreader" for="field">Your message</label>
           <textarea class="field" id="field" rows="2" spellcheck="false" autocomplete="off" enterkeyhint="send" placeholder="Your message"></textarea>
         </div>
@@ -1627,6 +1831,16 @@ button:disabled{cursor:default;opacity:.4}
   <script src="assets/motion-11.18.0.js"></script>
   <script src="assets/lottie-web-5.12.2.min.js"></script>
   <script>
+    const bulbToggle = document.getElementById("bulb-toggle");
+    if (bulbToggle) {
+      bulbToggle.addEventListener("pointerdown", (e) => e.stopPropagation());
+      bulbToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        bulbToggle.classList.toggle("is-active");
+        bulbToggle.setAttribute("aria-pressed", String(bulbToggle.classList.contains("is-active")));
+      });
+    }
+
     const animate = window.Motion && window.Motion.animate;
     if (typeof animate !== "function") {
       throw new Error("Motion.animate is not available (expected assets/motion-11.18.0.js)");
@@ -2207,6 +2421,7 @@ button:disabled{cursor:default;opacity:.4}
 
     function attachImage() {
       state.hasImage = true;
+      stage.classList.add("has-attached-image");
       if (!state.expanded) expand();
       else goImage(true);
       updateContentFlags();
@@ -2277,14 +2492,25 @@ button:disabled{cursor:default;opacity:.4}
       }
     });
 
+    const attachChipRemove = document.getElementById("attach-chip-remove");
+    if (attachChipRemove && attachRemove) {
+      attachChipRemove.addEventListener("click", (e) => {
+        e.stopPropagation();
+        attachRemove.click();
+      });
+    }
+
     document.addEventListener("pointerdown", (e) => {
       if (bar.contains(e.target)) return;
+      if (e.target.closest("#attach-chip")) return;
       if (e.target.closest(".review")) return;
       if (e.target.closest(".guide-preview")) return;
       if (e.target.closest("#mount")) return;
-      if (collapseIfEmpty()) {
-        field.blur();
+      if (typeof goTo === "function") {
+        goTo(false);
+        if (state.hasImage && typeof goImage === "function") goImage(false);
       }
+      field.blur();
     });
 
     document.addEventListener("keydown", (e) => {
