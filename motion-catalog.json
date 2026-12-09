@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-07",
+  "version": "2026-12-09",
   "source": "Frozen numbers from /workspace/motion-index-20261201 plus new prefixes for previously unnumbered entries.",
   "rules": [
     "Numbers are frozen. Never renumber. Never reuse a number.",
@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-10",
+    "W3": "W3-12",
     "L1": "L1-20",
     "L2": "L2-61",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 9
+    "W3": 11
   },
   "entries": [
     {
@@ -3181,6 +3181,32 @@
       "file": "./releases/v3/christmas-invitation/sipplay-christmas-invitation.html?v=christmas-invitation-20261207-r1；./releases/v3/christmas-invitation/USAGE.md?v=christmas-invitation-20261207-r1；./releases/v3/christmas-invitation/source.zip?v=christmas-invitation-20261207-r1",
       "notes": "2026-12-07 新增。按圣诞四状态稿还原：雪景信封与火漆拆封、礼盒邀请码页、错误反馈和200蓝宝石奖励杯；沿用参考2秒抽卡节奏，附可编辑素材与独立HTML。 兑换为演示，真实接口由宿主接入；Web验证，App真机未验收。",
       "related": "W2-23",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-10",
+      "alias_of": null,
+      "title": "相机开关 · 整体发光高亮",
+      "id": "sipplay-camera-switch",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/camera-switch/index.html",
+      "file": "./releases/v3/camera-switch/index.html",
+      "notes": "2026-12-09 补登记。已在 Web v3 发布列表中，此前未占展示编号。纯透明背景，整个图标粉紫霓虹呼吸发光，点击切换 off 与 on。编号冻结为 W3-10，不改动其预览文件。",
+      "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-11",
+      "alias_of": null,
+      "title": "SipPlay 图标 · idle",
+      "id": "sipplay-icon-idle",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/icon-idle/index.html",
+      "file": "./releases/v3/icon-idle/index.html",
+      "notes": "2026-12-09 新增。174×174 常驻 idle：酒瓶轻摇并跟随液面，气泡上浮，原稿山形液面叠向左波纹，背景紫色光斑旋转漂移，背景微弱横光，前景斜向流光扫过灰色图形。紫色渐变圆角底是图标的一部分。页面外围黑底 #0a0c10。不是生图加载态。",
+      "related": "",
       "editable_in_tuner": false
     }
   ]
