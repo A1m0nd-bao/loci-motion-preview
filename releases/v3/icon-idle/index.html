@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>SipPlay 图标 idle · 酒瓶轻摇 · 气泡上浮 · 山形叠波左流 · 背景光斑 · 横光 · 前景流光</title>
+  <style>
+    /* 黑底纯净预览 */
+    :root { color-scheme: dark; --bg: #0a0c10; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); }
+    body { min-height: 100vh; display: grid; place-items: center; overflow: hidden; }
+
+    /* 画布 174×174；--icon-scale 可缩放（?scale=0.75） */
+    #stage { width: 174px; height: 174px; transform: scale(var(--icon-scale, 1)); transform-origin: center; }
+    .icon { display: block; width: 174px; height: 174px; overflow: visible; }
+
+    /* 酒瓶 / 气泡的 transform 全部写成 SVG transform 属性（枢轴已包含在 rotate(a cx cy) 里）。
+       不要再给它们设 CSS transform-origin，否则枢轴会被重复计算、酒瓶会被甩出相框。 */
+
+    /* 前景流光：overlay 混合，斜向光带（光带自身 rotate 20°）；只扫灰色图形 */
+    #gleamLayer { mix-blend-mode: overlay; }
+    #gleam { transform-box: fill-box; transform-origin: center; transform: rotate(20deg); opacity: 0; }
+
+    /* 背景流光：参考 .flow —— 放大的模糊径向光斑层（foreignObject 内 HTML div）
+       inset -55% → 210% 边长；正常叠加（无 soft-light）；略亮/略暗紫斑形成局部明暗
+       静止时层 opacity 0，不留染色 */
+    #bgFlowLayer { opacity: 0; }
+    #bgFlow {
+      width: 100%;
+      height: 100%;
+      /* 更收紧的亮核 + 暗斑，blur 后仍能跟到一团在转的紫光；静止层 opacity 0 */
+      background:
+        radial-gradient(ellipse at 20% 28%, #c090c0e8 0%, #a078a070 14%, transparent 28%),
+        radial-gradient(ellipse at 78% 24%, #0c060ce8 0%, transparent 30%),
+        radial-gradient(ellipse at 74% 76%, #000000d0 0%, transparent 30%),
+        radial-gradient(ellipse at 24% 78%, #a080a0b0 0%, #70507050 16%, transparent 28%);
+      filter: blur(12px);
+      opacity: 1;
+      transform: translate(-4%, -3%) rotate(0deg);
+      transform-origin: center center;
+    }
+
+    /* 背景横光：参考 .gleam 运动；紫底上 soft-light 太弱，改 plus-lighter + 中心 alpha≈0.22
+       仍保持「微弱」斜向光带，不洗掉紫底；在光斑之上、前景灰色图形之下 */
+    #hGleamLayer { mix-blend-mode: plus-lighter; opacity: 1; }
+    #hGleam {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 34%, rgba(210,208,208,0) 39%, rgba(210,208,208,0.22) 48%, rgba(210,208,208,0) 57%, transparent 65%);
+      opacity: 0;
+      transform: translateX(-90%) rotate(-12deg);
+      transform-origin: center center;
+    }
+
+    /* 系统“减少动态效果”：全部静止，显示原稿构图；背景层隐藏以免提亮 */
+    @media (prefers-reduced-motion: reduce) {
+      #gleam { opacity: 0 !important; }
+      #bgFlowLayer { opacity: 0 !important; }
+      #bgFlow { transform: translate(-4%, -3%) rotate(0deg) !important; }
+      #hGleam { opacity: 0 !important; transform: translateX(-90%) rotate(-12deg) !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+  <svg class="icon" width="174" height="174" viewBox="0 0 174 174" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SipPlay 图标">
+    <rect id="cardBg" y="28" width="125" height="125" rx="16" fill="white"/>
+    <rect id="gradientBg" width="174" height="174" rx="16" fill="url(#sipplay-idle-bg-gradient)"/>
+    <!-- 背景流光 #bgFlow：参考 .flow 模糊径向光斑（正常叠加、收小光斑）；夹在紫底与横光之间；clip 到 174×174 rx=16 -->
+    <g id="bgFlowLayer" clip-path="url(#sipplay-idle-bg-clip)" pointer-events="none">
+      <!-- inset -55%：原点 (-95.7,-95.7)，边长 365.4 = 174×2.1 -->
+      <foreignObject id="bgFlowFO" x="-95.7" y="-95.7" width="365.4" height="365.4">
+        <div xmlns="http://www.w3.org/1999/xhtml" id="bgFlow" class="bg-flow"></div>
+      </foreignObject>
+    </g>
+    <!-- 背景横光 #hGleam：参考 .gleam 横向扫过；plus-lighter；clip 到圆角紫底；在光斑之上、前景之下 -->
+    <g id="hGleamLayer" clip-path="url(#sipplay-idle-bg-clip)" pointer-events="none">
+      <!-- inset -35%：原点 (-60.9,-60.9)，边长 295.8 = 174×1.7 -->
+      <foreignObject id="hGleamFO" x="-60.9" y="-60.9" width="295.8" height="295.8">
+        <div xmlns="http://www.w3.org/1999/xhtml" id="hGleam" class="h-gleam"></div>
+      </foreignObject>
+    </g>
+    <g id="artwork">
+      <!-- 液体：原稿山形顶边叠向左波纹；静止时恢复原稿 d。clip 在相框内圆角矩形 -->
+      <g id="liquidClip" clip-path="url(#sipplay-idle-liquid-clip)">
+        <path id="landscape" d="M69.606 92.7939L65 90.2358V99.6817C65 103.015 67.7018 105.716 71.0346 105.716H96.1578C99.4906 105.716 102.192 103.015 102.192 99.6817V94.8799L96.2867 91.5075C92.9041 89.5758 88.7971 89.3955 85.2582 91.0233L80.5094 93.2076C77.0165 94.8142 72.9671 94.6606 69.606 92.7939Z" fill="#D2D0D0"/>
+      </g>
+      <path id="frame" d="M93.029 68.5234H71.3002C67.9674 68.5234 65.2656 71.2252 65.2656 74.558V99.6813C65.2656 103.014 67.9674 105.716 71.3002 105.716H96.1615C99.4943 105.716 102.196 103.014 102.196 99.6813V83.9766" stroke-width="4.02307" stroke-linecap="round" stroke="#D2D0D0"/>
+      <circle id="sun" cx="75.9954" cy="78.9993" r="4.19069" fill="#D2D0D0"/>
+      <!-- 酒瓶：瓶身 + 瓶颈 + 瓶口小三角，整体绕瓶身中心 (97,81) 轻摇；竖直跟随液面 -->
+      <g id="bottle">
+        <path id="bottleBody" d="M92.6289 78.8828C93.4888 79.3848 96.8492 80.927 97.766 81.1363C97.7385 84.3622 97.4132 86.4796 95.2033 89.0014C94.8116 89.0004 94.0282 88.3159 93.5344 88.149C91.2685 87.3177 90.4188 87.1553 88 87.1976C89.0441 83.053 88.8794 81.7381 92.6289 78.8828Z" fill="#D2D0D0"/>
+        <path id="bottleNeck" d="M96.4796 73.6094C97.7929 74.1016 98.6444 74.5273 99.3004 74.8231C98.5061 76.4199 98.1697 78.0285 97.8292 79.7731L97.0545 79.4099C95.9243 78.8997 94.7623 78.3562 93.6172 77.8895C94.6609 76.8651 95.9357 74.9586 96.4796 73.6094Z" fill="#D2D0D0"/>
+        <path id="bottleCap" d="M97.1325 71.7888C97.3096 71.3532 97.8063 71.1435 98.2419 71.3206L99.6566 71.8955C100.092 72.0726 100.302 72.5693 100.125 73.0049L99.72 74.0008L96.7278 72.7847L97.1325 71.7888Z" fill="#D9D9D9"/>
+      </g>
+      <!-- 气泡：原稿两颗 sparkle，各自独立上浮；竖直附加酒瓶跟随 -->
+      <g id="bubbles">
+        <path class="bubble" id="bubbleA" d="M100.788 66.0229C101.303 65.9111 101.817 66.2184 101.961 66.7254C102.106 67.2322 101.833 67.7646 101.336 67.9418C100.985 68.067 100.594 67.9867 100.32 67.7336C100.047 67.4802 99.9371 67.096 100.035 66.7366C100.134 66.3771 100.424 66.102 100.788 66.0229Z" fill="#D2D0D0"/>
+        <path class="bubble" id="bubbleB" d="M102.61 70.0141C103.02 69.9342 103.417 70.2027 103.495 70.6129C103.574 71.023 103.304 71.4189 102.893 71.4958C102.485 71.5724 102.092 71.3042 102.014 70.896C101.936 70.4878 102.202 70.0934 102.61 70.0141Z" fill="#D2D0D0"/>
+      </g>
+    </g>
+    <!-- 前景流光：只在前景图形内部扫过 -->
+    <g id="gleamLayer" mask="url(#sipplay-idle-gleam-mask)" pointer-events="none">
+      <rect id="gleam" x="-70" y="-30" width="56" height="234" fill="url(#sipplay-idle-gleam-gradient)"/>
+    </g>
+    <defs>
+      <linearGradient id="sipplay-idle-bg-gradient" x1="87" y1="-3.99456e-06" x2="12.2945" y2="131.588" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#604260"/>
+      <stop offset="1"/>
+      </linearGradient>
+      <linearGradient id="sipplay-idle-gleam-gradient" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#ffffff" stop-opacity="1"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+      <!-- 亮度遮罩：白色 = 显示流光；引用原图形，随酒瓶/气泡一起动 -->
+      <!-- 遮罩用静止原稿液体形，避免运动时加长的流动波 path 把流光漏到相框外 -->
+      <path id="landscapeMaskShape" d="M69.606 92.7939L65 90.2358V99.6817C65 103.015 67.7018 105.716 71.0346 105.716H96.1578C99.4906 105.716 102.192 103.015 102.192 99.6817V94.8799L96.2867 91.5075C92.9041 89.5758 88.7971 89.3955 85.2582 91.0233L80.5094 93.2076C77.0165 94.8142 72.9671 94.6606 69.606 92.7939Z" fill="#D2D0D0"/>
+      <mask id="sipplay-idle-gleam-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="174" height="174">
+        <g fill="#ffffff" stroke="#ffffff">
+          <use href="#landscapeMaskShape"/>
+          <use href="#frame"/>
+          <use href="#sun"/>
+          <use href="#bottle"/>
+          <use href="#bubbles"/>
+        </g>
+      </mask>
+      <!-- 背景流光 / 横光裁剪：圆角紫底 -->
+      <clipPath id="sipplay-idle-bg-clip" clipPathUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="174" height="174" rx="16"/>
+      </clipPath>
+      <!-- 液体裁剪：相框内圆角矩形（与 landscape / frame 圆角 rx≈6.035 对齐），防止波纹左右露出 -->
+      <clipPath id="sipplay-idle-liquid-clip" clipPathUnits="userSpaceOnUse">
+        <rect x="65" y="68.5234" width="37.192" height="37.1926" rx="6.0346"/>
+      </clipPath>
+    </defs>
+  </svg>
+  </div>
+  <script src="assets/motion-11.18.0.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

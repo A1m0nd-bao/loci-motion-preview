@@ -196,7 +196,19 @@
       "duration": 2,
       "fileSize": 627789,
       "revision": "christmas-invitation-20261207-r1"
+    },
+    {
+      "id": "sipplay-icon-idle",
+      "name": "SipPlay 图标 · idle",
+      "preview": "icon-idle/index.html",
+      "download": "icon-idle/index.html",
+      "source": "icon-idle/index.html",
+      "states": [
+        "idle"
+      ],
+      "size": "174×174",
+      "duration": null
     }
   ],
-  "updated": "2026-12-07"
+  "updated": "2026-12-09"
 }

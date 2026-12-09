@@ -476,6 +476,16 @@ const publishedV3 = [
     "tags": "圣诞 christmas 邀请 邀请码 信封 火漆 礼盒 蓝宝石 奖励 invitation code redeem",
     "category": "奖励与活动",
     "published": true
+  },
+  {
+    "id": "sipplay-icon-idle",
+    "name": "SipPlay 图标 · idle",
+    "note": "174×174 常驻 idle。酒瓶轻摇并跟随液面，气泡上浮，原稿山形液面叠向左波纹；背景紫色光斑旋转漂移，背景微弱横光，前景斜向流光扫过灰色图形。紫色渐变圆角底是图标的一部分，页面外围黑底 #0a0c10。不是生图加载态。",
+    "file": "./releases/v3/icon-idle/index.html",
+    "download": "./releases/v3/icon-idle/index.html",
+    "symbol": "✦",
+    "tags": "SipPlay 图标 idle 酒瓶 气泡 液面 山形 波纹 紫光 横光 流光 icon",
+    "published": true
   }
 ];
 const v3Entries = [...publishedV3];

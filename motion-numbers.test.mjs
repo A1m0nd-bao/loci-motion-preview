@@ -18,13 +18,13 @@ const index = createMotionIndex(catalog);
 
 const counts = {};
 for (const entry of catalog.entries) counts[seriesKey(entry)] = (counts[seriesKey(entry)] || 0) + 1;
-assert.equal(catalog.entries.length, 242);
-assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 241);
-assert.deepEqual(counts, { W1: 23, W2: 38, W3: 9, L1: 20, LP: 24, L2: 60, R: 37, V: 16, G: 6, M: 6, P: 3 });
+assert.equal(catalog.entries.length, 244);
+assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 243);
+assert.deepEqual(counts, { W1: 23, W2: 38, W3: 11, L1: 20, LP: 24, L2: 60, R: 37, V: 16, G: 6, M: 6, P: 3 });
 assert.equal(catalog.next_free.W2, "W2-39");
-assert.equal(catalog.next_free.W3, "W3-10");
+assert.equal(catalog.next_free.W3, "W3-12");
 assert.equal(catalog.counts.W2, 38);
-assert.equal(catalog.counts.W3, 9);
+assert.equal(catalog.counts.W3, 11);
 assert.deepEqual(
   catalog.entries.filter((entry) => entry.status === "已下线").map((entry) => entry.number).sort(),
   ["L2-57", "V-16", "W2-35", "W2-36", "W2-37", "W2-38"],
@@ -67,7 +67,7 @@ for (const id of webIds) {
 
 const pageSource = `${slice(app, "const publishedV2", "const localDrafts")}\n${slice(app, "const publishedV3", "const pageGroups")}`;
 const pages = [...pageSource.matchAll(/"id":\s*"([^"]+)"[\s\S]*?"file":\s*"([^"]+)"/g)].map((match) => ({ id: match[1], file: match[2] }));
-assert.equal(pages.length, 43);
+assert.equal(pages.length, 45);
 for (const page of pages) {
   const webRelease = page.file.includes("/releases/v3/") ? "v3" : "v2";
   const windowName = webRelease === "v3" ? "Web v3" : "Web v2";
@@ -148,19 +148,21 @@ assert.equal(v2Release.handoff.sha256, "be8071db3cf252cf293c671e8bf51cc54bfe605a
 assert.equal(v2Release.handoff.downloadUrl, "https://github.com/A1m0nd-bao/loci-motion-preview/releases/download/motion-v2-20261125/sipplay-motion-v2.zip");
 assert.equal(v2Release.components.some((item) => item.id === "sipplay-input-bar"), false);
 const v3Release = JSON.parse(read("releases/v3/release.json"));
-assert.equal(v3Release.components[0].id, "sipplay-auto-photos");
-assert.equal(v3Release.components[0].preview, "auto-photos/index.html?v=auto-photos-20261204-1640");
-assert.equal(v3Release.components[0].download, "auto-photos/auto-photos.html?v=auto-photos-20261204-1640");
-assert.equal(v3Release.components[0].source, "auto-photos/auto-photos.html?v=auto-photos-20261204-1640");
-assert.equal(v3Release.components[0].fileSize, 521649);
-assert.equal(v3Release.components[1].id, "sipplay-input-bar");
-assert.equal(v3Release.components[1].preview, "input-bar/index.html?v=input-bar-fit-20261203");
-assert.equal(v3Release.components[1].download, "input-bar/index.html?v=input-bar-fit-20261203");
-assert.equal(v3Release.components[1].source, "input-bar/index.html?v=input-bar-fit-20261203");
-assert.equal(v3Release.components[1].package, "input-bar/source.zip?v=input-bar-fit-20261203");
-assert.equal(v3Release.components[1].usage, "input-bar/USAGE.md?v=input-bar-fit-20261203");
-assert.equal(v3Release.components[1].revision, "input-bar-fit-20261203");
-assert.equal(v3Release.components[1].fileSize, 627861);
+assert.equal(v3Release.components[0].id, "sipplay-camera-switch");
+assert.equal(v3Release.components[0].preview, "camera-switch/index.html");
+assert.equal(v3Release.components[1].id, "sipplay-auto-photos");
+assert.equal(v3Release.components[1].preview, "auto-photos/index.html?v=auto-photos-20261204-1640");
+assert.equal(v3Release.components[1].download, "auto-photos/auto-photos.html?v=auto-photos-20261204-1640");
+assert.equal(v3Release.components[1].source, "auto-photos/auto-photos.html?v=auto-photos-20261204-1640");
+assert.equal(v3Release.components[1].fileSize, 521649);
+assert.equal(v3Release.components[2].id, "sipplay-input-bar");
+assert.equal(v3Release.components[2].preview, "input-bar/index.html?v=input-bar-fit-20261203");
+assert.equal(v3Release.components[2].download, "input-bar/index.html?v=input-bar-fit-20261203");
+assert.equal(v3Release.components[2].source, "input-bar/index.html?v=input-bar-fit-20261203");
+assert.equal(v3Release.components[2].package, "input-bar/source.zip?v=input-bar-fit-20261203");
+assert.equal(v3Release.components[2].usage, "input-bar/USAGE.md?v=input-bar-fit-20261203");
+assert.equal(v3Release.components[2].revision, "input-bar-fit-20261203");
+assert.equal(v3Release.components[2].fileSize, 627861);
 assert.equal(v3Release.handoff, undefined);
 const reference = manifest.items.find((item) => item.fileName === "01_Coupon_Reveal.lottie");
 expectNumber(reference, "R-01");
@@ -186,10 +188,15 @@ assert.equal(existsSync(new URL("releases/v2/mobile-input-bar/index.html", root)
 assert.equal(existsSync(new URL("releases/v2/mobile-input-bar/USAGE.md", root)), false);
 assert.equal(existsSync(new URL("releases/v2/mobile-input-bar/source.zip", root)), false);
 assert.equal(v2Release.components.some((item) => item.id === "sipplay-mobile-input-bar"), false);
-assert.equal(v3Release.components[2].id, "sipplay-mobile-input-bar");
-assert.equal(v3Release.components[2].preview, "mobile-input-bar/index.html?v=mobile-input-bar-w3-20261203-2105");
-assert.equal(v3Release.components[2].revision, "mobile-input-bar-w3-20261203-2105");
-assert.equal(v3Release.components[2].fileSize, 66828);
+assert.equal(v3Release.components[3].id, "sipplay-mobile-input-bar");
+assert.equal(v3Release.components[3].preview, "mobile-input-bar/index.html?v=mobile-input-text-default-20261204");
+assert.equal(v3Release.components[3].revision, "mobile-input-text-default-20261204");
+assert.equal(v3Release.components[3].fileSize, 135697);
+assert.equal(v3Release.components.at(-1).id, "sipplay-icon-idle");
+assert.equal(v3Release.components.at(-1).preview, "icon-idle/index.html");
+assert.equal(v3Release.components.at(-1).download, "icon-idle/index.html");
+assert.equal(v3Release.components.at(-1).source, "icon-idle/index.html");
+assert.equal(v3Release.components.at(-1).size, "174×174");
 const mobileZip = readFileSync(new URL("releases/v3/mobile-input-bar/source.zip", root));
 assert.equal(mobileZip.length, 66828);
 assert.equal(createHash("sha256").update(mobileZip).digest("hex"), "95fa5a4f5bac6573579ee65b78a9a1da2261240f7231c4c8112a66a03cd459f1");
@@ -285,3 +292,5 @@ expectNumber({ id: "sipplay-christmas-gift", kind: "web-page", webRelease: "v3",
 expectNumber({ id: "sipplay-christmas-ticket", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-ticket/index.html?v=christmas-ticket-20261204-r8" }, "W3-06");
 
 expectNumber({ id: "sipplay-christmas-invitation", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-invitation/sipplay-christmas-invitation.html?v=christmas-invitation-20261207-r1" }, "W3-09");
+expectNumber({ id: "sipplay-camera-switch", kind: "web-page", webRelease: "v3", file: "./releases/v3/camera-switch/index.html" }, "W3-10");
+expectNumber({ id: "sipplay-icon-idle", kind: "web-page", webRelease: "v3", file: "./releases/v3/icon-idle/index.html" }, "W3-11");
