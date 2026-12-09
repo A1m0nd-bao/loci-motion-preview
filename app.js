@@ -372,6 +372,16 @@ const localDrafts = [];
 const v2Entries = [...publishedV2, ...localDrafts];
 const publishedV3 = [
   {
+    "id": "sipplay-camera-switch",
+    "name": "相机开关 · 整体发光高亮",
+    "note": "纯透明背景，整个图标粉紫霓虹呼吸发光，点击可切换 off ↔ on 状态。",
+    "file": "./releases/v3/camera-switch/index.html",
+    "download": "./releases/v3/camera-switch/index.html",
+    "symbol": "📷",
+    "tags": "相机 开关 发光 高亮 off on camera switch",
+    "published": true
+  },
+  {
     "id": "sipplay-auto-photos",
     "name": "Auto Photos · 主动收图引导",
     "note": "单文件 521649 字节。默认 5.6 秒循环引导，带播放与重播。没有独立滚动流光层，也没有流光开关。手势在 5/5 右下角。prefers-reduced-motion 时跳过动效。未单独验收原生播放器。",
