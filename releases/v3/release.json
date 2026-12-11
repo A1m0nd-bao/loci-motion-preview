@@ -4,6 +4,20 @@
   "status": "open",
   "components": [
     {
+      "id": "sipplay-bulb-motion",
+      "name": "灵感灯泡 · 开关与闪动",
+      "preview": "bulb-motion/index.html",
+      "download": "bulb-motion/index.html",
+      "source": "bulb-motion/index.html",
+      "states": [
+        "off",
+        "on",
+        "blinking"
+      ],
+      "size": "56×56",
+      "duration": 1.6
+    },
+    {
       "id": "sipplay-dots-orbit",
       "name": "三点水平轮转加载 · Motion",
       "preview": "dots-orbit/index.html",

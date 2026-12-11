@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-13",
+    "W3": "W3-14",
     "L1": "L1-20",
     "L2": "L2-61",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 12
+    "W3": 13
   },
   "entries": [
     {
@@ -3233,6 +3233,19 @@
       "file": "./releases/v3/dots-orbit/index.html",
       "notes": "2026-12-11 新增。基于 Motion 13.5.1 的三点水平轮转加载动效：三颗灰阶圆点同步换位并带短暂驻停，支持减少动态效果与独立 HTML 导出。",
       "related": "M-07",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-13",
+      "alias_of": null,
+      "title": "灵感灯泡 · 开关与闪动",
+      "id": "sipplay-bulb-motion",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/bulb-motion/index.html",
+      "file": "./releases/v3/bulb-motion/index.html",
+      "notes": "2026-12-11 新增。56×56 独立灵感灯泡动效：支持点击开关（灰线框与粉紫实心发光切换、闪电弹跳）及 1.6s 灰粉交替闪动，单文件独立可运行。",
+      "related": "",
       "editable_in_tuner": false
     }
   ]

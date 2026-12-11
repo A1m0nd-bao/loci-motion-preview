@@ -372,6 +372,16 @@ const localDrafts = [];
 const v2Entries = [...publishedV2, ...localDrafts];
 const publishedV3 = [
   {
+    "id": "sipplay-bulb-motion",
+    "name": "灵感灯泡 · 开关与闪动",
+    "note": "56×56 独立灯泡动效，支持点击开关（灰线框 ↔ 粉紫实心发光 + 闪电弹跳）与 1.6s 灰粉交替闪动两种状态，单文件无外部依赖。",
+    "file": "./releases/v3/bulb-motion/index.html",
+    "download": "./releases/v3/bulb-motion/index.html",
+    "symbol": "💡",
+    "tags": "灯泡 灵感 bulb 开关 闪动 发光 toggle blink",
+    "published": true
+  },
+  {
     "id": "sipplay-dots-orbit",
     "name": "三点水平轮转加载 · Motion",
     "note": "基于 Motion 13.5.1 实现的 3 点水平轮转加载动效（1.8s 循环）：左点长距横扫至右，右点收束缩小至中（0.66x），中点放大滑移至左，每次换位短暂驻停。支持减少动态效果与独立 HTML 下载。",
