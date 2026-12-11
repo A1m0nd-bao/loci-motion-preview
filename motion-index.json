@@ -19,7 +19,7 @@
     "R": "R-38",
     "V": "V-17",
     "G": "G-07",
-    "M": "M-07",
+    "M": "M-08",
     "P": "P-04"
   },
   "counts": {
@@ -28,7 +28,7 @@
     "L1 (alias)": 1,
     "L2": 60,
     "LP": 24,
-    "M": 6,
+    "M": 7,
     "P": 3,
     "R": 37,
     "V": 16,
@@ -3115,6 +3115,19 @@
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/motion/preview.html?id=motion-js-scroll",
       "file": "./motion/preview.html?id=motion-js-scroll",
       "notes": "站点 Motion 示例窗（#motion），无产品批次版本号，不属于 W/L/R 窗口。",
+      "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "M-07",
+      "alias_of": null,
+      "title": "三点水平轮转加载",
+      "id": "motion-js-dots-orbit",
+      "window": "Motion 原生示例",
+      "status": "仅预览",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/motion/preview.html?id=motion-js-dots-orbit",
+      "file": "./motion/preview.html?id=motion-js-dots-orbit",
+      "notes": "2026-12-11 新增。站点 Motion 示例窗（#motion），三颗灰阶圆点水平轮转加载动效，支持周期、直径、中点缩放调节与独立 HTML 导出。",
       "related": "",
       "editable_in_tuner": false
     },

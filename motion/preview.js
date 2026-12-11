@@ -1,5 +1,5 @@
-import { motionMotions, normalizeMotionValues } from "./catalog.js?v=20261019-motion";
-import { motionDemoMarkup, motionDemoCSS, mountMotionDemo } from "./demos.js?v=20261019-motion";
+import { motionMotions, normalizeMotionValues } from "./catalog.js?v=20261211-dots-orbit";
+import { motionDemoMarkup, motionDemoCSS, mountMotionDemo } from "./demos.js?v=20261211-dots-orbit";
 const params = new URLSearchParams(location.search);
 const entry = motionMotions.find(item => item.id === params.get("id"));
 const root = document.querySelector("#demo");

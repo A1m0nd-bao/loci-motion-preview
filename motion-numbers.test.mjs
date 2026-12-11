@@ -18,9 +18,9 @@ const index = createMotionIndex(catalog);
 
 const counts = {};
 for (const entry of catalog.entries) counts[seriesKey(entry)] = (counts[seriesKey(entry)] || 0) + 1;
-assert.equal(catalog.entries.length, 244);
-assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 243);
-assert.deepEqual(counts, { W1: 23, W2: 38, W3: 11, L1: 20, LP: 24, L2: 60, R: 37, V: 16, G: 6, M: 6, P: 3 });
+assert.equal(catalog.entries.length, 245);
+assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 244);
+assert.deepEqual(counts, { W1: 23, W2: 38, W3: 11, L1: 20, LP: 24, L2: 60, R: 37, V: 16, G: 6, M: 7, P: 3 });
 assert.equal(catalog.next_free.W2, "W2-39");
 assert.equal(catalog.next_free.W3, "W3-12");
 assert.equal(catalog.counts.W2, 38);
@@ -79,7 +79,7 @@ assert.equal(pages.some((page) => page.id === "sipplay-prop-spotlight"), false);
 assert.equal(pages.some((page) => page.id === "sipplay-reward-ticket-harvest"), false);
 
 const motionIds = [...motionCatalog.matchAll(/\["(motion-js-[^"]+)"/g)].map((match) => match[1]);
-assert.deepEqual(motionIds, ["motion-js-spring", "motion-js-stagger", "motion-js-gesture", "motion-js-sequence", "motion-js-path", "motion-js-scroll"]);
+assert.deepEqual(motionIds, ["motion-js-spring", "motion-js-stagger", "motion-js-gesture", "motion-js-sequence", "motion-js-path", "motion-js-scroll", "motion-js-dots-orbit"]);
 motionIds.forEach((id, offset) => {
   expectNumber({ id, kind: "motion", file: `./motion/preview.html?id=${id}` }, `M-${String(offset + 1).padStart(2, "0")}`);
 });
