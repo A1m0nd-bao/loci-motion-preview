@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-09",
+  "version": "2026-12-11",
   "source": "Frozen numbers from /workspace/motion-index-20261201 plus new prefixes for previously unnumbered entries.",
   "rules": [
     "Numbers are frozen. Never renumber. Never reuse a number.",
@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-12",
+    "W3": "W3-13",
     "L1": "L1-20",
     "L2": "L2-61",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 11
+    "W3": 12
   },
   "entries": [
     {
@@ -3220,6 +3220,19 @@
       "file": "./releases/v3/icon-idle/index.html",
       "notes": "2026-12-09 新增。174×174 常驻 idle：酒瓶轻摇并跟随液面，气泡上浮，原稿山形液面叠向左波纹，背景紫色光斑旋转漂移，背景微弱横光，前景斜向流光扫过灰色图形。紫色渐变圆角底是图标的一部分。页面外围黑底 #0a0c10。不是生图加载态。",
       "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-12",
+      "alias_of": null,
+      "title": "三点水平轮转加载 · Motion",
+      "id": "sipplay-dots-orbit",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/dots-orbit/index.html",
+      "file": "./releases/v3/dots-orbit/index.html",
+      "notes": "2026-12-11 新增。基于 Motion 13.5.1 的三点水平轮转加载动效：三颗灰阶圆点同步换位并带短暂驻停，支持减少动态效果与独立 HTML 导出。",
+      "related": "M-07",
       "editable_in_tuner": false
     }
   ]

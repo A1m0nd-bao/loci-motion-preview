@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>三点水平轮转加载 · Motion</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0c10;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+    .tile {
+      display: grid;
+      place-items: center;
+      width: 148px;
+      height: 148px;
+      border-radius: 26px;
+      background: #000000;
+      border: 1px solid #222226;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+    body.compact {
+      padding: 12px;
+    }
+    body.compact .tile {
+      width: 116px;
+      height: 116px;
+      border-radius: 22px;
+    }
+    .orbit {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dot {
+      position: absolute;
+      border-radius: 9999px;
+      will-change: transform;
+    }
+    .dot[data-dot="0"] { background: #ffffff; }
+    .dot[data-dot="1"] { background: #d8d8d8; }
+    .dot[data-dot="2"] { background: #787878; }
+  </style>
+</head>
+<body>
+  <div class="tile">
+    <div class="orbit" role="status" aria-label="加载中">
+      <span class="dot" data-dot="0"></span>
+      <span class="dot" data-dot="1"></span>
+      <span class="dot" data-dot="2"></span>
+    </div>
+  </div>
+  <script type="module">
+    const { animate } = await import("../../../motion/vendor/motion.js").catch(() =>
+      import("https://cdn.jsdelivr.net/npm/motion@13.5.1/+esm")
+    );
+
+    const params = new URLSearchParams(location.search);
+    if (params.has("compact")) document.body.classList.add("compact");
+
+    const numParam = (key, fallback, min, max) => {
+      const raw = params.get(key);
+      if (raw === null || raw === "") return fallback;
+      const v = Number(raw);
+      return Number.isFinite(v) ? Math.max(min, Math.min(max, v)) : fallback;
+    };
+
+    const dotSize = numParam("dotSize", 14, 6, 28);
+    const centerScale = numParam("centerScale", 0.66, 0.45, 0.9);
+    const cycleDuration = numParam("duration", 1.8, 0.8, 5.0);
+    const R = Math.round(dotSize * 1.45);
+
+    const orbit = document.querySelector(".orbit");
+    const dots = [...document.querySelectorAll("[data-dot]")];
+    orbit.style.width = `${R * 2 + dotSize}px`;
+    orbit.style.height = `${dotSize}px`;
+
+    const specs = [
+      { x: [-R, -R, R, R, 0, 0, -R], scale: [1, 1, 1, 1, centerScale, centerScale, 1], zIndex: [1, 1, 2, 2, 3, 3, 1] },
+      { x: [R, R, 0, 0, -R, -R, R], scale: [1, 1, centerScale, centerScale, 1, 1, 1], zIndex: [2, 2, 3, 3, 1, 1, 2] },
+      { x: [0, 0, -R, -R, R, R, 0], scale: [centerScale, centerScale, 1, 1, 1, 1, centerScale], zIndex: [3, 3, 1, 1, 2, 2, 3] },
+    ];
+    const times = [0, 0.067, 0.333, 0.4, 0.667, 0.733, 1];
+    const ease = ["linear", [0.65, 0, 0.35, 1], "linear", [0.65, 0, 0.35, 1], "linear", [0.65, 0, 0.35, 1]];
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let controls = [];
+    let paused = false;
+
+    function stopAll() {
+      controls.forEach((c) => c.stop());
+      controls = [];
+    }
+
+    function start() {
+      stopAll();
+      dots.forEach((dot, i) => {
+        dot.style.width = `${dotSize}px`;
+        dot.style.height = `${dotSize}px`;
+        const spec = specs[i];
+        if (reduced.matches) {
+          dot.style.transform = `translateX(${spec.x[0]}px) scale(${spec.scale[0]})`;
+          dot.style.zIndex = String(spec.zIndex[0]);
+          return;
+        }
+        const ctrl = animate(
+          dot,
+          { x: spec.x, scale: spec.scale, zIndex: spec.zIndex },
+          { duration: cycleDuration, times, ease, repeat: Infinity }
+        );
+        if (paused) ctrl.pause();
+        controls.push(ctrl);
+      });
+    }
+
+    reduced.addEventListener("change", start);
+    start();
+
+    window.addEventListener("message", (event) => {
+      if (event.source !== parent) return;
+      if (location.origin !== "null" && event.origin !== location.origin) return;
+      const data = event.data;
+      if (data?.type !== "sipplay-web-command") return;
+      if (data.command === "play") {
+        paused = false;
+        controls.forEach((c) => c.play());
+      } else if (data.command === "pause") {
+        paused = true;
+        controls.forEach((c) => c.pause());
+      } else if (data.command === "poster") {
+        paused = true;
+        controls.forEach((c) => { c.time = 0; c.pause(); });
+      } else if (data.command === "replay") {
+        paused = false;
+        start();
+      } else if (data.command === "background" && /^#[0-9a-f]{6}$/i.test(data.color)) {
+        document.documentElement.style.setProperty("--bg", data.color);
+      }
+    });
+
+    if (parent !== window && location.origin && location.origin !== "null") {
+      parent.postMessage({ type: "sipplay-web-preview", id: "sipplay-dots-orbit", status: "ready" }, location.origin);
+    }
+    window.addEventListener("pagehide", stopAll);
+  </script>
+</body>
+</html>

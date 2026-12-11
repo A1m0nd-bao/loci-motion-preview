@@ -372,6 +372,16 @@ const localDrafts = [];
 const v2Entries = [...publishedV2, ...localDrafts];
 const publishedV3 = [
   {
+    "id": "sipplay-dots-orbit",
+    "name": "三点水平轮转加载 · Motion",
+    "note": "基于 Motion 13.5.1 实现的 3 点水平轮转加载动效（1.8s 循环）：左点长距横扫至右，右点收束缩小至中（0.66x），中点放大滑移至左，每次换位短暂驻停。支持减少动态效果与独立 HTML 下载。",
+    "file": "./releases/v3/dots-orbit/index.html",
+    "download": "./releases/v3/dots-orbit/index.html",
+    "symbol": "⋯",
+    "tags": "加载 loading dots orbit 三点 轮转 motion",
+    "published": true
+  },
+  {
     "id": "sipplay-camera-switch",
     "name": "相机开关 · 整体发光高亮",
     "note": "纯透明背景，整个图标粉紫霓虹呼吸发光，点击可切换 off ↔ on 状态。",
