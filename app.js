@@ -372,6 +372,36 @@ const localDrafts = [];
 const v2Entries = [...publishedV2, ...localDrafts];
 const publishedV3 = [
   {
+    "id": "sipplay-snow",
+    "name": "雪花飘落 · 透明图层",
+    "note": "独立透明飘雪叠层（Snow v2），含雪花切图、细雪粒子与暖光柔焦，铺满容器、不挡点击。目录预览为黑底，下载文件为透明背景。",
+    "file": "./releases/v3/snow/index.html",
+    "download": "./releases/v3/snow/snow.html",
+    "symbol": "❄",
+    "tags": "雪花 飘雪 透明 图层 暖光 snow flakes transparent",
+    "published": true
+  },
+  {
+    "id": "sipplay-petals",
+    "name": "花瓣飘落 · 透明图层",
+    "note": "独立透明花瓣飘落叠层（Petals v5），内嵌多形态花瓣图，铺满容器、不挡点击。目录预览为黑底，下载文件为透明背景。",
+    "file": "./releases/v3/petals/index.html",
+    "download": "./releases/v3/petals/petals.html",
+    "symbol": "🌸",
+    "tags": "花瓣 樱花 飘落 透明 图层 petals sakura transparent",
+    "published": true
+  },
+  {
+    "id": "sipplay-meteor",
+    "name": "流星雨 · 透明图层",
+    "note": "独立透明流星雨叠层，铺满容器、不挡点击，内置 ResizeObserver 自适应与隐藏暂停。目录预览为黑底，下载文件为透明背景。",
+    "file": "./releases/v3/meteor/index.html",
+    "download": "./releases/v3/meteor/meteor.html",
+    "symbol": "☄",
+    "tags": "流星 流星雨 透明 图层 夜空 meteor shower transparent",
+    "published": true
+  },
+  {
     "id": "sipplay-bulb-motion",
     "name": "灵感灯泡 · 开关与闪动",
     "note": "56×56 独立灯泡动效，支持点击开关（灰线框 ↔ 粉紫实心发光 + 闪电弹跳）与 1.6s 灰粉交替闪动两种状态，单文件无外部依赖。",

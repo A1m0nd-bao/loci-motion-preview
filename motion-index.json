@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-14",
+    "W3": "W3-17",
     "L1": "L1-20",
     "L2": "L2-61",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 13
+    "W3": 16
   },
   "entries": [
     {
@@ -3245,6 +3245,45 @@
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/bulb-motion/index.html",
       "file": "./releases/v3/bulb-motion/index.html",
       "notes": "2026-12-11 新增。56×56 独立灵感灯泡动效：支持点击开关（灰线框与粉紫实心发光切换、闪电弹跳）及 1.6s 灰粉交替闪动，单文件独立可运行。",
+      "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-14",
+      "alias_of": null,
+      "title": "流星雨 · 透明图层",
+      "id": "sipplay-meteor",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/meteor/index.html",
+      "file": "./releases/v3/meteor/index.html",
+      "notes": "2026-12-14 新增。独立透明流星雨图层（Meteor v2），自适应任意容器尺寸，不阻挡点击交互，支持页面不可见暂停与 prefers-reduced-motion。",
+      "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-15",
+      "alias_of": null,
+      "title": "花瓣飘落 · 透明图层",
+      "id": "sipplay-petals",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/petals/index.html",
+      "file": "./releases/v3/petals/index.html",
+      "notes": "2026-12-14 新增。独立透明花瓣飘落图层（Petals v5），内嵌 PNG 花瓣资源，自适应任意容器尺寸，不阻挡点击交互，支持隐藏暂停与 prefers-reduced-motion。",
+      "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-16",
+      "alias_of": null,
+      "title": "雪花飘落 · 透明图层",
+      "id": "sipplay-snow",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/snow/index.html",
+      "file": "./releases/v3/snow/index.html",
+      "notes": "2026-12-14 新增。独立透明雪花飘落图层（Snow v2），含内嵌雪花资产、微尘与暖光柔焦，自适应任意容器尺寸，不阻挡点击交互，支持隐藏暂停与 prefers-reduced-motion。",
       "related": "",
       "editable_in_tuner": false
     }

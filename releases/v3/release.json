@@ -4,6 +4,57 @@
   "status": "open",
   "components": [
     {
+      "id": "sipplay-snow",
+      "name": "雪花飘落 · 透明图层",
+      "preview": "snow/index.html",
+      "download": "snow/snow.html",
+      "source": "snow/snow.html",
+      "package": "snow/source.zip",
+      "usage": "snow/USAGE.md",
+      "states": [
+        "idle",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "随容器自适应",
+      "duration": null,
+      "fileSize": 30527
+    },
+    {
+      "id": "sipplay-petals",
+      "name": "花瓣飘落 · 透明图层",
+      "preview": "petals/index.html",
+      "download": "petals/petals.html",
+      "source": "petals/petals.html",
+      "package": "petals/source.zip",
+      "usage": "petals/USAGE.md",
+      "states": [
+        "idle",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "随容器自适应",
+      "duration": null,
+      "fileSize": 67484
+    },
+    {
+      "id": "sipplay-meteor",
+      "name": "流星雨 · 透明图层",
+      "preview": "meteor/index.html",
+      "download": "meteor/meteor.html",
+      "source": "meteor/meteor.html",
+      "package": "meteor/source.zip",
+      "usage": "meteor/USAGE.md",
+      "states": [
+        "idle",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "随容器自适应",
+      "duration": null,
+      "fileSize": 5367
+    },
+    {
       "id": "sipplay-bulb-motion",
       "name": "灵感灯泡 · 开关与闪动",
       "preview": "bulb-motion/index.html",
@@ -236,5 +287,5 @@
       "duration": null
     }
   ],
-  "updated": "2026-12-11"
+  "updated": "2026-12-14"
 }
