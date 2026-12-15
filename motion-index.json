@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-18",
+    "W3": "W3-20",
     "L1": "L1-20",
     "L2": "L2-61",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 17
+    "W3": 19
   },
   "entries": [
     {
@@ -3293,11 +3293,37 @@
       "title": "个人主页动效 · 蝶恋 & 流星雨 (React + Motion)",
       "id": "sipplay-profile-fx",
       "window": "Web v3",
+      "status": "已下线",
+      "preview_url": "",
+      "file": "./releases/v3/profile-fx/index.html（已拆分为 W3-18 蝶恋与 W3-19 流星雨，现网 404）",
+      "notes": "2026-12-15 拆分为 W3-18（蝶恋）与 W3-19（流星雨）两个独立交付条目，旧合集编号保留不复用。",
+      "related": "W3-18 个人主页动效 · 蝶恋（会员 · React + Motion）；W3-19 个人主页动效 · 流星雨（中级 · React + Motion）",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-18",
+      "alias_of": null,
+      "title": "个人主页动效 · 蝶恋（会员 · React + Motion）",
+      "id": "sipplay-profile-butterfly",
+      "window": "Web v3",
       "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-fx/index.html",
-      "file": "./releases/v3/profile-fx/index.html",
-      "notes": "2026-12-15 新增。React + Motion 驱动个人主页动效套件：预览页为完整主页模拟（Web 1060×156 与手机 390×230），下载源码包（source.zip）与透明层（sipplay-profile-fx-transparent.html）零模拟 UI，内置 Web / iOS / Android 三端兼容模式与原生适配器示例。",
-      "related": "",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-butterfly/index.html",
+      "file": "./releases/v3/profile-butterfly/index.html",
+      "notes": "2026-12-15 新增（拆分自 W3-17）。会员款蝶恋（Web 珠光 V3 1060×156 + 手机原版 390×230），预览页为完整主页模拟，下载透明层与 source.zip 零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+      "related": "W3-17 个人主页动效 · 蝶恋 & 流星雨 (React + Motion)；W3-19 个人主页动效 · 流星雨（中级 · React + Motion）",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-19",
+      "alias_of": null,
+      "title": "个人主页动效 · 流星雨（中级 · React + Motion）",
+      "id": "sipplay-profile-meteor",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-meteor/index.html",
+      "file": "./releases/v3/profile-meteor/index.html",
+      "notes": "2026-12-15 新增（拆分自 W3-17）。中级款流星雨（Web 原版 1060×156 + 手机增强 V2 390×230），预览页为完整主页模拟，下载透明层与 source.zip 零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+      "related": "W3-17 个人主页动效 · 蝶恋 & 流星雨 (React + Motion)；W3-18 个人主页动效 · 蝶恋（会员 · React + Motion）",
       "editable_in_tuner": false
     }
   ]

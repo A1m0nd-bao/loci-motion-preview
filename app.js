@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-fx-20261215";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-fx-split-20261215";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -372,13 +372,23 @@ const localDrafts = [];
 const v2Entries = [...publishedV2, ...localDrafts];
 const publishedV3 = [
   {
-    "id": "sipplay-profile-fx",
-    "name": "个人主页动效 · 蝶恋 & 流星雨 (React + Motion)",
-    "note": "预览页为完整主页（Web 1060×156 + 手机 390×230）；下载透明层与源码包零模拟 UI，提供 React + Motion 组件与 Web / iOS / Android 三端兼容模式（Canvas 2D / HEVC Alpha / VP9 Alpha / 静态 PNG）。",
-    "file": "./releases/v3/profile-fx/index.html",
-    "download": "./releases/v3/profile-fx/sipplay-profile-fx-transparent.html",
+    "id": "sipplay-profile-butterfly",
+    "name": "个人主页动效 · 蝶恋（会员 · React + Motion）",
+    "note": "会员款蝶恋（Web 珠光 V3 1060×156 + 手机原版 390×230）：预览页含完整主页模拟 UI，下载透明层与源码包零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+    "file": "./releases/v3/profile-butterfly/index.html",
+    "download": "./releases/v3/profile-butterfly/sipplay-profile-butterfly-transparent.html",
     "symbol": "🦋",
-    "tags": "个人主页 profile 蝶恋 流星雨 butterfly meteor react motion 透明 图层 ios android web 兼容",
+    "tags": "个人主页 profile 蝶恋 会员 butterfly react motion 透明 图层 ios android web 兼容",
+    "published": true
+  },
+  {
+    "id": "sipplay-profile-meteor",
+    "name": "个人主页动效 · 流星雨（中级 · React + Motion）",
+    "note": "中级款流星雨（Web 原版 1060×156 + 手机增强 V2 390×230）：预览页含完整主页模拟 UI，下载透明层与源码包零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+    "file": "./releases/v3/profile-meteor/index.html",
+    "download": "./releases/v3/profile-meteor/sipplay-profile-meteor-transparent.html",
+    "symbol": "☄",
+    "tags": "个人主页 profile 流星雨 中级 meteor react motion 透明 图层 ios android web 兼容",
     "published": true
   },
   {
@@ -2569,7 +2579,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-fx-20261215`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-fx-split-20261215`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

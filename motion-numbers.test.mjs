@@ -18,16 +18,16 @@ const index = createMotionIndex(catalog);
 
 const counts = {};
 for (const entry of catalog.entries) counts[seriesKey(entry)] = (counts[seriesKey(entry)] || 0) + 1;
-assert.equal(catalog.entries.length, 251);
-assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 250);
-assert.deepEqual(counts, { W1: 23, W2: 38, W3: 17, L1: 20, LP: 24, L2: 60, R: 37, V: 16, G: 6, M: 7, P: 3 });
+assert.equal(catalog.entries.length, 253);
+assert.equal(new Set(catalog.entries.map((entry) => entry.number)).size, 252);
+assert.deepEqual(counts, { W1: 23, W2: 38, W3: 19, L1: 20, LP: 24, L2: 60, R: 37, V: 16, G: 6, M: 7, P: 3 });
 assert.equal(catalog.next_free.W2, "W2-39");
-assert.equal(catalog.next_free.W3, "W3-18");
+assert.equal(catalog.next_free.W3, "W3-20");
 assert.equal(catalog.counts.W2, 38);
-assert.equal(catalog.counts.W3, 17);
+assert.equal(catalog.counts.W3, 19);
 assert.deepEqual(
   catalog.entries.filter((entry) => entry.status === "已下线").map((entry) => entry.number).sort(),
-  ["L2-57", "V-16", "W2-35", "W2-36", "W2-37", "W2-38"],
+  ["L2-57", "V-16", "W2-35", "W2-36", "W2-37", "W2-38", "W3-17"],
 );
 const alias = catalog.entries.filter((entry) => entry.alias_of);
 assert.equal(alias.length, 1);
@@ -67,7 +67,7 @@ for (const id of webIds) {
 
 const pageSource = `${slice(app, "const publishedV2", "const localDrafts")}\n${slice(app, "const publishedV3", "const pageGroups")}`;
 const pages = [...pageSource.matchAll(/"id":\s*"([^"]+)"[\s\S]*?"file":\s*"([^"]+)"/g)].map((match) => ({ id: match[1], file: match[2] }));
-assert.equal(pages.length, 51);
+assert.equal(pages.length, 52);
 for (const page of pages) {
   const webRelease = page.file.includes("/releases/v3/") ? "v3" : "v2";
   const windowName = webRelease === "v3" ? "Web v3" : "Web v2";
@@ -77,6 +77,7 @@ for (const page of pages) {
 }
 assert.equal(pages.some((page) => page.id === "sipplay-prop-spotlight"), false);
 assert.equal(pages.some((page) => page.id === "sipplay-reward-ticket-harvest"), false);
+assert.equal(pages.some((page) => page.id === "sipplay-profile-fx"), false);
 
 const motionIds = [...motionCatalog.matchAll(/\["(motion-js-[^"]+)"/g)].map((match) => match[1]);
 assert.deepEqual(motionIds, ["motion-js-spring", "motion-js-stagger", "motion-js-gesture", "motion-js-sequence", "motion-js-path", "motion-js-scroll", "motion-js-dots-orbit"]);
@@ -294,4 +295,5 @@ expectNumber({ id: "sipplay-christmas-ticket", kind: "web-page", webRelease: "v3
 expectNumber({ id: "sipplay-christmas-invitation", kind: "web-page", webRelease: "v3", file: "./releases/v3/christmas-invitation/sipplay-christmas-invitation.html?v=christmas-invitation-20261207-r1" }, "W3-09");
 expectNumber({ id: "sipplay-camera-switch", kind: "web-page", webRelease: "v3", file: "./releases/v3/camera-switch/index.html" }, "W3-10");
 expectNumber({ id: "sipplay-icon-idle", kind: "web-page", webRelease: "v3", file: "./releases/v3/icon-idle/index.html" }, "W3-11");
-expectNumber({ id: "sipplay-profile-fx", kind: "web-page", webRelease: "v3", file: "./releases/v3/profile-fx/index.html" }, "W3-17");
+expectNumber({ id: "sipplay-profile-butterfly", kind: "web-page", webRelease: "v3", file: "./releases/v3/profile-butterfly/index.html" }, "W3-18");
+expectNumber({ id: "sipplay-profile-meteor", kind: "web-page", webRelease: "v3", file: "./releases/v3/profile-meteor/index.html" }, "W3-19");

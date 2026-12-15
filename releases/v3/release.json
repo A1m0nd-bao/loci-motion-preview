@@ -4,15 +4,35 @@
   "status": "open",
   "components": [
     {
-      "id": "sipplay-profile-fx",
-      "name": "个人主页动效 · 蝶恋 & 流星雨 (React + Motion)",
-      "preview": "profile-fx/index.html",
-      "download": "profile-fx/sipplay-profile-fx-transparent.html",
-      "source": "profile-fx/sipplay-profile-fx-transparent.html",
-      "package": "profile-fx/source.zip",
-      "usage": "profile-fx/USAGE.md",
+      "id": "sipplay-profile-butterfly",
+      "name": "个人主页动效 · 蝶恋（会员 · React + Motion）",
+      "preview": "profile-butterfly/index.html",
+      "download": "profile-butterfly/sipplay-profile-butterfly-transparent.html",
+      "source": "profile-butterfly/sipplay-profile-butterfly-transparent.html",
+      "package": "profile-butterfly/source.zip",
+      "usage": "profile-butterfly/USAGE.md",
       "states": [
         "butterfly",
+        "web-canvas",
+        "ios-hevc",
+        "android-vp9",
+        "fallback",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "Web 1060×156 (自适应宽) / 手机 390×230",
+      "duration": 8,
+      "fileSize": 11824092
+    },
+    {
+      "id": "sipplay-profile-meteor",
+      "name": "个人主页动效 · 流星雨（中级 · React + Motion）",
+      "preview": "profile-meteor/index.html",
+      "download": "profile-meteor/sipplay-profile-meteor-transparent.html",
+      "source": "profile-meteor/sipplay-profile-meteor-transparent.html",
+      "package": "profile-meteor/source.zip",
+      "usage": "profile-meteor/USAGE.md",
+      "states": [
         "meteor",
         "web-canvas",
         "ios-hevc",
@@ -23,7 +43,7 @@
       ],
       "size": "Web 1060×156 (自适应宽) / 手机 390×230",
       "duration": 8,
-      "fileSize": 23655443
+      "fileSize": 11875614
     },
     {
       "id": "sipplay-snow",
