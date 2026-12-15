@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-17",
+    "W3": "W3-18",
     "L1": "L1-20",
     "L2": "L2-61",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 16
+    "W3": 17
   },
   "entries": [
     {
@@ -3284,6 +3284,19 @@
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/snow/index.html",
       "file": "./releases/v3/snow/index.html",
       "notes": "2026-12-14 新增。独立透明雪花飘落图层（Snow v2），含内嵌雪花资产、微尘与暖光柔焦，自适应任意容器尺寸，不阻挡点击交互，支持隐藏暂停与 prefers-reduced-motion。",
+      "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-17",
+      "alias_of": null,
+      "title": "个人主页动效 · 蝶恋 & 流星雨 (React + Motion)",
+      "id": "sipplay-profile-fx",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-fx/index.html",
+      "file": "./releases/v3/profile-fx/index.html",
+      "notes": "2026-12-15 新增。React + Motion 驱动个人主页动效套件：预览页为完整主页模拟（Web 1060×156 与手机 390×230），下载源码包（source.zip）与透明层（sipplay-profile-fx-transparent.html）零模拟 UI，内置 Web / iOS / Android 三端兼容模式与原生适配器示例。",
       "related": "",
       "editable_in_tuner": false
     }

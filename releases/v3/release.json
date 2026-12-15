@@ -1,8 +1,30 @@
 {
   "version": "v3",
-  "date": "2026-11-26",
+  "date": "2026-12-15",
   "status": "open",
   "components": [
+    {
+      "id": "sipplay-profile-fx",
+      "name": "个人主页动效 · 蝶恋 & 流星雨 (React + Motion)",
+      "preview": "profile-fx/index.html",
+      "download": "profile-fx/sipplay-profile-fx-transparent.html",
+      "source": "profile-fx/sipplay-profile-fx-transparent.html",
+      "package": "profile-fx/source.zip",
+      "usage": "profile-fx/USAGE.md",
+      "states": [
+        "butterfly",
+        "meteor",
+        "web-canvas",
+        "ios-hevc",
+        "android-vp9",
+        "fallback",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "Web 1060×156 (自适应宽) / 手机 390×230",
+      "duration": 8,
+      "fileSize": 23655443
+    },
     {
       "id": "sipplay-snow",
       "name": "雪花飘落 · 透明图层",
@@ -287,5 +309,5 @@
       "duration": null
     }
   ],
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }

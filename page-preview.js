@@ -31,6 +31,7 @@ const SCENE_SIZES = {
   "sipplay-red-gold-chest-v3": [420, 510],
   "sipplay-battlepass-pack-textured": [560, 558],
   "sipplay-chest-two-state": [760, 685],
+  "sipplay-profile-fx": [1060, 230],
 };
 
 export function pageSceneSize(id) {

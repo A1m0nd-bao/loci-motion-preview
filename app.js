@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=christmas-invitation-20261207-r1";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-fx-20261215";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -371,6 +371,16 @@ const publishedV2 = [
 const localDrafts = [];
 const v2Entries = [...publishedV2, ...localDrafts];
 const publishedV3 = [
+  {
+    "id": "sipplay-profile-fx",
+    "name": "个人主页动效 · 蝶恋 & 流星雨 (React + Motion)",
+    "note": "预览页为完整主页（Web 1060×156 + 手机 390×230）；下载透明层与源码包零模拟 UI，提供 React + Motion 组件与 Web / iOS / Android 三端兼容模式（Canvas 2D / HEVC Alpha / VP9 Alpha / 静态 PNG）。",
+    "file": "./releases/v3/profile-fx/index.html",
+    "download": "./releases/v3/profile-fx/sipplay-profile-fx-transparent.html",
+    "symbol": "🦋",
+    "tags": "个人主页 profile 蝶恋 流星雨 butterfly meteor react motion 透明 图层 ios android web 兼容",
+    "published": true
+  },
   {
     "id": "sipplay-snow",
     "name": "雪花飘落 · 透明图层",
@@ -2559,7 +2569,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=christmas-invitation-20261207-r1`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-fx-20261215`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }
