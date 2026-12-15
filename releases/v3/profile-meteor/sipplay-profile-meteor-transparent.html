@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sipplay Profile Meteor · Transparent Layer</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+#fx-root{position:relative;width:100%;height:100%;overflow:hidden;background:transparent;pointer-events:none}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="fx-root" aria-hidden="true"><canvas id="fx-canvas"></canvas></div>
+<script>
+// Sipplay profile effects engine. Independent canvases, zero external runtime dependencies.
+// Mount on a transparent canvas whose parent already has a layout size.
+function mount(
+    canvas,
+    {
+      platform = "web",
+      effect = "butterfly",
+      autoplay = true,
+      width,
+      speed = 1,
+      knockout: enableKnockout = true,
+      safeZones = null,
+    } = {},
+  ) {
+    if (
+      !["web", "mobile"].includes(platform) ||
+      !["meteor", "butterfly"].includes(effect)
+    )
+      throw new TypeError("Invalid platform or effect");
+    const target = canvas.getContext("2d");
+    if (!target) throw new Error("Canvas 2D context unavailable");
+    const webSize = 1,
+      PI = Math.PI,
+      tau = PI * 2,
+      { sin, cos, pow, sqrt } = Math;
+    const mobileMode = platform === "mobile",
+      parent = canvas.parentElement;
+    if (!parent && !mobileMode && width === undefined)
+      throw new Error("Specify width or attach Web canvas to a sized parent");
+    const staticTime = effect === "butterfly" ? 103 / 30 : 92 / 30;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let active = autoplay,
+      visible = true,
+      dead = false,
+      frame = 0,
+      prev = 0,
+      next = 0,
+      playbackSpeed = Number.isFinite(speed) && speed > 0 ? speed : 1,
+      current = motion.matches ? staticTime : 0,
+      W;
+    let c, seed;
+    const rand = () =>
+      (seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296;
+    function grad(x, y, X, Y, colors) {
+      let g = c.createLinearGradient(x, y, X, Y);
+      colors.forEach((s, i) => g.addColorStop(i / (colors.length - 1), s));
+      return g;
+    }
+    function wash(...a) {
+      c.fillStyle = grad(0, 0, 0, 230, a);
+      c.fillRect(0, 0, 390, 230);
+    }
+    function glow(x, y, w, h, color) {
+      c.save();
+      c.translate(x, y);
+      c.scale(w, h);
+      let g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, color);
+      g.addColorStop(1, "transparent");
+      c.fillStyle = g;
+      c.fillRect(-1, -1, 2, 2);
+      c.restore();
+    }
+    function line(p, s, l = 0.5) {
+      c.strokeStyle = s;
+      c.lineWidth = l;
+      c.stroke(p);
+    }
+    function fill(p, s) {
+      c.fillStyle = s;
+      c.fill(p);
+    }
+    function dot(x, y, r, s) {
+      let p = new Path2D();
+      p.arc(x, y, r, 0, tau);
+      fill(p, s);
+    }
+    function star(x, y, r, col = "#ffeedd") {
+      c.save();
+      c.translate(x, y);
+      c.scale(r, r);
+      glow(0, 0, 2, 2, col + "55");
+      fill(
+        new Path2D(
+          "M0 -1.4Q.07 -.09 .94 0Q.08 .06 0 1.4Q-.07 .08 -.94 0Q-.08 -.06 0 -1.4",
+        ),
+        col,
+      );
+      c.restore();
+    }
+    const ctx = [target],
+      clamp = (v) => Math.max(0, Math.min(1, v)),
+      mix = (a, b, t) => a + (b - a) * t,
+      sm = (v) => clamp(v) ** 2 * (3 - 2 * clamp(v)),
+      mod = (t) => ((t % 8) + 8) % 8;
+    // Butterfly geometry, materials and mobile flight
+    const fore = new Path2D(
+      "M0 0C4 -18 14 -32 35 -37Q43 -39 41 -32C40 -27 36 -22 37 -19Q33 -16 33 -12Q29 -11 28 -8Q25 -8 22 -5Q15 -1 0 2Z",
+    );
+    const hind = new Path2D(
+      "M0 -1Q13 -12 25 -8C33 -5 32 3 28 8Q25 8 23 13Q20 12 19 15C16 18 20 26 14 30C16 23 11 20 9 18Q6 19 5 15Q2 14 2 10Z",
+    );
+    const cells = [
+      "M2 -4Q14 -28 37 -35Q28 -24 2 -4Z",
+      "M4 -4Q22 -21 34 -25C32 -18 18 -9 4 -4Z",
+      "M3 -2Q18 -9 30 -16Q27 -7 3 -2Z",
+      "M2 -1Q15 -4 24 -7Q23 -2 2 -1Z",
+      "M2 1Q20 -4 27 -4Q26 4 2 1Z",
+      "M3 2Q15 4 25 3Q22 11 3 2Z",
+      "M3 3Q15 9 19 9Q14 15 3 3Z",
+      "M3 4Q9 11 13 14Q6 18 3 4Z",
+    ].map((p) => new Path2D(p));
+    const veins = new Path2D(
+      "M1 0Q27 -23 40 -36M1 0Q23 -12 36 -22M1 0Q24 -6 31 -12M1 0Q21 -1 30 -5M1 0Q15 4 30 2M1 0Q13 9 25 10M1 0Q13 13 18 17M1 0Q7 12 9 18",
+    );
+    const palettes = [
+      ["#ffc192", "#f970ab", "#c933a2", "#6826bb", "#ffa9db", "#fff4db"],
+      ["#ffe9cd", "#ffbced", "#ac83ff", "#6752cb", "#92e9ff", "#fff7e5"],
+    ];
+    function wing(side, angle, bank, pitch, light, pal) {
+      c.save();
+      let theta = angle + side * bank,
+        fold = sin(theta),
+        spread = cos(theta);
+      c.transform(
+        side * spread,
+        fold * sin(pitch),
+        0,
+        cos(pitch),
+        side * 0.59,
+        0,
+      );
+      let ink = grad(0, 4, 39, -32, pal),
+        trim = grad(6, 15, 23, -37, [
+          "#ffcef6",
+          "#fff6d7",
+          "#f9aefb",
+          "#fff7d5",
+        ]);
+      c.lineJoin = "round";
+      for (let p of [hind, fore]) {
+        fill(p, ink);
+        line(p, "#6f396f99", 1.95);
+        line(p, trim, 1.16);
+      }
+      for (let i = 0; i < cells.length; i++) {
+        let p = cells[i];
+        fill(
+          p,
+          grad(0, 0, i < 4 ? 34 : 24, i < 4 ? -24 : 10, [
+            "#fffce4",
+            "#ffdbe78c",
+            "#fff1ff20",
+            "#fff7f3cb",
+          ]),
+        );
+        line(p, "#fffada9e", 0.45);
+      }
+      line(veins, "#fffaec99", 0.45);
+      c.save();
+      let outline = new Path2D();
+      outline.addPath(fore);
+      outline.addPath(hind);
+      c.clip(outline);
+      let k = light * 52 - 6 + side * 2;
+      c.fillStyle = grad(k - 14, 4, k + 13, -8, [
+        "#fff0",
+        "#fff3",
+        "#fff6",
+        "#fff2",
+        "#fff0",
+      ]);
+      c.fillRect(-1, -41, 47, 75);
+      glow(4, 0, 22, 20, "#fffccc64");
+      c.restore();
+      for (let [x, y, r] of [
+        [38, -32, 1.3],
+        [35, -28, 0.8],
+        [34, -21, 1.2],
+        [31, -15, 0.84],
+        [27, -10, 0.72],
+        [28, -1, 1.24],
+        [26, 5, 1],
+        [21, 10, 0.89],
+        [15, 15, 0.9],
+        [11, 17, 0.6],
+      ])
+        dot(x, y, r, "#fffbe2");
+      c.restore();
+    }
+    function butterfly(x, y, scale, roll, f, s, pal, phase) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(roll);
+      c.scale(scale, scale);
+      glow(0, -3, 59, 46, pal ? "#cab1ff50" : "#fda4df66");
+      let bank = 0.18 * sin(phase) + 0.09,
+        a = 0.16 + (1.09 - 0.57 * s) * (0.5 + 0.5 * cos(f)),
+        pitch = 0.33 + 0.19 * sin(phase);
+      for (let side of [-1, 1])
+        wing(
+          side,
+          a,
+          bank,
+          pitch,
+          0.5 + 0.48 * sin(f * 0.5 + phase),
+          palettes[pal],
+        );
+      let antenna = new Path2D("M0 -4Q-2 -13 -9 -16M0 -4Q2 -13 9 -16");
+      line(antenna, "#673958aa", 1.48);
+      line(antenna, "#ffefc9", 0.82);
+      dot(-9, -16, 1, "#fff5ce");
+      dot(9, -16, 1, "#fff5ce");
+      let body = new Path2D("M0 -7C-4 -4 -1.5 10 0 15C1.5 10 4 -4 0 -7");
+      fill(
+        body,
+        grad(-2, 0, 2, 0, ["#762b74", "#ffe0a1", "#fffde7", "#a75f86"]),
+      );
+      line(body, "#fff6ce", 0.5);
+      dot(0, -6, 1.98, "#ffe3ac");
+      dot(0.5, -6.7, 0.9, "#fff");
+      star(0, -1, 3.6);
+      c.restore();
+    }
+    function curve(p, k) {
+      let a = 1 - k;
+      return [0, 1].map(
+        (j) =>
+          a * a * a * p[j] +
+          3 * a * a * k * p[j + 2] +
+          3 * a * k * k * p[j + 4] +
+          k * k * k * p[j + 6],
+      );
+    }
+    function path(i, time) {
+      let t = mod(time),
+        v = (t * PI) / 4,
+        X,
+        Y,
+        R,
+        S = 0,
+        L = 1;
+      if (i == 0) {
+        if (t < 2.6) {
+          let q = t / 2.6,
+            k = 1 - (1 - q) ** 1.55;
+          [X, Y] = curve([-42, 86, 72, 94, 114, -24, 72, 114], k);
+          Y += sin(4 * PI * q) * 5 * (1 - q);
+          R = mix(1.24, 0.48, k) + 0.39 * sin(q * tau);
+          S = sm((t - 2.18) / 0.42);
+        } else if (t < 5.75) {
+          X = 72;
+          Y = 114;
+          R = 0.48;
+          S = 1;
+        } else {
+          let q = (t - 5.75) / 2.25;
+          [X, Y] = curve([72, 114, 85, 47, 5, 88, -42, 86], q * q * (2 - q));
+          R = 0.48 - 1.91 * sm(q * 1.9);
+          S = 1 - sm(q * 3.1);
+        }
+        L = 0.76 + 0.08 * sin(v * 2) * (1 - S);
+      } else if (i == 1) {
+        X = 343 + 18 * sin(v + 0.8) + 6 * cos(v * 3);
+        Y = 66 + 29 * sin(2 * v - 0.28) + 4 * sin(v * 8);
+        R = -0.44 + 0.39 * cos(v * 2) + 0.17 * sin(v * 3);
+        L = 0.51 + 0.07 * cos(v * 2);
+      } else {
+        X = 281 + 18 * cos(v * 2 + 0.35) + 9 * cos(v * 4);
+        Y = 32 + 16 * sin(v * 3) + 5 * cos(5 * v);
+        R = 0.38 + 0.4 * sin(2 * v);
+        L = 0.265 + 0.04 * sin(v * 2);
+      }
+      return [X, Y, R, L, S];
+    }
+    function shimmer(x, y, r, col) {
+      glow(x, y, r * 2.6, r * 2.6, col + "6f");
+      star(x, y, r, col);
+    }
+    let intensity = 0.96;
+    function draw(time) {
+      let t = mod(time),
+        v = (t * PI) / 4;
+      c = ctx[0];
+      c.setTransform(3, 0, 0, 3, 0, 0);
+      c.clearRect(0, 0, 390, 230);
+      c.save();
+      seed = 765;
+      for (let i = 0; i < 66; i++) {
+        let x = rand() * 104 + 4,
+          y = (rand() * 155 + 155 - (t * ((i % 3) + 1) * 155) / 8) % 155,
+          r = rand();
+        if (i % 2) x = 390 - x;
+        let b = 0.5 + 0.5 * sin(i + v * 3);
+        c.globalAlpha =
+          clamp(y / 24) * clamp((147 - y) / 37) * (0.28 + 0.7 * b);
+        x += 6 * sin(v * 2 + i);
+        if (i % 7 === 0)
+          shimmer(x, y, 1 + r * 2 + b * 2, i % 2 ? "#fff3cf" : "#ffcef5");
+        else {
+          glow(x, y, r * 5, r * 5, "#fface198");
+          dot(x, y, r * 0.9 + 0.2, "#fff2ca");
+        }
+      }
+      for (let i of [2, 1, 0]) {
+        let [x, y, r, l, s] = path(i, t),
+          j = i ? 1 : 0;
+        let p = new Path2D();
+        for (let u = 0; u <= 30; u++) {
+          let [px, py] = path(i, t - u * 0.024);
+          p.lineTo(px, py);
+        }
+        let [tx, ty] = path(i, t - 0.72);
+        if (Math.hypot(x - tx, y - ty) > 5) {
+          c.globalAlpha = i ? 0.44 : 0.71;
+          line(
+            p,
+            grad(tx, ty, x, y, ["#fac1f000", "#ffceff69", "#fff1cf"]),
+            i ? 0.5 : 0.8,
+          );
+        }
+        seed = 871 + i;
+        for (let k = 0; k < 30; k++) {
+          let d = rand(),
+            [px, py] = path(i, t - d * 1.03);
+          px += d * (rand() - 0.5) * 32;
+          py += d * (rand() - 0.34) * 34;
+          c.globalAlpha =
+            (1 - d) *
+            (0.6 + 0.39 * cos(k * 7 + v * 5)) *
+            (i ? 0.76 : 1) *
+            (1 - 0.66 * s);
+          if (k % 5 === 0) shimmer(px, py, rand() * 2.8 + 0.7, "#fff2db");
+          else dot(px, py, rand() * 0.98 + 0.25, "#ffe8da");
+        }
+        c.globalAlpha = i === 2 ? 0.85 : 1;
+        let f =
+          i === 0
+            ? t < 2.6
+              ? tau * 3.05 * t
+              : t < 5.75
+                ? tau * (7.93 + (t - 2.6) * 0.79)
+                : tau * (10.4185 + (t - 5.75) * 2.92)
+            : v * (i === 1 ? 21 : 26) + i + sin(v * 4) * 0.41;
+        butterfly(x, y, l, r, f, s, j, v * 2 + 1.45 * i);
+        if (!i) {
+          c.globalAlpha = 0.57 * s;
+          glow(68, 119, 31, 12, "#ffb4edb5");
+          shimmer(84, 106, 3.4 + 2.7 * sin(v * 4), "#fff6d8");
+          shimmer(52, 96, 2.6 + 1.8 * cos(v * 5), "#ffdcf3");
+        }
+      }
+      c.restore();
+      c.globalCompositeOperation = "destination-in";
+      c.globalAlpha = intensity;
+      wash("#fff", "#fff", "#fff", "#ffffff25", "#ffffff00");
+      c.globalAlpha = 1;
+      c.globalCompositeOperation = "source-over";
+    }
+    // Web avatar and luminous edges
+    function settle(t) {
+      let v = (t * PI) / 4,
+        fly = 0.5 + 0.5 * cos(v),
+        a = sm((fly - 0.25) / 0.74);
+      return [
+        96 - 73 * (1 - (1 - a) ** 2),
+        40 + 68 * a ** 3 + 3 * a * sin(3 * v),
+        0.49 - 0.98 * sin(v) * a,
+        0.755 - 0.16 * a,
+        1 - a,
+      ];
+    }
+    function mainWing(t) {
+      let v = (t * PI) / 4,
+        [x, y, r, l, s] = settle(t);
+      seed = 992;
+      for (let i = 0; i < 36; i++) {
+        let xx = 12 + rand() * 117,
+          yy = 12 + rand() * 122;
+        xx += sin(i + v) * 6;
+        yy += cos(i + 2 * v) * 7;
+        if (Math.hypot(xx - 76, yy - 76) < 41) continue;
+        c.globalAlpha =
+          (0.5 + 0.44 * sin(v * 2 + i)) * (xx > 90 && yy > 64 ? 0.05 : 1);
+        if (i % 9 === 0) shimmer(xx, yy, 2.3 + sin(v + i), "#ffd4e9");
+        else dot(xx, yy, 0.4 + rand() * 0.75, "#ffdfb9");
+      }
+      for (let i = 0; i < 22; i++) {
+        let a = i / 22,
+          [px, py] = settle(t - a * 0.98);
+        c.globalAlpha = (0.95 - a) * 0.85;
+        dot(
+          px + (rand() - 0.5) * a * 32,
+          py + (rand() - 0.5) * a * 34,
+          0.35 + rand() * 0.95,
+          "#ffd3f2",
+        );
+      }
+      c.globalAlpha = 1;
+      butterfly(
+        x,
+        y,
+        l,
+        r,
+        13 * v + 2.95 * sin(v) + 0.72 * sin(2 * v),
+        s,
+        0,
+        v * 2 + 0.7,
+      );
+      c.globalAlpha = 0.72;
+      shimmer(x - 22, y - 5, 3 + 2 * sin(v * 3), "#fff5dc");
+      c.globalAlpha = 1;
+    }
+    // An open current of light with two independent gliding paths, in header coordinates.
+    const sides = document.createElement("canvas"),
+      jewel = sides.getContext("2d");
+    let luxe = 1;
+    const knockout = document.createElement("canvas");
+    function glint(x, y, r, clr = "#ffe8bf") {
+      c.save();
+      c.translate(x, y);
+      c.rotate(0.16);
+      glow(0, 0, r * 3, r * 2.6, clr + "64");
+      glow(0, 0, r * 3, r * 0.18, clr + "de");
+      star(0, 0, r, clr);
+      c.rotate(0.785);
+      star(0, 0, r * 0.47, "#fffbed");
+      c.restore();
+    }
+    function lace(p, color, width = 0.65) {
+      line(new Path2D(p), color, width);
+    }
+    function moonleaf(x, y, angle, size, z, hue) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(angle);
+      c.scale(size, size);
+      let shade = hue ? "#7657fb" : "#e2389c",
+        hi = hue ? "#88dfff" : "#ffbb91",
+        k = sin(z);
+      let lip = grad(0, 0, 41, -10, [
+        "#fce5c137",
+        hi + "d6",
+        "#fcdeff80",
+        "#fff0c1",
+      ]);
+      let shape = new Path2D(
+        "M0 0C10 -1 18 -18 43 -9Q36 -6 32 -3C20 7 12 -1 0 0Z",
+      );
+      fill(
+        shape,
+        grad(2, -2, 41, -7, [
+          shade + "10",
+          shade + "7f",
+          hi + "76",
+          "#ffe3a4a6",
+        ]),
+      );
+      line(shape, lip, 0.7);
+      lace("M0 0C13 -1 21 -8 42 -9", lip, 0.8);
+      fill(new Path2D("M15 -4L29 -11L24 -1Z"), hi + "44");
+      c.globalAlpha *= 0.65 + 0.31 * k;
+      dot(42, -9, 1.1, "#fff5d5");
+      c.restore();
+    }
+    function feather(x, y, a, len, b, z, hue) {
+      c.save();
+      c.globalAlpha = 0.76;
+      c.translate(x, y);
+      c.rotate(a);
+      c.scale(len / 165, b / 28);
+      let v = sin(z),
+        base = hue ? "#9d67ff" : "#ed579d",
+        cool = hue ? "#64baff" : "#ffd59a";
+      let shell =
+        "M0 0 C38 -2 61 " +
+        (-45 - 6 * v) +
+        " 165 -18 Q130 -14 116 -7 Q75 12 0 0Z";
+      let p = new Path2D(shell),
+        rim = grad(0, 0, 160, 0, [
+          "#ffddbb24",
+          base + "bd",
+          "#ffe5b3b3",
+          cool + "75",
+          "#ffdeacaa",
+        ]);
+      fill(
+        p,
+        grad(16, -23, 21, 6, [
+          cool + "46",
+          base + "50",
+          base + "0e",
+          cool + "65",
+        ]),
+      );
+      line(p, rim, 0.88);
+      c.save();
+      c.clip(p);
+      for (let i = 0; i < 14; i++) {
+        let q = i / 14,
+          g = new Path2D();
+        g.moveTo(0, 1);
+        g.bezierCurveTo(45, -12 * q, 67, 10 - 49 * q + v * 4, 168, -18);
+        line(g, i % 4 === 0 ? "#fff3d566" : cool + "44", 0.5);
+      }
+      let sx = 75 + 82 * sin(z);
+      c.fillStyle = grad(sx - 25, 0, sx + 25, -22, [
+        "#ffffff00",
+        "#ffeace45",
+        "#ffffff00",
+      ]);
+      c.fillRect(0, -42, 168, 59);
+      c.restore();
+      lace("M0 0 Q45 4 112 -13 Q140 -18 165 -18", rim, 0.63);
+      c.restore();
+    }
+    function wingCorner(t, side, scale) {
+      c.save();
+      let v = side ? (t * PI) / 4 : (-t * PI) / 4 + 0.5;
+      c.scale(scale, 1);
+      let move = sin(v) * 4,
+        shade = side ? "#9458ff" : "#ff53b5";
+      glow(0, 135, 206, 90, shade + "48");
+      glow(48, 139, 126, 31, shade + "4e");
+      let gold = grad(0, 70, 235, 142, [
+        "#fbb8799e",
+        "#ffead3",
+        "#ffd09e99",
+        "#f1b9e066",
+        "#ffbbdd00",
+      ]);
+      feather(-29, 161, -0.48 + move * 0.008, 132, 32, v + 0.3, side);
+      feather(-17, 157, -0.18 + move * 0.008, 171, 22, v + 2, side);
+      feather(-13, 166, 0.015 + move * 0.005, 206, 24, v + 1, !side);
+      for (let i = 0; i < 3; i++) {
+        let p = new Path2D();
+        p.moveTo(-6, 57 + i * 14);
+        p.bezierCurveTo(
+          21,
+          146 - i * 7,
+          101,
+          158 - 3 * i + move,
+          207,
+          123 + i * 10,
+        );
+        line(p, gold, i ? 0.54 : 1.05);
+      }
+      for (let i = 0; i < 4; i++) {
+        let p = new Path2D();
+        p.moveTo(-6, 18 + i * 10);
+        p.bezierCurveTo(
+          65,
+          111 + move + i * 24,
+          88,
+          90 + move + i * 4,
+          227,
+          141,
+        );
+        line(
+          p,
+          grad(0, 24, 210, 141, [
+            "#fff0c4ba",
+            shade + "65",
+            "#ffeab049",
+            "#ffeabc00",
+          ]),
+          i === 0 ? 0.92 : 0.4,
+        );
+      }
+      moonleaf(14, 88, -1.26 + 0.11 * cos(v), 0.81, v, side);
+      moonleaf(23, 107, -1.06 + 0.11 * sin(v), 0.58, v + 2, !side);
+      moonleaf(65, 137, -0.32 + 0.09 * cos(v), 0.54, v + 1, side);
+      moonleaf(88, 141, 0.48 + 0.08 * cos(v), 0.69, v, side);
+      moonleaf(119, 137, 0.035 + 0.1 * cos(v), 0.48, v + 4, !side);
+      seed = 866;
+      for (let j = 0; j < 18; j++) {
+        let q = j / 18,
+          [x, y] = curve([0, 65, 28, 143, 95, 158 + move, 208, 126], q);
+        dot(x, y, rand() * 0.9 + 0.4, "#ffe9bfab");
+      }
+      glint(27, 110 + move * 0.4, 4.8 + sin(v * 3) * 1.8);
+      glint(87, 135 + move * 0.4, 3.7 + cos(v * 2) * 1.5, "#ffdbea");
+      c.restore();
+    }
+    function aura(g, w, t) {
+      if (!luxe) return;
+      if (sides.width !== w * 2) {
+        sides.width = w * 2;
+        sides.height = 312;
+      }
+      c = jewel;
+      c.setTransform(2, 0, 0, 2, 0, 0);
+      c.clearRect(0, 0, w, 156);
+      c.save();
+      const v = (t * PI) / 4,
+        wide = sm((w - 410) / 310),
+        hot = 0.5 + 0.5 * cos(v * 2);
+      c.globalCompositeOperation = "lighter";
+      glow(56, 21, 169, 63, "#ed4a9844");
+      glow(w - 14, 46, 180, 120, "#9359fd34");
+      glow(w * 0.72, 12, w * 0.26, 51, "#a980ff1c");
+      if (w > 750) {
+        glow(389 + 27 * cos(v), 85, 120, 92, "#fd6fbe21");
+        glow(w - 214 + 23 * sin(v), 66, 123, 82, "#9983ff20");
+      }
+      glow(w * 0.42, 139, w * 0.28, 46, "#ff5dba1d");
+      c.save();
+      for (let i = 0; i < 2; i++) {
+        c.save();
+        if (i) {
+          c.translate(w, 0);
+          c.scale(-1, 1);
+        }
+        wingCorner(t, i, i ? 0.58 + 0.52 * wide : 0.76);
+        let u = (i ? -v : v) + 0.87;
+        let s = (i ? 1 : 0.86) * (0.57 + 0.43 * wide);
+        c.save();
+        c.translate(-4, 1);
+        c.scale(s, 1);
+        let tint = i ? "#ac8aff" : "#ff85ba";
+        for (let j = 0; j < 15; j++) {
+          let q = j / 14,
+            arc = new Path2D();
+          arc.moveTo(-12, 74 - 62 * q);
+          arc.bezierCurveTo(
+            56 + 21 * cos(u),
+            -58 + 84 * q,
+            127,
+            44 - 62 * q + 7 * sin(u),
+            355,
+            -6,
+          );
+          let ink = grad(0, 21, 345, 0, [
+            "#ffdc9a",
+            tint,
+            "#ffcead",
+            tint,
+            "#d1aaf900",
+          ]);
+          c.globalAlpha = j == 0 ? 0.71 : j == 14 ? 0.43 : 0.075;
+          line(arc, ink, 0.78);
+        }
+        c.globalAlpha = 1;
+        for (let j = 0; j < 29; j++) {
+          let q = j / 29,
+            [x, y] = curve(
+              [-12, 72, 56 + 21 * cos(u), -58, 127, 44 + 7 * sin(u), 355, -6],
+              q,
+            );
+          c.globalAlpha = 0.48 + 0.3 * cos(2 * v + j * 0.69);
+          dot(x, y, j % 3 == 0 ? 1.25 : 0.66, "#ffd9b7");
+        }
+        c.globalAlpha = 0.92;
+        moonleaf(20, 27, -0.24 + 0.055 * cos(u), 0.84, u, !i);
+        moonleaf(36, 18, -0.08 + 0.06 * sin(u), 0.77, u + 2, i);
+        moonleaf(45, 15, 0.26 + 0.05 * cos(u), 0.61, u, i);
+        glint(24, 24 + cos(u) * 4, 5.6 + cos(2 * u) * 1.3);
+        c.restore();
+        c.restore();
+      }
+      c.restore();
+      // orbit around avatar
+      c.save();
+      c.translate(76, 76);
+      for (let j = 0; j < 3; j++) {
+        let p = new Path2D();
+        p.arc(0, 0, 46 + j * 3.2, 0, tau);
+        if (j == 2) c.setLineDash([0.6, 4.2]);
+        c.rotate(v * (j % 2 ? 1 : -1));
+        line(
+          p,
+          grad(-45, -16, 46, 22, [
+            "#ffe09b",
+            "#e64ba575",
+            "#ffe1b6d4",
+            "#ff8de257",
+            "#ffc88d",
+          ]),
+          j === 0 ? 1.1 : 0.73,
+        );
+      }
+      c.setLineDash([]);
+      for (let i = 0; i < 3; i++) {
+        let k = (i * tau) / 3 + v;
+        glint(
+          49 * cos(k),
+          49 * sin(k),
+          3.7 + 1.6 * sin(k * 3 + 2 * i),
+          "#ffe4b1",
+        );
+      }
+      c.restore();
+      // Iridescent dust from corner to corner
+      for (let i = 0; i < 6; i++) {
+        let x = ((i + 0.5) * w) / 6,
+          y = 9 + 7 * sin(i * 6 + v),
+          r = 1.2 + 1.9 * (1 + cos(i * 5 + v * 2));
+        c.globalAlpha = 0.36 + 0.24 * sin(i + v * 3);
+        glint(x + 11 * sin(v + 3 * i), y, r, i % 2 ? "#f3c5ff" : "#ffe3ac");
+      }
+      seed = 126;
+      for (let i = 0; i < Math.floor(w * 0.39); i++) {
+        let x = rand() * w + 6 * sin(v + i),
+          z = rand(),
+          y = (rand() * 156 + 156 - (t / 8) * 156) % 156;
+        let amp =
+          (0.5 + 0.46 * cos(i * 0.82 + v * 3)) *
+          sm(y / 15) *
+          sm((156 - y) / 15);
+        let k = 1 - 0.68 * sm(Math.min(y, 156 - y) / 40);
+        c.globalAlpha = k * amp;
+        let col = i % 3 == 0 ? "#ffd594" : x > w * 0.54 ? "#dac6ff" : "#ff97c7";
+        if (i % 21 === 0) glint(x, y, 2.4 + 1.8 * sin(i + v * 2), col);
+        else if (i % 9 === 0) {
+          glow(x, y, z * 8 + 2, z * 8 + 2, col + "35");
+          dot(x, y, z * 1.85 + 0.65, col + "87");
+        } else dot(x, y, 0.22 + 1.03 * z, col);
+      }
+      c.globalAlpha = 1;
+      // A low, shifting edge of rose-gold light
+      for (let i = 0; i < 11; i++) {
+        let p = new Path2D();
+        for (let j = 0; j <= 90; j++) {
+          let q = j / 90,
+            y =
+              140 -
+              (6 + i) * sin(q * 10 + 0.85 * sin(v) + i * 0.11) +
+              5 * cos(17 * q - v);
+          p.lineTo(q * w, y);
+        }
+        c.globalAlpha = i === 0 ? 0.58 : i === 10 ? 0.33 : 0.065;
+        line(
+          p,
+          grad(0, 0, w, 0, [
+            "#ffabee",
+            "#fda1d2",
+            "#ffdea5",
+            "#f283c188",
+            "#e8c6fa55",
+            "#bf9aff",
+            "#ffe3bb",
+          ]),
+          0.79,
+        );
+      }
+      c.globalAlpha = 1;
+      for (let i = 0; i < 3; i++) {
+        let q = (i / 3 + t / 8) % 1;
+        c.globalAlpha = sm(q * 9) * sm((1 - q) * 9);
+        glint(
+          q * w,
+          140 - 6 * sin(q * 10 + 0.85 * sin(v)) + 5 * cos(17 * q - v),
+          4 + 2 * sin(v * 3 + i),
+        );
+      }
+      c.globalAlpha = 1;
+      if (w >= 795) {
+        c.save();
+        c.globalAlpha = 0.7 + 0.2 * sin(v * 2);
+        glint(
+          340 + 19 * cos(v),
+          51 + 13 * sin(v * 2),
+          3.8 + 1.1 * sin(v * 2),
+          "#ffcae5",
+        );
+        glint(
+          327 + 21 * cos(v),
+          43 + 10 * sin(v * 2),
+          1.65 + 0.5 * sin(v * 2),
+          "#ffda99",
+        );
+        c.restore();
+      }
+      if (w >= 590) {
+        let x = w - 104 + 21 * cos(v + 0.2),
+          y = 98 + 8 * sin(2 * v - 0.48);
+        c.globalCompositeOperation = "source-over";
+        butterfly(
+          x,
+          y,
+          0.41 + 0.04 * sin(3 * v),
+          -0.61 + 0.21 * sin(2 * v),
+          v * 14 - 1.4 * cos(2 * v),
+          0.55,
+          1,
+          v,
+        );
+        glint(x + 17, y - 6, 2 + cos(v * 4));
+      }
+      c.restore();
+      // Keep the avatar, labels and action clear, with a soft fade at the edges.
+      if (enableKnockout) {
+        if (knockout.width !== w * 2) {
+          knockout.width = w * 2;
+          knockout.height = 312;
+          const mask = knockout.getContext("2d");
+          mask.scale(2, 2);
+          mask.fillStyle = "black";
+          const av = safeZones?.avatar || { cx: 76, cy: 76, r: 44.5 };
+          mask.beginPath();
+          mask.arc(av.cx, av.cy, av.r, 0, tau);
+          mask.fill();
+          function safe(x, y, width, height, r) {
+            mask.save();
+            mask.shadowOffsetX = 2048;
+            mask.shadowColor = "black";
+            mask.shadowBlur = 28;
+            mask.beginPath();
+            mask.roundRect(x - 1024, y, width, height, r);
+            mask.fill();
+            mask.fill();
+            mask.restore();
+          }
+          const nm = safeZones?.name || [132, 26, w < 570 ? 150 : 169, 68, 9];
+          const st = safeZones?.stats || [131, 92, w < 570 ? 190 : 225, 36, 7];
+          const fl =
+            safeZones?.follow ||
+            (w < 570 ? [w - 101, 27, 92, 37, 14] : [w - 161, 27, 135, 46, 22]);
+          safe(nm[0], nm[1], nm[2], nm[3], nm[4]);
+          safe(st[0], st[1], st[2], st[3], st[4]);
+          safe(fl[0], fl[1], fl[2], fl[3], fl[4]);
+        }
+        c.save();
+        c.globalCompositeOperation = "destination-out";
+        c.drawImage(knockout, 0, 0, w, 156);
+        c.restore();
+      }
+      c.save();
+      c.globalCompositeOperation = "destination-in";
+      c.fillStyle = grad(0, 137, 0, 156, [
+        "#fff",
+        "#ffffffe0",
+        "#ffffff9e",
+        "#ffffff00",
+      ]);
+      c.fillRect(0, 0, w, 156);
+      c.restore();
+      c = g;
+      c.save();
+      c.globalAlpha = luxe;
+      c.drawImage(sides, 0, 0, w, 156);
+      c.restore();
+    }
+
+    function webEffect(g, w, t) {
+      c = g;
+      c.clearRect(0, 0, w, 156);
+      c.save();
+      aura(g, w, t);
+      mainWing(t);
+      let gap = w - 528;
+      if (gap < 108) {
+        c.restore();
+        return;
+      }
+      let v = (t * PI) / 4,
+        L = 363,
+        R = w - 164,
+        D = R - L;
+      let energy = sm((D - 125) / 254);
+      let sx = webSize * (0.68 + 0.32 * sm((D - 120) / 355)),
+        wide = D >= 272;
+      function drift(q, z, offset = 0) {
+        let u = q * 1.17 + 0.085 * sin(z) - 0.06;
+        return (
+          82 +
+          energy *
+            (27 * sin(5.96 * u + 0.32 * cos(z + 0.37)) + 9 * sin(10 * u + z)) +
+          offset *
+            (12 * sin(u * 6 + 0.52 * cos(z) + 1.85) + 8 * cos(q * 9 - z)) +
+          4 * sin(z * 2 + q * 3)
+        );
+      }
+      function glide(id, z) {
+        let q = wide
+          ? id
+            ? 0.675 + 0.163 * sin(z + 0.63)
+            : 0.294 + 0.144 * sin(z - 0.42)
+          : 0.5 + 0.186 * sin(z + 0.35);
+        let y =
+          drift(q, z) +
+          (id ? -15 : 0) +
+          10 * cos(2 * z + id * 2) +
+          3.8 * sin(5 * z + 0.95 * id);
+        let pad = id ? 56 : 45;
+        let mid = id ? 79 : 80;
+        return [
+          L + D * q,
+          mid + (mid - pad) * Math.tanh((y - mid) / (mid - pad)),
+        ];
+      }
+      function color(u) {
+        return u < 0.33 ? "#ffb3d8" : u < 0.63 ? "#ffe6c3" : "#dec5ff";
+      }
+      c.globalCompositeOperation = "lighter";
+
+      let light = grad(L, 0, R, 0, [
+        "#e968bc00",
+        "#fb66c8",
+        "#ff9e91",
+        "#ffdbbd",
+        "#e4acff",
+        "#ba83ff",
+        "#93bbff00",
+      ]);
+      // Translucent strands that fan out without forming closed shapes.
+      for (let j = -9; j <= 9; j++) {
+        let a = j / 9,
+          p = new Path2D();
+        for (let n = 0; n <= 58; n++) {
+          let q = n / 58;
+          p.lineTo(L + D * q, drift(q, v, a) + a * a * 9 * sin(4 * q + v));
+        }
+        c.globalAlpha =
+          (0.036 +
+            0.022 * cos(v * 2 + 3 * a) +
+            (j === 0 ? 0.38 : 0) +
+            (Math.abs(j) === 9 ? 0.13 : 0)) *
+          (0.65 + 0.35 * energy);
+        line(p, light, j === 0 ? 1.08 : 0.68);
+      }
+      for (let j = 0; j < 3; j++) {
+        let p = new Path2D();
+        for (let i = 0; i <= 54; i++) {
+          let q = i / 54;
+          p.lineTo(L + D * q, drift(q, v) + cos(6 * q + v) * j * 3);
+        }
+        c.globalAlpha = 0.046;
+        line(p, light, 4 + j * 5);
+      }
+      let nDots = Math.floor(Math.min(330, D * 0.48));
+      seed = 5898;
+      for (let i = 0; i < nDots; i++) {
+        let q = (rand() + 0.053 * sin(v + i) + 1) % 1,
+          b = rand(),
+          amp = 2 + pow(b, 1.7) * 43;
+        let x = L + D * q,
+          y = drift(q, v) + amp * cos(i * 1.8 + v),
+          a = 0.54 + 0.45 * cos(v * ((i % 3) + 1) + i * 5);
+        c.globalAlpha =
+          a *
+          clamp(q * 7) *
+          clamp((1 - q) * 7) *
+          clamp((152 - y) / 23) *
+          clamp(y / 20);
+        let col = color(q),
+          r = rand();
+        if (i % 23 === 0) shimmer(x, y, 1.35 + 3 * r * a, col);
+        else {
+          if (i % 5 === 0) glow(x, y, 4.2, 4.2, col + "49");
+          dot(x, y, 0.21 + r * 0.94, col);
+        }
+      }
+      for (let i = 0; i < 3; i++) {
+        let u = (i / 3 + t / 8) % 1,
+          x = L + u * D,
+          y = drift(u, v);
+        c.globalAlpha = pow(sin(u * PI), 2) * 0.88;
+        shimmer(x, y, 2.3 + sin(2 * v + i), color(u));
+      }
+      for (let id = wide ? 0 : 1; id <= 1; id++) {
+        let [x, y] = glide(id, v),
+          col = id ? "#b080ff" : "#ff6fae",
+          sz = (id ? 0.92 : 0.69) * sx * (1 + 0.047 * sin(v * 2 + id));
+        c.globalCompositeOperation = "lighter";
+        c.globalAlpha = 0.76;
+        glow(x, y, 91 * sz, 62 * sz, col + "46");
+        let trace = new Path2D();
+        for (let j = 0; j < 54; j++) {
+          let h = j / 54,
+            [tx, ty] = glide(id, v - h * 0.75);
+          trace.lineTo(tx, ty);
+          let r = rand();
+          c.globalAlpha = (1 - h) * (0.31 + r * 0.68);
+          dot(
+            tx + sin(48 * j + v) * h * 14,
+            ty + cos(j * 13 + v) * h * 16,
+            0.38 + r * 0.95,
+            j % 2 ? "#fff1c1" : col,
+          );
+        }
+        c.globalAlpha = 0.18;
+        line(trace, col, 0.55);
+        c.globalCompositeOperation = "source-over";
+        c.globalAlpha = 1;
+        let pose =
+          (id ? -0.35 : 0.45) +
+          0.21 * sin(v * 2 + 0.9 * id) +
+          0.2 * cos(v + 0.34 * id);
+        let beat =
+          v * (id ? 12 : 15) +
+          1.3 * sin(v * 2 + id) +
+          0.7 * cos(v * 3) +
+          id * 1.7;
+        butterfly(
+          x,
+          y,
+          sz,
+          pose,
+          beat,
+          0.6 + 0.23 * cos(v * 3 + id * 2.2),
+          id,
+          v * 2 + id,
+        );
+        c.globalAlpha = 0.57 + 0.4 * cos(v * 4 + id);
+        shimmer(
+          x + sz * (id ? 32 : -28),
+          y - 20 * sz,
+          3.2 + sin(v * 4),
+          "#ffefce",
+        );
+      }
+      c.restore();
+    }
+
+    // Enhanced mobile meteor shower
+    function halo(x, y, w, h, col) {
+      c.save();
+      c.translate(x, y);
+      c.scale(w, h);
+      let g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, col);
+      g.addColorStop(1, col.slice(0, 7) + "00");
+      c.fillStyle = g;
+      c.fillRect(-1, -1, 2, 2);
+      c.restore();
+    }
+
+    const clearPalette = [
+      ["#2a529c", "#509ef9", "#8aebff"],
+      ["#483584", "#8d73f1", "#c3c0ff"],
+      ["#603978", "#bf79e3", "#f4cbff"],
+      ["#283f87", "#5683eb", "#b7d6ff"],
+    ];
+    function needle(x, y, r, light, a, big = false) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(a);
+      if (!big) halo(0, 0, r * 2.9, r * 2.9, "#22227565");
+      halo(0, 0, r * 2.0, r * 2.0, light + "e2");
+      halo(0, 0, r * 1.85, r * 0.19, light + "d9");
+      c.scale(r, r);
+      fill(
+        new Path2D(
+          "M0 -1.33 Q.07 -.09 .94 0 Q.08 .06 0 1.33 Q-.07 .08 -.94 0 Q-.08 -.06 0 -1.33",
+        ),
+        "#fff",
+      );
+      c.restore();
+    }
+    function clearFall(time, s, i) {
+      let [peak, rel, alt, size, duration, key] = s;
+      let age = (mod(time - peak + 4) - 4) / (duration * 1.14) + 0.5;
+      if (age <= 0 || age >= 1) return;
+      let v = age - 0.5,
+        angle = 0.83 + 0.034 * sin(i * 15);
+      let amp = sm(age / 0.32) * sm((1 - age) / 0.35);
+      let sz = size + 0.11,
+        vel = 149 * (0.72 + 0.31 * size);
+      let x = 390 * rel - v * vel * cos(angle),
+        y = alt + v * vel * sin(angle);
+      let len = vel * (0.29 + 0.38 * sz) * (0.45 + 0.55 * sm(age / 0.51));
+      let [ink, blue, light] = clearPalette[key];
+      c.save();
+      c.globalAlpha = amp * (0.8 + 0.2 * size);
+      c.translate(x, y);
+      c.rotate(-angle);
+      function ray(l, r, colors) {
+        let p = new Path2D();
+        p.moveTo(-r * 0.36, 0);
+        p.bezierCurveTo(1, -r, l * 0.61, -r * 0.23, l, 0);
+        p.bezierCurveTo(l * 0.62, r * 0.23, 1, r, -r * 0.36, 0);
+        fill(p, grad(0, 0, l, 0, colors));
+      }
+      // Dark, feathered contrast follows the meteor, leaving the photograph outside it untouched.
+      halo(len * 0.32, 0, len * 0.79, sz * 15, "#27326e96");
+      halo(0, 0, sz * 23, sz * 23, "#2b326fb2");
+      ray(len * 1.11, sz * 10, [
+        ink + "60",
+        ink + "50",
+        ink + "30",
+        ink + "00",
+      ]);
+      ray(len * 1.08, sz * 6.1, [
+        blue + "cc",
+        blue + "98",
+        blue + "44",
+        blue + "00",
+      ]);
+      ray(len, sz * 3.7, [
+        "#f3fcff",
+        light,
+        blue + "dd",
+        blue + "88",
+        blue + "00",
+      ]);
+      ray(len * 0.96, sz * 1.78, [
+        "#ffffff",
+        "#f5ffff",
+        light + "ed",
+        light + "66",
+        light + "00",
+      ]);
+      // Small fragments of the same tail
+      let base = c.globalAlpha;
+      seed = 534 + i * 619;
+      for (let k = 0; k < 15; k++) {
+        let t = (rand() + age * 0.65) % 1,
+          b = rand(),
+          off = (k % 2 ? 1 : -1) * (2.4 + rand() * 6.2) * sz;
+        c.globalAlpha = base * (0.25 + 0.75 * b) * sin(PI * t);
+        let xx = len * t * 0.78,
+          yy = off * (0.54 + t);
+        halo(xx, yy, 3.5 * sz, 3.5 * sz, ink + "b3");
+        dot(xx, yy, sz * (0.49 + 0.68 * b), k % 2 ? light : "#ffffff");
+      }
+      c.globalAlpha = base;
+      halo(0, 0, 18 * sz, 13 * sz, blue + "ea");
+      halo(0, 0, 10 * sz, 8 * sz, light);
+      c.rotate(angle);
+      let r = (size > 0.63 ? 6.85 : 4.95) * sz * (1 + 0.12 * cos(v * 13));
+      needle(0, 0, r, light, 0.18, true);
+      dot(0, 0, sz * 2.05, "#ffffff");
+      c.restore();
+    }
+    function clearPhone(cc, time) {
+      let t = mod(time),
+        v = (t * PI) / 4;
+      c = cc;
+      c.save();
+      c.setTransform(3, 0, 0, 3, 0, 0);
+      c.clearRect(0, 0, 390, 230);
+      c.globalCompositeOperation = "source-over";
+      seed = 89214;
+      for (let n = 0; n < 70 * density; n++) {
+        let x = rand() * 390,
+          y = rand() * 124,
+          r = rand(),
+          k = rand();
+        let f = 0.5 + 0.5 * sin(2 * PI * k + (1 + (n % 3)) * v),
+          tone = ice[n % 4];
+        y += sin(v + k * tau) * 1.2;
+        c.globalAlpha = (0.33 + 0.64 * f) * sm(y / 9);
+        halo(x, y, 4 * r + 1, 4 * r + 1, "#19205133");
+        dot(x, y, 0.38 + 1.02 * r, n % 3 === 0 ? "#f6fbff" : tone);
+      }
+      for (let [x, y, id] of [
+        [50, 32, 0],
+        [91, 86, 1],
+        [21, 96, 2],
+        [303, 37, 3],
+        [367, 90, 4],
+        [321, 102, 5],
+      ]) {
+        let f = 0.5 + 0.5 * cos(v * 2 + id * 1.9);
+        c.globalAlpha = 0.45 + 0.46 * f;
+        needle(x, y + sin(v + id) * 2, 1.9 + 2.3 * f, ice[id % 4], 0.2);
+      }
+      c.globalAlpha = 1;
+      sideSky.forEach((s, i) => {
+        if (i >= 5 && i % 2 && density < 0.9) return;
+        clearFall(time, s, i);
+      });
+      if (density > 1.1)
+        for (let i of [0, 2, 3, 4]) {
+          let s = sideSky[i];
+          clearFall(
+            time,
+            [s[0] + 0.38, s[1] - 0.078, s[2] - 21, 0.47, 1.4, (i + 2) % 4],
+            50 + i,
+          );
+        }
+      if (enableKnockout) {
+        c.globalCompositeOperation = "destination-out";
+        c.drawImage(exclusion(390, 230, true, 3), 0, 0, 390, 230);
+      }
+      c.globalCompositeOperation = "destination-in";
+      c.fillStyle = grad(0, 97, 0, 139, ["#fff", "#ffffffe1", "#fff0"]);
+      c.fillRect(0, 0, 390, 230);
+      c.restore();
+    }
+
+    const density = 1;
+    // Shared exclusion masks and the Web meteor field
+    const webCut = document.createElement("canvas"),
+      mobileCut = document.createElement("canvas");
+    // Soft masks keep labels, avatar, portrait centre and the follow control clear.
+    function exclusion(w, h, phone, px) {
+      let cv = phone ? mobileCut : webCut;
+      if (cv.width === w * px && cv.height === h * px) return cv;
+      cv.width = w * px;
+      cv.height = h * px;
+      let a = cv.getContext("2d");
+      a.scale(px, px);
+      function mask(x, y, ww, hh, r, blur = 7, opacity = 1) {
+        a.save();
+        a.shadowOffsetX = 4096;
+        a.shadowColor = "#000";
+        a.shadowBlur = blur * px;
+        a.globalAlpha = opacity;
+        a.beginPath();
+        a.roundRect(x - 4096 / px, y, ww, hh, r);
+        a.fill();
+        a.fill();
+        a.restore();
+      }
+      if (phone) {
+        mask(100, -10, 182, 180, 50, 22, 0.75);
+        mask(-20, 120, 440, 126, 20, 15);
+        mask(10, 109, 78, 79, 39, 4);
+        mask(0, 0, 38, 40, 14);
+      } else {
+        mask(24, 24, 104, 104, 52, 5);
+        mask(131, 23, w < 570 ? 149 : 169, 66, 13);
+        mask(129, 94, w < 570 ? 186 : 232, 34, 9);
+        if (w < 570) mask(w - 99, 25, 92, 41, 17, 4);
+        else mask(w - 163, 25, 139, 51, 20, 6);
+      }
+      return cv;
+    }
+    const ice = ["#87ddff", "#a6a0ff", "#e5a6ff", "#9fc4ff"];
+    function glimmer(x, y, r, colour) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(0.19);
+      glow(0, 0, r * 3.8, r * 3.8, colour + "56");
+      glow(0, 0, r * 2.5, r * 0.23, colour + "92");
+      star(0, 0, r, "#edfaff");
+      c.restore();
+    }
+    // time of maximum light, centre along the header, height, size, duration, tint
+    const farSky = [
+      [0.1, 0.74, 69, 0.9, 1.86, 0],
+      [1.56, 0.44, 85, 0.7, 1.65, 1],
+      [3.08, 0.61, 77, 1, 1.98, 0],
+      [4.93, 0.78, 84, 0.82, 1.77, 3],
+      [6.51, 0.51, 69, 0.91, 1.95, 1],
+      [0.56, 0.49, 95, 0.47, 1.35, 1],
+      [0.87, 0.88, 100, 0.53, 1.66, 3],
+      [1.38, 0.235, 28, 0.42, 1.36, 0],
+      [2.01, 0.695, 50, 0.53, 1.46, 2],
+      [2.67, 0.837, 89, 0.54, 1.68, 3],
+      [3.24, 0.384, 54, 0.56, 1.51, 1],
+      [3.72, 0.728, 112, 0.56, 1.62, 3],
+      [4.13, 0.465, 91, 0.64, 1.6, 2],
+      [4.61, 0.06, 21, 0.32, 1.18, 2],
+      [5.38, 0.57, 49, 0.5, 1.3, 0],
+      [5.99, 0.91, 110, 0.53, 1.6, 1],
+      [6.32, 0.36, 38, 0.54, 1.55, 0],
+      [6.95, 0.7, 96, 0.57, 1.5, 3],
+      [7.57, 0.454, 80, 0.47, 1.28, 0],
+      [7.75, 0.197, 22, 0.34, 1.34, 1],
+    ];
+    const sideSky = [
+      [0.18, 0.845, 68, 0.79, 1.78, 0],
+      [1.61, 0.146, 66, 0.87, 1.68, 1],
+      [3.08, 0.865, 69, 1, 1.81, 0],
+      [4.79, 0.213, 52, 0.82, 1.77, 3],
+      [6.55, 0.857, 63, 0.91, 1.92, 1],
+      [0.75, 0.23, 49, 0.46, 1.34, 0],
+      [1.77, 0.786, 45, 0.5, 1.43, 2],
+      [2.54, 0.94, 87, 0.55, 1.26, 3],
+      [3.21, 0.155, 60, 0.72, 1.51, 1],
+      [3.79, 0.774, 93, 0.54, 1.47, 3],
+      [4.65, 0.905, 76, 0.53, 1.48, 2],
+      [5.42, 0.117, 82, 0.65, 1.54, 0],
+      [5.95, 0.765, 48, 0.47, 1.3, 3],
+      [6.81, 0.204, 54, 0.58, 1.49, 3],
+      [7.66, 0.921, 95, 0.45, 1.3, 2],
+    ];
+    function meteor(t, w, phone, s, i) {
+      let [peak, rel, alt, size, duration, key] = s;
+      let age = (mod(t - peak + 4) - 4) / duration + 0.5;
+      if (age <= 0 || age >= 1) return;
+      let v = age - 0.5,
+        ca = phone ? 0.85 : 1,
+        angle = (phone ? 0.83 : 0.42) + 0.034 * sin(i * 15);
+      let cx,
+        cy = alt;
+      if (!phone && w < 760 && rel > 0.32) {
+        let a = clamp((w - 420) / 340);
+        cx = mix(w - 61 - (i % 3) * 32, rel * w, a);
+        cy = mix(i % 2 ? 110 : 21, alt, a);
+      } else cx = w * rel;
+      let amp = sm(age / 0.34) * sm((1 - age) / 0.39);
+      let sz = (size + 0.09) * ca,
+        vel = (phone ? 154 : Math.min(w * 0.37, 338)) * (0.69 + 0.34 * size);
+      let x = cx - v * vel * cos(angle),
+        y = cy + v * vel * sin(angle);
+      let len = vel * (0.21 + 0.32 * sz) * (0.41 + 0.59 * sm(age / 0.54));
+      let col = ice[key],
+        half = (0.62 + sz * 0.76) * sz;
+      c.save();
+      c.globalAlpha = amp * (0.58 + 0.42 * size);
+      c.translate(x, y);
+      c.rotate(-angle);
+      function streak(length, width, palette) {
+        let p = new Path2D();
+        p.moveTo(-0.9 * sz, 0);
+        p.quadraticCurveTo(4 * sz, -width, length, 0);
+        p.quadraticCurveTo(4 * sz, width, -0.9 * sz, 0);
+        fill(p, grad(0, 0, length, 0, palette));
+      }
+      glow(len * 0.2, 0, len * 0.86, sz * 16, col + "24");
+      streak(len * 1.04, half * 5, [
+        col + "97",
+        col + "41",
+        col + "22",
+        col + "00",
+      ]);
+      streak(len, half * 1.94, [
+        "#f3ffff",
+        col,
+        col + "80",
+        col + "45",
+        col + "00",
+      ]);
+      streak(len * 0.86, half * 0.81, [
+        "#ffffff",
+        "#f3fdff",
+        col + "ad",
+        col + "00",
+      ]);
+      glow(0, 0, sz * 22, sz * 12, col + "87");
+      glow(0, 0, 9 * sz, 7 * sz, col + "bb");
+      dot(0, 0, 2.25 * sz, "#ffffff");
+      if (size > 0.58) glimmer(0, 0, sz * (3.9 + 1.2 * cos(8 * v)), col);
+      let base = c.globalAlpha;
+      seed = 8117 + i * 337;
+      for (let j = 0; j < 24; j++) {
+        let k = (rand() + age * 0.47) % 1,
+          r = rand(),
+          a = (rand() - 0.5) * 2;
+        let dx = len * k * 0.94,
+          dy = a * (3.8 + 7 * k) * sz;
+        c.globalAlpha = base * sin(k * PI) ** 0.64 * (1 - k) * r;
+        dot(dx, dy, (0.34 + r * 0.91) * sz, j % 2 ? col : "#f6feff");
+      }
+      c.restore();
+    }
+    function shower(cc, w, phone, time) {
+      const h = phone ? 230 : 156,
+        px = phone ? 3 : 2,
+        t = mod(time),
+        v = (t * PI) / 4;
+      c = cc;
+      c.save();
+      c.setTransform(px, 0, 0, px, 0, 0);
+      c.clearRect(0, 0, w, h);
+      c.globalCompositeOperation = "lighter";
+      seed = 89214;
+      let count = (phone ? 112 : w * 0.16) * density;
+      for (let n = 0; n < count; n++) {
+        let x = rand() * w,
+          y = rand() * h * 0.97,
+          r = rand(),
+          k = rand();
+        let f = 0.5 + 0.5 * sin(2 * PI * k + (1 + (n % 3)) * v),
+          tone = ice[n % 4];
+        y += sin(v + k * tau) * 1.2;
+        c.globalAlpha = (0.22 + 0.65 * f) * sm(y / 12) * sm((h - y) / 16);
+        if (n % 12 === 2) glimmer(x, y, 0.85 + r * 1.45 + 1.5 * f ** 3, tone);
+        else {
+          if (r > 0.79) glow(x, y, r * 4, r * 4, tone + "5c");
+          dot(x, y, 0.3 + 0.76 * r, n % 3 === 0 ? "#f3f6ff" : tone);
+        }
+      }
+      c.globalAlpha = 1;
+      let plan = phone ? sideSky : farSky;
+      plan.forEach((s, i) => {
+        if (i >= 5 && i % 2 && density < 0.9) return;
+        if (i >= 5 && w < 550 && !phone && i % 3) return;
+        meteor(t, w, phone, s, i);
+      });
+      if (density > 1.1)
+        for (let i of [0, 2, 3, 4]) {
+          let s = plan[i];
+          meteor(
+            t,
+            w,
+            phone,
+            [
+              s[0] + 0.38,
+              s[1] - (phone ? 0.078 : 0.15),
+              s[2] - 21,
+              0.47,
+              1.4,
+              (i + 2) % 4,
+            ],
+            50 + i,
+          );
+        }
+      if (enableKnockout) {
+        c.globalCompositeOperation = "destination-out";
+        c.drawImage(exclusion(w, h, phone, px), 0, 0, w, h);
+      }
+      c.globalCompositeOperation = "destination-over";
+      if (!phone) {
+        glow(w * 0.64, 14, w * 0.41, 134, "#5178e425");
+        glow(w * 0.37, 100, w * 0.29, 94, "#9369ec14");
+        glow(w * 0.9, 98, w * 0.18, 95, "#527ef316");
+      } else {
+        glow(30, 76, 94, 102, "#7caaff17");
+        glow(366, 48, 88, 128, "#9180ff16");
+      }
+      c.globalCompositeOperation = "destination-in";
+      washMeteor();
+      function washMeteor() {
+        c.fillStyle = grad(0, phone ? 90 : 118, 0, phone ? 160 : h, [
+          "#fff",
+          "#ffffffca",
+          "#fff0",
+        ]);
+        c.fillRect(0, 0, w, h);
+      }
+      c.restore();
+    }
+
+    function render(seconds) {
+      if (dead) return;
+      current = mod(seconds);
+      target.setTransform(2, 0, 0, 2, 0, 0);
+      if (mobileMode) {
+        if (effect === "butterfly") draw(current);
+        else clearPhone(target, current);
+      } else {
+        if (effect === "butterfly") webEffect(target, W, current);
+        else shower(target, W, false, current);
+      }
+    }
+    function resize() {
+      if (dead) return;
+      W = mobileMode
+        ? 390
+        : Math.max(1, Math.round(width ?? parent.clientWidth));
+      let scale = mobileMode ? 3 : 2;
+      canvas.width = W * scale;
+      canvas.height = mobileMode ? 690 : 312;
+      render(current);
+    }
+    function tick(now) {
+      if (dead) return;
+      if (!prev) prev = now;
+      if (now >= next) {
+        render(current + ((now - prev) / 1000) * playbackSpeed);
+        prev = now;
+        next = now + 30;
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      prev = next = 0;
+      if (dead) return;
+      if (motion.matches && active) render(staticTime);
+      if (active && visible && !document.hidden && !motion.matches)
+        frame = requestAnimationFrame(tick);
+    }
+    let observer, intersection;
+    if (!mobileMode && width === undefined) {
+      observer = new ResizeObserver(resize);
+      observer.observe(parent);
+    }
+    if ("IntersectionObserver" in window) {
+      intersection = new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        sync();
+      });
+      intersection.observe(canvas);
+    }
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    resize();
+    sync();
+    return {
+      play() {
+        active = true;
+        sync();
+      },
+      pause() {
+        active = false;
+        sync();
+      },
+      seek(seconds) {
+        if (!Number.isFinite(seconds)) throw new TypeError("Provide seconds");
+        render(seconds);
+        prev = next = 0;
+      },
+      setSpeed(nextSpeed) {
+        if (Number.isFinite(nextSpeed) && nextSpeed > 0) {
+          playbackSpeed = nextSpeed;
+        }
+      },
+      getCurrentTime() {
+        return current;
+      },
+      destroy() {
+        dead = true;
+        sync();
+        observer?.disconnect();
+        intersection?.disconnect();
+        motion.removeEventListener("change", sync);
+        document.removeEventListener("visibilitychange", sync);
+        target.setTransform(1, 0, 0, 1, 0, 0);
+        target.clearRect(0, 0, canvas.width, canvas.height);
+      },
+    };
+  }
+  if (typeof window !== "undefined") {
+    window.SipplayFX = { mount };
+  }
+
+(function(){
+  const params = new URLSearchParams(location.search);
+  const platform = params.get('platform') === 'mobile' ? 'mobile' : 'web';
+  const effect = params.get('effect') || 'meteor';
+  const knockout = params.get('knockout') !== '0';
+  const speed = Number(params.get('speed')) || 1;
+  const stage = document.getElementById('fx-root');
+  const canvas = document.getElementById('fx-canvas');
+  if (platform === 'web') {
+    stage.style.height = '156px';
+  }
+  const player = window.SipplayFX.mount(canvas, { platform, effect, autoplay: true, speed, knockout });
+  let paused = false;
+  document.addEventListener('keydown', function(e){
+    if (e.code === 'Space') {
+      e.preventDefault();
+      paused = !paused;
+      if (paused) player.pause(); else player.play();
+    }
+  });
+  window.addEventListener('message', function(event){
+    if (event.source !== window.parent) return;
+    const data = event.data;
+    if (!data || data.type !== 'sipplay-web-command') return;
+    if (data.command === 'play') { paused = false; player.play(); }
+    else if (data.command === 'pause') { paused = true; player.pause(); }
+    else if (data.command === 'poster') { paused = true; player.pause(); player.seek(effect === 'butterfly' ? 103/30 : 92/30); }
+    else if (data.command === 'replay') { paused = false; player.seek(0); player.play(); }
+  });
+  window.__sipplayMotionPreview = {
+    play: function(){ paused = false; player.play(); },
+    pause: function(){ paused = true; player.pause(); },
+    replay: function(){ paused = false; player.seek(0); player.play(); },
+    setSpeed: function(s){ player.setSpeed(s); },
+    setLoop: function(){}
+  };
+})();
+</script>
+</body>
+</html>
