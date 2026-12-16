@@ -22,7 +22,7 @@
       ],
       "size": "Web 1060×156 (自适应宽) / 手机 390×230",
       "duration": 8,
-      "fileSize": 8500090
+      "fileSize": 8506571
     },
     {
       "id": "sipplay-profile-meteor",
@@ -43,7 +43,70 @@
       ],
       "size": "Web 1060×156 (自适应宽) / 手机 390×230",
       "duration": 8,
-      "fileSize": 7424355
+      "fileSize": 7430834
+    },
+    {
+      "id": "sipplay-profile-aurora",
+      "name": "个人主页动效 · 极光微澜（尊享 · React + Motion）",
+      "preview": "profile-aurora/index.html",
+      "download": "profile-aurora/sipplay-profile-aurora-transparent.html",
+      "source": "profile-aurora/sipplay-profile-aurora-transparent.html",
+      "package": "profile-aurora/source.zip",
+      "usage": "profile-aurora/USAGE.md",
+      "states": [
+        "aurora",
+        "web-canvas",
+        "ios-hevc",
+        "android-vp9",
+        "fallback",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "Web 1060×156 (自适应宽) / 手机 390×230",
+      "duration": 8,
+      "fileSize": 14273481
+    },
+    {
+      "id": "sipplay-profile-firefly",
+      "name": "个人主页动效 · 森境流萤（静谧 · React + Motion）",
+      "preview": "profile-firefly/index.html",
+      "download": "profile-firefly/sipplay-profile-firefly-transparent.html",
+      "source": "profile-firefly/sipplay-profile-firefly-transparent.html",
+      "package": "profile-firefly/source.zip",
+      "usage": "profile-firefly/USAGE.md",
+      "states": [
+        "firefly",
+        "web-canvas",
+        "ios-hevc",
+        "android-vp9",
+        "fallback",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "Web 1060×156 (自适应宽) / 手机 390×230",
+      "duration": 8,
+      "fileSize": 8052299
+    },
+    {
+      "id": "sipplay-profile-golddust",
+      "name": "个人主页动效 · 碎金星环（黑金 VIP · React + Motion）",
+      "preview": "profile-golddust/index.html",
+      "download": "profile-golddust/sipplay-profile-golddust-transparent.html",
+      "source": "profile-golddust/sipplay-profile-golddust-transparent.html",
+      "package": "profile-golddust/source.zip",
+      "usage": "profile-golddust/USAGE.md",
+      "states": [
+        "golddust",
+        "web-canvas",
+        "ios-hevc",
+        "android-vp9",
+        "fallback",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "Web 1060×156 (自适应宽) / 手机 390×230",
+      "duration": 8,
+      "fileSize": 7263977
     },
     {
       "id": "sipplay-snow",

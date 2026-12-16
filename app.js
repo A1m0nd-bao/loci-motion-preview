@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-fx-corner-20261216";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-fx-pack5-20261216";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -389,6 +389,36 @@ const publishedV3 = [
     "download": "./releases/v3/profile-meteor/sipplay-profile-meteor-transparent.html",
     "symbol": "☄",
     "tags": "个人主页 profile 流星雨 中级 meteor react motion 透明 图层 ios android web 兼容",
+    "published": true
+  },
+  {
+    "id": "sipplay-profile-aurora",
+    "name": "个人主页动效 · 极光微澜（尊享 · React + Motion）",
+    "note": "极光微澜（Web 1060×156 自适应 + 手机 390×230）：多层低饱和极光丝幕与冰晶星芒，安全区避让，预览页含完整主页模拟 UI，下载包零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+    "file": "./releases/v3/profile-aurora/index.html",
+    "download": "./releases/v3/profile-aurora/sipplay-profile-aurora-transparent.html",
+    "symbol": "🌌",
+    "tags": "个人主页 profile 极光 aurora 尊享 react motion 透明 图层 ios android web 兼容",
+    "published": true
+  },
+  {
+    "id": "sipplay-profile-firefly",
+    "name": "个人主页动效 · 森境流萤（静谧 · React + Motion）",
+    "note": "森境流萤（Web 1060×156 自适应 + 手机 390×230）：暖金与青绿萤火呼吸游走与微雾柔光，预览页含完整主页模拟 UI，下载包零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+    "file": "./releases/v3/profile-firefly/index.html",
+    "download": "./releases/v3/profile-firefly/sipplay-profile-firefly-transparent.html",
+    "symbol": "✨",
+    "tags": "个人主页 profile 萤火虫 firefly 静谧 react motion 透明 图层 ios android web 兼容",
+    "published": true
+  },
+  {
+    "id": "sipplay-profile-golddust",
+    "name": "个人主页动效 · 碎金星环（黑金 VIP · React + Motion）",
+    "note": "碎金星环（Web 1060×156 自适应 + 手机 390×230）：香槟金倾斜双轨星环与慢速上浮细碎金箔星芒，预览页含完整主页模拟 UI，下载包零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+    "file": "./releases/v3/profile-golddust/index.html",
+    "download": "./releases/v3/profile-golddust/sipplay-profile-golddust-transparent.html",
+    "symbol": "✦",
+    "tags": "个人主页 profile 黑金 香槟金 golddust vip react motion 透明 图层 ios android web 兼容",
     "published": true
   },
   {
@@ -2579,7 +2609,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-fx-corner-20261216`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-fx-pack5-20261216`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

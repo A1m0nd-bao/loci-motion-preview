@@ -33,6 +33,9 @@ const SCENE_SIZES = {
   "sipplay-chest-two-state": [760, 685],
   "sipplay-profile-butterfly": [1060, 230],
   "sipplay-profile-meteor": [1060, 230],
+  "sipplay-profile-aurora": [1060, 230],
+  "sipplay-profile-firefly": [1060, 230],
+  "sipplay-profile-golddust": [1060, 230],
 };
 
 export function pageSceneSize(id) {
