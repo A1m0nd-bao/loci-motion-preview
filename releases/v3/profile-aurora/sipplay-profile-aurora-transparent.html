@@ -1438,7 +1438,119 @@ function mount(
       c.restore();
     }
 
-    // 1. Aurora Veil (极光微澜)
+    // Shared richness helpers for V2 themes (corners, focal halo, center bridge, hero motifs)
+    function drawCrystalShard(x, y, rot, sz, c0, c1, alpha = 1) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(rot);
+      c.scale(sz, sz);
+      c.globalAlpha *= alpha;
+      glow(0, 0, 18, 18, c0 + "44");
+      const body = new Path2D("M0 -13L8 0L0 13L-8 0Z");
+      fill(body, grad(-6, -12, 6, 12, [c0 + "99", c1 + "cc", c0 + "44"]));
+      line(body, "#ffffffbb", 0.65);
+      const facet = new Path2D("M0 -13L8 0L0 2Z");
+      fill(facet, "#ffffff48");
+      line(new Path2D("M0 -11L0 11M-6 0L6 0"), "#ffffff55", 0.45);
+      c.restore();
+    }
+
+    function drawFernFrond(x, y, ang, len, bend, ph, v, hueCol) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(ang + 0.04 * sin(v + ph));
+      const stem = new Path2D();
+      stem.moveTo(0, 0);
+      stem.quadraticCurveTo(len * 0.48, bend, len, bend * 0.25);
+      line(stem, grad(0, 0, len, 0, [hueCol + "cc", "#ffe8a388", hueCol + "00"]), 1.0);
+      for (let i = 1; i <= 7; i++) {
+        const q = i / 8;
+        const bx = len * q;
+        const by = 2 * (1 - q) * q * bend + q * q * bend * 0.25;
+        const leafLen = (1 - q * 0.65) * 18;
+        for (const sgn of [-1, 1]) {
+          c.save();
+          c.translate(bx, by);
+          c.rotate(sgn * 0.68 + 0.14);
+          const leaf = new Path2D();
+          leaf.moveTo(0, 0);
+          leaf.quadraticCurveTo(leafLen * 0.5, -4.5 * sgn, leafLen, 0);
+          leaf.quadraticCurveTo(leafLen * 0.5, 3.2 * sgn, 0, 0);
+          fill(leaf, grad(0, 0, leafLen, 0, [hueCol + "66", "#d8ffe644", "#ffffff00"]));
+          line(leaf, hueCol + "66", 0.45);
+          c.restore();
+        }
+      }
+      c.restore();
+    }
+
+    function drawSilkBridge(L, R, v, yMid, waveAmp, colors, strandCount, dotCount) {
+      const D = R - L;
+      if (D < 80) return;
+      const light = grad(L, 0, R, 0, colors);
+      const yAt = (q, off) =>
+        yMid +
+        waveAmp * sin(q * 6.1 + 0.4 * v) +
+        5.5 * cos(q * 9.5 - v) +
+        off * (8 * sin(q * 5 + v + 1.1) + 4 * cos(q * 8 - v));
+      for (let j = -Math.floor(strandCount / 2); j <= Math.floor(strandCount / 2); j++) {
+        const a = strandCount > 1 ? j / Math.floor(strandCount / 2) : 0;
+        const p = new Path2D();
+        for (let n = 0; n <= 44; n++) {
+          const q = n / 44;
+          p.lineTo(L + D * q, yAt(q, a));
+        }
+        c.globalAlpha = j === 0 ? 0.34 : 0.065 + 0.03 * (1 - Math.abs(a));
+        line(p, light, j === 0 ? 1.05 : 0.65);
+      }
+      seed = 6102 + strandCount * 17;
+      for (let i = 0; i < dotCount; i++) {
+        const q = (rand() + 0.025 * sin(v + i) + 1) % 1;
+        const off = (rand() - 0.5) * 2.2;
+        const x = L + D * q;
+        const y = yAt(q, off);
+        const col = colors[Math.min(colors.length - 2, Math.max(1, 1 + Math.floor(q * (colors.length - 2))))].slice(0, 7);
+        c.globalAlpha = (0.3 + 0.25 * cos(v + i * 2.1)) * clamp(q * 6) * clamp((1 - q) * 6);
+        dot(x, y, 0.35 + rand() * 0.72, col);
+      }
+    }
+
+    function drawAvatarOrbit(v, rings, starCount, starCol) {
+      c.save();
+      c.translate(76, 76);
+      for (const ring of rings) {
+        c.save();
+        c.rotate(ring.rot + (ring.spin ? ring.spin * v : 0));
+        if (ring.sx || ring.sy) c.scale(ring.sx || 1, ring.sy || 1);
+        const p = new Path2D();
+        p.arc(0, 0, ring.r, 0, tau);
+        if (ring.dash) c.setLineDash(ring.dash);
+        c.globalAlpha = ring.alpha;
+        line(p, grad(-ring.r, -16, ring.r, 18, ring.colors), ring.w);
+        c.setLineDash([]);
+        if (ring.ticks) {
+          c.globalAlpha = ring.alpha * 0.75;
+          for (let k = 0; k < ring.ticks; k++) {
+            const a = (k * tau) / ring.ticks;
+            const r0 = ring.r - 2.2,
+              r1 = ring.r + 2.2;
+            const tp = new Path2D();
+            tp.moveTo(r0 * cos(a), r0 * sin(a));
+            tp.lineTo(r1 * cos(a), r1 * sin(a));
+            line(tp, ring.colors[0], 0.65);
+          }
+        }
+        c.restore();
+      }
+      for (let i = 0; i < starCount; i++) {
+        const a = (i * tau) / starCount + v;
+        c.globalAlpha = 0.78;
+        glimmer(49 * cos(a), 49 * sin(a), 2.8 + 0.6 * sin(v + i), starCol);
+      }
+      c.restore();
+    }
+
+    // 1. Aurora Veil V2 (极光微澜 · 空间构图丰富版)
     function renderAurora(cc, w, phone, time) {
       const h = phone ? 230 : 156,
         px = phone ? 3 : 2,
@@ -1450,6 +1562,37 @@ function mount(
       c.clearRect(0, 0, w, h);
       c.globalCompositeOperation = "lighter";
 
+      // Soft polar corner ice filigree & prisms (kept ~0.48 corner alpha)
+      for (let side = 0; side < 2; side++) {
+        c.save();
+        if (side) {
+          c.translate(w, 0);
+          c.scale(-1, 1);
+        }
+        c.globalAlpha = 0.46;
+        const cGrad = grad(0, 120, 170, 24, ["#5ef4d8", "#76b8ffbb", "#b48aff44", "#ffffff00"]);
+        for (let j = 0; j < 4; j++) {
+          const arc = new Path2D();
+          arc.moveTo(-8, (phone ? 108 : 138) - j * 14);
+          arc.bezierCurveTo(
+            38,
+            (phone ? 84 : 112) - j * 10 + 3 * sin(v + j),
+            92,
+            (phone ? 64 : 84) - j * 8,
+            phone ? 115 : 195,
+            (phone ? 36 : 110) - j * 6,
+          );
+          line(arc, cGrad, j === 0 ? 1.15 : 0.6);
+        }
+        drawCrystalShard(26, phone ? 92 : 128, -0.25 + 0.04 * sin(v), phone ? 0.95 : 1.15, "#6ef4db", "#93aaff", 0.72);
+        drawCrystalShard(58, phone ? 70 : 108, 0.32 + 0.03 * cos(v), phone ? 0.72 : 0.85, "#8dd4ff", "#d49eff", 0.65);
+        if (!phone) {
+          drawCrystalShard(18, 34, 0.18, 0.72, "#7bf7df", "#a6b8ff", 0.62);
+        }
+        c.restore();
+      }
+
+      // Layered silky aurora curtains
       const x0 = phone ? 8 : Math.min(w * 0.28, 300),
         x1 = phone ? w - 8 : w - 12,
         span = Math.max(80, x1 - x0);
@@ -1467,7 +1610,7 @@ function mount(
       for (const layer of layers) {
         const steps = phone ? 34 : 52;
         const crestPts = [];
-        let minTop = layer.yBase - layer.hUp,
+        const minTop = layer.yBase - layer.hUp,
           maxBot = layer.yBase + layer.amp + 8;
         for (let i = 0; i <= steps; i++) {
           const q = i / steps;
@@ -1480,78 +1623,87 @@ function mount(
           const rayH = layer.hUp * (0.68 + 0.32 * sin(q * 6.0 + v + layer.phase)) * edgeTaper;
           crestPts.push([x, y, y - rayH, q]);
         }
-        // Smooth continuous aurora curtain polygon (zero vertical bar banding)
         const curtain = new Path2D();
         crestPts.forEach(([x, y], idx) => (idx ? curtain.lineTo(x, y) : curtain.moveTo(x, y)));
-        for (let i = crestPts.length - 1; i >= 0; i--) {
-          curtain.lineTo(crestPts[i][0], crestPts[i][2]);
-        }
+        for (let i = crestPts.length - 1; i >= 0; i--) curtain.lineTo(crestPts[i][0], crestPts[i][2]);
         curtain.closePath();
-        c.globalAlpha = 0.42 + 0.14 * sin(v + layer.phase);
-        const curtainInk = grad(x0, maxBot, x0, minTop, [
-          layer.c0 + "00",
-          layer.c0 + "88",
-          layer.c1 + "44",
-          layer.c1 + "00",
-        ]);
-        fill(curtain, curtainInk);
-        // Subtle soft vertical curtain glows (overlapping radial washes, no edges)
+        c.globalAlpha = 0.44 + 0.14 * sin(v + layer.phase);
+        fill(curtain, grad(x0, maxBot, x0, minTop, [layer.c0 + "00", layer.c0 + "8c", layer.c1 + "48", layer.c1 + "00"]));
         for (let i = 2; i < crestPts.length - 2; i += 4) {
           const [x, y, topY, q] = crestPts[i];
           const edgeFade = sm(q * 4.5) * sm((1 - q) * 4.5);
           const col = q < 0.52 ? layer.c0 : layer.c1;
           c.globalAlpha = 0.14 * edgeFade * (0.65 + 0.35 * sin(v + q * 4 + layer.phase));
-          glow(x, (y + topY) * 0.55, span * 0.08, (y - topY) * 0.55, col + "78");
+          glow(x, (y + topY) * 0.55, span * 0.08, Math.max(8, (y - topY) * 0.55), col + "78");
         }
-        // Luminous soft lower veil edge
         const p = new Path2D();
         crestPts.forEach(([x, y], idx) => (idx ? p.lineTo(x, y) : p.moveTo(x, y)));
-        const ink = grad(x0, 0, x1, 0, [
-          layer.c0 + "00",
-          layer.c0 + "cc",
-          layer.c1 + "bb",
-          layer.c1 + "00",
-        ]);
+        const ink = grad(x0, 0, x1, 0, [layer.c0 + "00", layer.c0 + "cc", layer.c1 + "bb", layer.c1 + "00"]);
         c.globalAlpha = 0.44;
         line(p, ink, 1.5);
         c.globalAlpha = 0.14;
         line(p, ink, 8.5);
       }
 
-      // Soft ambient horizon glow & subtle avatar aura on Web
       if (!phone) {
-        c.globalAlpha = 0.42;
+        drawAvatarOrbit(
+          v,
+          [
+            { r: 47, w: 1.0, alpha: 0.72, rot: -0.2, spin: 0.25, colors: ["#88ffe8", "#76b8ffcc", "#d7a8ff", "#6df2d8"] },
+            { r: 51, w: 0.7, alpha: 0.48, rot: 0.3, spin: -0.35, dash: [1, 4.5], colors: ["#c9f8ff", "#9b8dff", "#76f7dd"] },
+          ],
+          3,
+          "#d8fbff",
+        );
+        drawSilkBridge(355, w - 155, v, 96, 12, ["#5ef4d800", "#5ef4d8", "#7cc6ff", "#c59aff", "#a486ff00"], 7, 56);
+        c.globalAlpha = 0.45;
         glow(76, 76, 56, 56, "#67f0d836");
-        glow(w * 0.62, 66, w * 0.28, 62, "#6ee6d41c");
-        glow(w * 0.82, 54, w * 0.18, 56, "#a486ff1a");
+        glow(w * 0.62, 66, w * 0.28, 62, "#6ee6d422");
+        glow(w * 0.82, 54, w * 0.18, 56, "#a486ff20");
       } else {
-        c.globalAlpha = 0.4;
-        glow(62, 56, 72, 56, "#5cead222");
-        glow(332, 64, 78, 62, "#9a85ff24");
+        c.globalAlpha = 0.42;
+        glow(62, 56, 72, 56, "#5cead228");
+        glow(332, 64, 78, 62, "#9a85ff28");
+      }
+
+      // Hero floating polar ice-crystal shards in mid-ground
+      const shards = phone
+        ? [
+            { rel: 0.16, y: 46, rx: 8, ry: 6, ph: 0.4, sz: 0.86, c0: "#82fff0", c1: "#8ab8ff" },
+            { rel: 0.83, y: 42, rx: 10, ry: 7, ph: 2.1, sz: 0.96, c0: "#7ec8ff", c1: "#d5a2ff" },
+            { rel: 0.88, y: 82, rx: 9, ry: 6, ph: 4.2, sz: 0.72, c0: "#92ffe9", c1: "#a29dff" },
+          ]
+        : [
+            { rel: 0.42, y: 54, rx: 14, ry: 8, ph: 0.4, sz: 0.96, c0: "#78ffe8", c1: "#8ebbff" },
+            { rel: 0.61, y: 78, rx: 16, ry: 9, ph: 2.2, sz: 1.08, c0: "#82ccff", c1: "#d69eff" },
+            { rel: 0.78, y: 48, rx: 14, ry: 7, ph: 4.1, sz: 0.88, c0: "#94ffeb", c1: "#9ea2ff" },
+          ];
+      for (const s of shards) {
+        const sx = w * s.rel + s.rx * sin(v + s.ph);
+        const sy = s.y + s.ry * cos(v + s.ph);
+        drawCrystalShard(sx, sy, 0.22 * sin(v + s.ph), s.sz, s.c0, s.c1, 0.82);
+        c.globalAlpha = 0.72;
+        glimmer(sx + 6 * s.sz, sy - 8 * s.sz, 2.2 + 0.5 * sin(v + s.ph), "#e4fbff");
       }
 
       // Sparse calm ice-crystal stars
       seed = 3104;
-      const starCount = phone ? 22 : 34;
+      const starCount = phone ? 28 : 44;
       for (let i = 0; i < starCount; i++) {
         const q = rand();
-        const x = phone
-          ? i % 2
-            ? 24 + q * 72
-            : 292 + q * 88
-          : 340 + q * Math.max(120, w - 375);
-        const y = 16 + rand() * (phone ? 86 : 108);
+        const x = phone ? (i % 2 ? 24 + q * 72 : 292 + q * 88) : 340 + q * Math.max(120, w - 375);
+        const y = 16 + rand() * (phone ? 86 : 112);
         const f = 0.45 + 0.32 * cos(v + i * 1.7);
         const col = i % 3 === 0 ? "#b8fff0" : i % 3 === 1 ? "#bce4ff" : "#e4ccff";
         c.globalAlpha = f;
-        if (i % 6 === 0) glimmer(x, y, 1.6 + 0.6 * cos(v + i), col);
-        else dot(x, y, 0.45 + rand() * 0.65, col);
+        if (i % 6 === 0) glimmer(x, y, 1.8 + 0.6 * cos(v + i), col);
+        else dot(x, y, 0.45 + rand() * 0.75, col);
       }
 
-      finishOverlay(w, h, phone, px, phone ? 96 : 124, phone ? 142 : h);
+      finishOverlay(w, h, phone, px, phone ? 96 : 128, phone ? 142 : h);
     }
 
-    // 2. Forest Fireflies (森境流萤)
+    // 2. Forest Fireflies V2 (森境流萤 · 月夜林间富层次版)
     function renderFirefly(cc, w, phone, time) {
       const h = phone ? 230 : 156,
         px = phone ? 3 : 2,
@@ -1563,83 +1715,134 @@ function mount(
       c.clearRect(0, 0, w, h);
       c.globalCompositeOperation = "lighter";
 
-      // Soft forest mist cushions
+      // Translucent moonlit botanical fern & vine corners (~0.46 corner alpha)
+      for (let side = 0; side < 2; side++) {
+        c.save();
+        if (side) {
+          c.translate(w, 0);
+          c.scale(-1, 1);
+        }
+        c.globalAlpha = 0.48;
+        const baseY = phone ? 116 : 148;
+        drawFernFrond(-6, baseY, -0.68, phone ? 76 : 122, -16, 0.2, v, "#5cd99c");
+        drawFernFrond(12, baseY + 6, -0.32, phone ? 88 : 145, -12, 1.8, v, "#82e8b4");
+        drawFernFrond(24, baseY + 10, -0.10, phone ? 68 : 115, -8, 3.1, v, "#b5f299");
+        // Sweeping vine filaments in top/bottom corners
+        const vGrad = grad(0, 120, 160, 20, ["#72f0b0", "#ffe596aa", "#66d8a200"]);
+        for (let j = 0; j < 3; j++) {
+          const p = new Path2D();
+          p.moveTo(-4, (phone ? 84 : 114) - j * 22);
+          p.bezierCurveTo(36, (phone ? 64 : 88) - j * 14, 72, (phone ? 48 : 54) + 4 * sin(v + j), phone ? 105 : 178, (phone ? 28 : 22) + j * 14);
+          line(p, vGrad, j === 0 ? 1.0 : 0.55);
+        }
+        c.restore();
+      }
+
       if (!phone) {
-        c.globalAlpha = 0.5;
-        glow(w * 0.56, 124, w * 0.28, 46, "#3bb8941c");
-        glow(w * 0.84, 118, w * 0.16, 44, "#9bd66e18");
-        glow(76, 86, 54, 48, "#7ef0b21a");
+        drawAvatarOrbit(
+          v,
+          [
+            { r: 47, w: 1.05, alpha: 0.72, rot: 0.1, spin: 0.2, colors: ["#b6ffd6", "#ffe38aaa", "#72eba8", "#fff0b0"] },
+            { r: 51, w: 0.65, alpha: 0.44, rot: -0.2, spin: -0.3, dash: [1, 5], colors: ["#94f7be", "#ffd67088"] },
+          ],
+          2,
+          "#fff2b8",
+        );
+        drawSilkBridge(355, w - 155, v, 108, 10, ["#4ed89600", "#6ef0aa", "#c8f29e", "#ffe28a", "#58d89e00"], 7, 48);
+        c.globalAlpha = 0.52;
+        glow(w * 0.56, 126, w * 0.28, 48, "#3bb89426");
+        glow(w * 0.84, 118, w * 0.16, 44, "#9bd66e22");
+        glow(76, 86, 56, 48, "#7ef0b224");
       } else {
-        c.globalAlpha = 0.45;
-        glow(54, 92, 66, 42, "#46c49a1e");
-        glow(338, 86, 72, 46, "#a6df741c");
+        c.globalAlpha = 0.48;
+        glow(54, 92, 68, 44, "#46c49a26");
+        glow(338, 86, 74, 48, "#a6df7424");
       }
 
       const bugs = phone
         ? [
-            { rel: 0.14, y: 54, rx: 14, ry: 12, ph: 0.2, fy: 1, hue: 0, sz: 1.0 },
-            { rel: 0.20, y: 84, rx: 10, ry: 10, ph: 1.8, fy: 2, hue: 1, sz: 0.78 },
-            { rel: 0.11, y: 92, rx: 12, ry: 8, ph: 3.4, fy: 1, hue: 0, sz: 0.72 },
-            { rel: 0.82, y: 46, rx: 16, ry: 13, ph: 0.9, fy: 1, hue: 0, sz: 1.08 },
-            { rel: 0.90, y: 74, rx: 14, ry: 11, ph: 2.5, fy: 2, hue: 1, sz: 0.84 },
-            { rel: 0.85, y: 96, rx: 13, ry: 9, ph: 4.1, fy: 1, hue: 0, sz: 0.76 },
-            { rel: 0.78, y: 66, rx: 11, ry: 12, ph: 5.2, fy: 1, hue: 1, sz: 0.92 },
-            { rel: 0.17, y: 38, rx: 9, ry: 8, ph: 4.8, fy: 2, hue: 1, sz: 0.68 },
+            { rel: 0.14, y: 54, rx: 14, ry: 12, ph: 0.2, fy: 1, hue: 0, sz: 1.12, hero: true },
+            { rel: 0.20, y: 84, rx: 10, ry: 10, ph: 1.8, fy: 2, hue: 1, sz: 0.80, hero: false },
+            { rel: 0.11, y: 92, rx: 12, ry: 8, ph: 3.4, fy: 1, hue: 0, sz: 0.75, hero: false },
+            { rel: 0.82, y: 46, rx: 16, ry: 13, ph: 0.9, fy: 1, hue: 0, sz: 1.18, hero: true },
+            { rel: 0.90, y: 74, rx: 14, ry: 11, ph: 2.5, fy: 2, hue: 1, sz: 0.96, hero: true },
+            { rel: 0.85, y: 96, rx: 13, ry: 9, ph: 4.1, fy: 1, hue: 0, sz: 0.78, hero: false },
+            { rel: 0.78, y: 66, rx: 11, ry: 12, ph: 5.2, fy: 1, hue: 1, sz: 1.05, hero: true },
+            { rel: 0.17, y: 38, rx: 9, ry: 8, ph: 4.8, fy: 2, hue: 1, sz: 0.72, hero: false },
           ]
         : [
-            { rel: 0.08, y: 42, rx: 18, ry: 10, ph: 0.4, fy: 1, hue: 0, sz: 0.9 },
-            { rel: 0.34, y: 58, rx: 22, ry: 14, ph: 1.2, fy: 1, hue: 1, sz: 0.88 },
-            { rel: 0.42, y: 96, rx: 24, ry: 12, ph: 2.4, fy: 2, hue: 0, sz: 1.05 },
-            { rel: 0.50, y: 46, rx: 20, ry: 13, ph: 3.6, fy: 1, hue: 0, sz: 0.82 },
-            { rel: 0.58, y: 84, rx: 26, ry: 14, ph: 0.8, fy: 1, hue: 1, sz: 0.96 },
-            { rel: 0.65, y: 54, rx: 20, ry: 12, ph: 4.5, fy: 2, hue: 0, sz: 0.76 },
-            { rel: 0.72, y: 104, rx: 22, ry: 11, ph: 1.9, fy: 1, hue: 0, sz: 1.0 },
-            { rel: 0.79, y: 44, rx: 18, ry: 12, ph: 5.3, fy: 1, hue: 1, sz: 0.86 },
-            { rel: 0.87, y: 86, rx: 20, ry: 13, ph: 2.9, fy: 2, hue: 0, sz: 0.92 },
-            { rel: 0.94, y: 66, rx: 15, ry: 11, ph: 4.0, fy: 1, hue: 1, sz: 0.78 },
+            { rel: 0.08, y: 42, rx: 18, ry: 10, ph: 0.4, fy: 1, hue: 0, sz: 1.02, hero: true },
+            { rel: 0.34, y: 58, rx: 22, ry: 14, ph: 1.2, fy: 1, hue: 1, sz: 0.95, hero: true },
+            { rel: 0.42, y: 96, rx: 24, ry: 12, ph: 2.4, fy: 2, hue: 0, sz: 1.15, hero: true },
+            { rel: 0.50, y: 46, rx: 20, ry: 13, ph: 3.6, fy: 1, hue: 0, sz: 0.82, hero: false },
+            { rel: 0.58, y: 84, rx: 26, ry: 14, ph: 0.8, fy: 1, hue: 1, sz: 1.08, hero: true },
+            { rel: 0.65, y: 54, rx: 20, ry: 12, ph: 4.5, fy: 2, hue: 0, sz: 0.78, hero: false },
+            { rel: 0.72, y: 104, rx: 22, ry: 11, ph: 1.9, fy: 1, hue: 0, sz: 1.12, hero: true },
+            { rel: 0.79, y: 44, rx: 18, ry: 12, ph: 5.3, fy: 1, hue: 1, sz: 0.92, hero: true },
+            { rel: 0.87, y: 86, rx: 20, ry: 13, ph: 2.9, fy: 2, hue: 0, sz: 0.98, hero: false },
+            { rel: 0.94, y: 66, rx: 15, ry: 11, ph: 4.0, fy: 1, hue: 1, sz: 0.82, hero: false },
           ];
 
       for (let i = 0; i < bugs.length; i++) {
         const b = bugs[i];
         const ph = (i * tau) / bugs.length;
-        const pos = (zz) => [
-          w * b.rel + b.rx * sin(zz + b.ph),
-          b.y + b.ry * cos(b.fy * zz + b.ph * 0.7),
-        ];
+        const pos = (zz) => [w * b.rel + b.rx * sin(zz + b.ph), b.y + b.ry * cos(b.fy * zz + b.ph * 0.7)];
         const [x, y] = pos(v);
-        const pulse = pow(0.5 + 0.5 * sin(v + ph), 1.35);
-        const alpha = 0.34 + 0.66 * pulse;
-        const coreCol = b.hue ? "#baffd9" : "#fff1aa";
+        const pulse = pow(0.5 + 0.5 * sin(v + ph), 1.3);
+        const alpha = 0.38 + 0.62 * pulse;
+        const coreCol = b.hue ? "#c4ffe0" : "#fff2ad";
         const haloCol = b.hue ? "#6eeea8" : "#ffd059";
 
-        // Subtle short trailing light motes
-        for (let k = 1; k <= 3; k++) {
+        // Soft curved ribbon trail behind hero fireflies
+        const trail = new Path2D();
+        for (let k = 0; k <= 8; k++) {
+          const [tx, ty] = pos(v - k * 0.09);
+          k ? trail.lineTo(tx, ty) : trail.moveTo(tx, ty);
+        }
+        c.globalAlpha = alpha * 0.24;
+        line(trail, haloCol, b.hero ? 1.1 : 0.6);
+
+        for (let k = 1; k <= 4; k++) {
           const [tx, ty] = pos(v - k * 0.14);
-          c.globalAlpha = alpha * (0.34 - k * 0.08);
-          dot(tx, ty, (1.4 - k * 0.24) * b.sz, haloCol);
+          c.globalAlpha = alpha * (0.36 - k * 0.075);
+          dot(tx, ty, (1.4 - k * 0.22) * b.sz, haloCol);
         }
 
         c.globalAlpha = alpha;
-        glow(x, y, 28 * b.sz, 28 * b.sz, haloCol + "5c");
-        glow(x, y, 12 * b.sz, 12 * b.sz, haloCol + "b5");
-        dot(x, y, 2.3 * b.sz, coreCol);
+        glow(x, y, 30 * b.sz, 30 * b.sz, haloCol + "5e");
+        glow(x, y, 13 * b.sz, 13 * b.sz, haloCol + "bc");
+        if (b.hero) {
+          // Subtle translucent wing shimmer for hero foreground fireflies
+          const flap = 0.45 + 0.45 * sin(v * 8 + i);
+          c.save();
+          c.translate(x, y);
+          c.globalAlpha = alpha * 0.48;
+          for (const sgn of [-1, 1]) {
+            c.save();
+            c.rotate(sgn * (0.45 + 0.35 * flap));
+            const wPath = new Path2D("M0 0Q5 -9 10 -4Q8 2 0 0Z");
+            fill(wPath, "#e4ffeeb8");
+            c.restore();
+          }
+          c.restore();
+        }
+        dot(x, y, 2.4 * b.sz, coreCol);
         dot(x, y, 1.1 * b.sz, "#ffffff");
       }
 
-      // Faint calm dust spores
       seed = 4421;
-      const sporeCount = phone ? 20 : 32;
+      const sporeCount = phone ? 26 : 42;
       for (let i = 0; i < sporeCount; i++) {
-        const x = (phone ? (i % 2 ? 20 + rand() * 76 : 290 + rand() * 88) : 330 + rand() * Math.max(120, w - 360));
-        const y = 20 + rand() * (phone ? 90 : 114) + 3 * sin(v + i);
-        c.globalAlpha = 0.16 + 0.14 * sin(v + i * 2.1);
-        dot(x, y, 0.4 + rand() * 0.55, i % 2 ? "#ffe89e" : "#9af7c7");
+        const x = phone ? (i % 2 ? 20 + rand() * 76 : 290 + rand() * 88) : 330 + rand() * Math.max(120, w - 360);
+        const y = 18 + rand() * (phone ? 92 : 118) + 3 * sin(v + i);
+        c.globalAlpha = 0.2 + 0.16 * sin(v + i * 2.1);
+        dot(x, y, 0.45 + rand() * 0.65, i % 2 ? "#ffe89e" : "#9af7c7");
       }
 
       finishOverlay(w, h, phone, px, phone ? 98 : 128, phone ? 142 : h);
     }
 
-    // 3. Champagne Gold Orbit (碎金星环)
+    // 3. Champagne Gold Orbit V2 (碎金星环 · 黑金星象仪富层次版)
     function renderGolddust(cc, w, phone, time) {
       const h = phone ? 230 : 156,
         px = phone ? 3 : 2,
@@ -1651,94 +1854,93 @@ function mount(
       c.clearRect(0, 0, w, h);
       c.globalCompositeOperation = "lighter";
 
-      if (!phone) {
-        // Fine champagne-gold tilted dual halo rings around avatar (76, 76)
+      // Black-gold celestial corner filigree & art-deco rays (~0.46 corner alpha)
+      for (let side = 0; side < 2; side++) {
         c.save();
-        c.translate(76, 76);
-        for (let k = 0; k < 2; k++) {
-          c.save();
-          c.rotate((k ? 0.22 : -0.26) + 0.05 * sin(v + k));
-          c.scale(1.16, 0.92);
-          const p = new Path2D();
-          p.arc(0, 0, 48 + k * 4, 0, tau);
-          if (k === 1) c.setLineDash([1.2, 5.2]);
-          c.globalAlpha = k ? 0.48 : 0.68;
-          line(
-            p,
-            grad(-52, -18, 52, 22, [
-              "#ffe8af",
-              "#f2b65a66",
-              "#fff7db",
-              "#d99b4455",
-              "#ffe09e",
-            ]),
-            k ? 0.75 : 1.05,
-          );
-          c.setLineDash([]);
-          const ang = (k ? -v : v) + k * 2.3;
-          const gx = (48 + k * 4) * cos(ang),
-            gy = (48 + k * 4) * sin(ang);
-          c.globalAlpha = 0.85;
-          glimmer(gx, gy, k ? 2.4 : 3.2, "#fff0c2");
-          c.restore();
+        if (side) {
+          c.translate(w, 0);
+          c.scale(-1, 1);
         }
+        c.globalAlpha = 0.46;
+        const gRay = grad(0, 140, 175, 16, ["#ffe9b0", "#e6aa5488", "#ffffff00"]);
+        for (let j = 0; j < 5; j++) {
+          const arc = new Path2D();
+          arc.moveTo(-6, (phone ? 112 : 148) - j * 14);
+          arc.quadraticCurveTo(56, (phone ? 84 : 114) - j * 10, phone ? 108 : 184, (phone ? 42 : 76) - j * 10);
+          line(arc, gRay, j === 0 ? 1.1 : 0.6);
+        }
+        drawCrystalShard(24, phone ? 94 : 130, -0.3 + 0.04 * sin(v), phone ? 0.9 : 1.12, "#ffe59e", "#e69f48", 0.78);
+        drawCrystalShard(54, phone ? 76 : 114, 0.4 + 0.03 * cos(v), phone ? 0.68 : 0.82, "#fff1c8", "#f0b65a", 0.68);
         c.restore();
-        c.globalAlpha = 0.34;
-        glow(w * 0.65, 92, w * 0.26, 48, "#f0b9581a");
-        glow(w * 0.86, 56, w * 0.14, 42, "#ffe09a18");
+      }
+
+      if (!phone) {
+        // 3-layer champagne-gold astrolabe orbit around avatar (76, 76)
+        drawAvatarOrbit(
+          v,
+          [
+            { r: 47, w: 1.15, alpha: 0.76, rot: -0.24, spin: 0.08, sx: 1.15, sy: 0.92, colors: ["#ffefb8", "#e8a84e77", "#fff8de", "#d9983c66", "#ffe39f"] },
+            { r: 51, w: 0.75, alpha: 0.56, rot: 0.22, spin: -0.1, sx: 1.14, sy: 0.94, dash: [1.2, 5.0], ticks: 12, colors: ["#ffe6a3", "#f0b86088", "#fff5d2"] },
+            { r: 56, w: 0.55, alpha: 0.34, rot: 0, spin: 0.15, colors: ["#ffe09c66", "#f2bc68aa", "#ffe09c66"] },
+          ],
+          3,
+          "#fff1c4",
+        );
+        drawSilkBridge(355, w - 155, v, 102, 11, ["#ffe39a00", "#ffe6a8", "#f2b458", "#fff0c4", "#e0a24c00"], 7, 52);
+        c.globalAlpha = 0.42;
+        glow(76, 76, 56, 56, "#f5be6026");
+        glow(w * 0.65, 92, w * 0.28, 52, "#f0b95820");
+        glow(w * 0.86, 56, w * 0.16, 46, "#ffe09a1e");
       } else {
-        // Mobile upper-sky delicate champagne gold arc sweep
         for (let k = 0; k < 2; k++) {
           const p = new Path2D();
           p.moveTo(14, 34 + k * 14);
-          p.bezierCurveTo(
-            115,
-            12 + 4 * sin(v + k),
-            275,
-            82 + 4 * cos(v + k),
-            378,
-            42 + k * 12,
-          );
-          c.globalAlpha = k ? 0.22 : 0.38;
-          line(
-            p,
-            grad(14, 24, 378, 50, [
-              "#ffe3a100",
-              "#ffe8b4cc",
-              "#f0b25466",
-              "#fff3d1cc",
-              "#ffe3a100",
-            ]),
-            k ? 0.65 : 1.0,
-          );
+          p.bezierCurveTo(115, 12 + 4 * sin(v + k), 275, 82 + 4 * cos(v + k), 378, 42 + k * 12);
+          c.globalAlpha = k ? 0.3 : 0.48;
+          line(p, grad(14, 24, 378, 50, ["#ffe3a100", "#ffe8b4cc", "#f0b25477", "#fff3d1cc", "#ffe3a100"]), k ? 0.7 : 1.1);
         }
-        c.globalAlpha = 0.36;
-        glow(58, 56, 62, 42, "#f0b95820");
-        glow(336, 62, 70, 48, "#ffd98c24");
+        c.globalAlpha = 0.44;
+        glow(58, 56, 66, 44, "#f0b95826");
+        glow(336, 62, 74, 50, "#ffd98c28");
+      }
+
+      // Hero floating beveled gold-foil crystals
+      const foils = phone
+        ? [
+            { rel: 0.16, y: 48, rx: 8, ry: 7, ph: 0.6, sz: 0.86 },
+            { rel: 0.82, y: 44, rx: 10, ry: 8, ph: 2.3, sz: 0.94 },
+            { rel: 0.88, y: 86, rx: 9, ry: 6, ph: 4.4, sz: 0.76 },
+          ]
+        : [
+            { rel: 0.40, y: 52, rx: 12, ry: 9, ph: 0.5, sz: 0.92 },
+            { rel: 0.56, y: 86, rx: 14, ry: 8, ph: 2.1, sz: 1.04 },
+            { rel: 0.72, y: 48, rx: 12, ry: 8, ph: 3.8, sz: 0.88 },
+            { rel: 0.86, y: 82, rx: 10, ry: 7, ph: 5.2, sz: 0.96 },
+          ];
+      for (const f of foils) {
+        const fx = w * f.rel + f.rx * sin(v + f.ph);
+        const fy = f.y + f.ry * cos(v + f.ph);
+        drawCrystalShard(fx, fy, 0.35 * sin(v + f.ph) + f.ph, f.sz, "#ffeaa8", "#ebaa4a", 0.86);
+        c.globalAlpha = 0.78;
+        glimmer(fx - 5 * f.sz, fy - 7 * f.sz, 2.3 + 0.6 * cos(v + f.ph), "#fff4cf");
       }
 
       // Sparse ascending champagne gold foil motes (seamless 8s loop)
       seed = 7731;
-      const count = phone ? 28 : 42;
+      const count = phone ? 32 : 48;
       for (let i = 0; i < count; i++) {
         const q = rand();
-        const xBase = phone
-          ? i % 2
-            ? 24 + q * 70
-            : 292 + q * 88
-          : 342 + q * Math.max(120, w - 375);
+        const xBase = phone ? (i % 2 ? 24 + q * 70 : 292 + q * 88) : 342 + q * Math.max(120, w - 375);
         const speedMul = (i % 2) + 1;
-        const yRaw = rand() * (phone ? 112 : 146);
         const spanY = phone ? 112 : 146;
-        const y = ((yRaw - (t / 8) * speedMul * spanY) % spanY + spanY) % spanY;
+        const y = (((rand() * spanY - (t / 8) * speedMul * spanY) % spanY) + spanY) % spanY;
         const x = xBase + 5 * sin(v + i * 1.3);
         const fade = sm(y / 18) * sm((spanY - y) / 18);
         const r = rand();
         const col = i % 3 === 0 ? "#fff6d6" : i % 3 === 1 ? "#ffd98c" : "#f5bc66";
-        c.globalAlpha = (0.42 + 0.36 * cos(v + i * 1.9)) * fade;
-        if (i % 8 === 0) {
-          glimmer(x, y, 2.1 + 0.7 * sin(v + i), col);
-        } else {
+        c.globalAlpha = (0.44 + 0.36 * cos(v + i * 1.9)) * fade;
+        if (i % 8 === 0) glimmer(x, y, 2.1 + 0.7 * sin(v + i), col);
+        else {
           if (i % 4 === 0) glow(x, y, 5.2, 5.2, col + "48");
           dot(x, y, 0.55 + r * 1.1, col);
         }
