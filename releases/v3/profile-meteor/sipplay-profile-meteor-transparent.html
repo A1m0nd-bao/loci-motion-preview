@@ -481,7 +481,7 @@ function mount(
     }
     function feather(x, y, a, len, b, z, hue) {
       c.save();
-      c.globalAlpha = 0.76;
+      c.globalAlpha *= 0.76;
       c.translate(x, y);
       c.rotate(a);
       c.scale(len / 165, b / 28);
@@ -532,12 +532,13 @@ function mount(
     }
     function wingCorner(t, side, scale) {
       c.save();
+      c.globalAlpha *= 0.52;
       let v = side ? (t * PI) / 4 : (-t * PI) / 4 + 0.5;
       c.scale(scale, 1);
       let move = sin(v) * 4,
         shade = side ? "#9458ff" : "#ff53b5";
-      glow(0, 135, 206, 90, shade + "48");
-      glow(48, 139, 126, 31, shade + "4e");
+      glow(0, 135, 206, 90, shade + "38");
+      glow(48, 139, 126, 31, shade + "3c");
       let gold = grad(0, 70, 235, 142, [
         "#fbb8799e",
         "#ffead3",
@@ -612,14 +613,14 @@ function mount(
         wide = sm((w - 410) / 310),
         hot = 0.5 + 0.5 * cos(v * 2);
       c.globalCompositeOperation = "lighter";
-      glow(56, 21, 169, 63, "#ed4a9844");
-      glow(w - 14, 46, 180, 120, "#9359fd34");
-      glow(w * 0.72, 12, w * 0.26, 51, "#a980ff1c");
+      glow(56, 21, 169, 63, "#ed4a9828");
+      glow(w - 14, 46, 180, 120, "#9359fd20");
+      glow(w * 0.72, 12, w * 0.26, 51, "#a980ff14");
       if (w > 750) {
         glow(389 + 27 * cos(v), 85, 120, 92, "#fd6fbe21");
         glow(w - 214 + 23 * sin(v), 66, 123, 82, "#9983ff20");
       }
-      glow(w * 0.42, 139, w * 0.28, 46, "#ff5dba1d");
+      glow(w * 0.42, 139, w * 0.28, 46, "#ff5dba14");
       c.save();
       for (let i = 0; i < 2; i++) {
         c.save();
@@ -653,8 +654,8 @@ function mount(
             tint,
             "#d1aaf900",
           ]);
-          c.globalAlpha = j == 0 ? 0.71 : j == 14 ? 0.43 : 0.075;
-          line(arc, ink, 0.78);
+          c.globalAlpha = j == 0 ? 0.38 : j == 14 ? 0.24 : 0.045;
+          line(arc, ink, 0.72);
         }
         c.globalAlpha = 1;
         for (let j = 0; j < 29; j++) {
@@ -663,14 +664,14 @@ function mount(
               [-12, 72, 56 + 21 * cos(u), -58, 127, 44 + 7 * sin(u), 355, -6],
               q,
             );
-          c.globalAlpha = 0.48 + 0.3 * cos(2 * v + j * 0.69);
-          dot(x, y, j % 3 == 0 ? 1.25 : 0.66, "#ffd9b7");
+          c.globalAlpha = 0.28 + 0.16 * cos(2 * v + j * 0.69);
+          dot(x, y, j % 3 == 0 ? 1.15 : 0.6, "#ffd9b7");
         }
-        c.globalAlpha = 0.92;
+        c.globalAlpha = 0.5;
         moonleaf(20, 27, -0.24 + 0.055 * cos(u), 0.84, u, !i);
         moonleaf(36, 18, -0.08 + 0.06 * sin(u), 0.77, u + 2, i);
         moonleaf(45, 15, 0.26 + 0.05 * cos(u), 0.61, u, i);
-        glint(24, 24 + cos(u) * 4, 5.6 + cos(2 * u) * 1.3);
+        glint(24, 24 + cos(u) * 4, 4.8 + cos(2 * u) * 1.0);
         c.restore();
         c.restore();
       }
@@ -744,7 +745,7 @@ function mount(
               5 * cos(17 * q - v);
           p.lineTo(q * w, y);
         }
-        c.globalAlpha = i === 0 ? 0.58 : i === 10 ? 0.33 : 0.065;
+        c.globalAlpha = i === 0 ? 0.40 : i === 10 ? 0.22 : 0.048;
         line(
           p,
           grad(0, 0, w, 0, [
