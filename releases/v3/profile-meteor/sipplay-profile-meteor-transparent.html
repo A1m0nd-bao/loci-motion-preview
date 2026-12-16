@@ -26,6 +26,7 @@ function mount(
       speed = 1,
       knockout: enableKnockout = true,
       safeZones = null,
+      borderOpacity = 0.5,
     } = {},
   ) {
     if (
@@ -52,6 +53,9 @@ function mount(
       prev = 0,
       next = 0,
       playbackSpeed = Number.isFinite(speed) && speed > 0 ? speed : 1,
+      borderAlpha = Number.isFinite(borderOpacity)
+        ? Math.max(0, Math.min(1, borderOpacity))
+        : 0.5,
       current = motion.matches ? staticTime : 0,
       W;
     let c, seed;
@@ -293,6 +297,56 @@ function mount(
       glow(x, y, r * 2.6, r * 2.6, col + "6f");
       star(x, y, r, col);
     }
+    function drawButterflyBorder(w, h, phone, v, opacity) {
+      if (opacity <= 0.005) return;
+      const rad = phone ? 18 : 14;
+      const shift = 40 * sin(v);
+      const borderGrad = grad(shift, 0, w + shift, h, [
+        "#ff9dd4",
+        "#ffe7ba",
+        "#caa2ff",
+        "#ffefd0",
+        "#ff9dd4",
+      ]);
+      c.save();
+      c.globalCompositeOperation = "source-over";
+      const outer = new Path2D();
+      outer.roundRect(1.5, 1.5, Math.max(4, w - 3), Math.max(4, h - 3), rad);
+      c.globalAlpha = 0.24 * opacity;
+      line(outer, borderGrad, 3.6);
+      c.globalAlpha = 0.88 * opacity;
+      line(outer, borderGrad, 1.15);
+
+      const inner = new Path2D();
+      inner.roundRect(
+        4.5,
+        4.5,
+        Math.max(4, w - 9),
+        Math.max(4, h - 9),
+        Math.max(8, rad - 3),
+      );
+      c.globalAlpha = 0.36 * opacity;
+      line(inner, borderGrad, 0.55);
+
+      // Corner filigree brackets & star accents
+      const corners = phone
+        ? [
+            [11, 11],
+            [w - 11, 11],
+          ]
+        : [
+            [10, 10],
+            [w - 10, 10],
+            [10, h - 10],
+            [w - 10, h - 10],
+          ];
+      c.globalAlpha = 0.72 * opacity;
+      for (let idx = 0; idx < corners.length; idx++) {
+        const [cx, cy] = corners[idx];
+        glimmer(cx, cy, 2.2 + 0.4 * sin(v + idx), idx % 2 ? "#e5ccff" : "#ffefd0");
+      }
+      c.restore();
+    }
     let intensity = 0.96;
     function draw(time) {
       let t = mod(time),
@@ -367,6 +421,7 @@ function mount(
         }
       }
       c.restore();
+      drawButterflyBorder(390, 230, true, v, borderAlpha);
       c.globalCompositeOperation = "destination-in";
       c.globalAlpha = intensity;
       wash("#fff", "#fff", "#fff", "#ffffff25", "#ffffff00");
@@ -865,13 +920,14 @@ function mount(
       c.save();
       aura(g, w, t);
       mainWing(t);
+      let v = (t * PI) / 4;
+      drawButterflyBorder(w, 156, false, v, borderAlpha);
       let gap = w - 528;
       if (gap < 108) {
         c.restore();
         return;
       }
-      let v = (t * PI) / 4,
-        L = 363,
+      let L = 363,
         R = w - 164,
         D = R - L;
       let energy = sm((D - 125) / 254);
@@ -1438,49 +1494,110 @@ function mount(
       c.restore();
     }
 
-    // Shared richness helpers for V2 themes (corners, focal halo, center bridge, hero motifs)
-    function drawCrystalShard(x, y, rot, sz, c0, c1, alpha = 1) {
+    // Shared jewel & filigree craft helpers for V3 luxury themes
+    function drawMarquisJewel(x, y, rot, len, wid, cMain, cHi, alpha = 1, v = 0) {
       c.save();
       c.translate(x, y);
       c.rotate(rot);
-      c.scale(sz, sz);
       c.globalAlpha *= alpha;
-      glow(0, 0, 18, 18, c0 + "44");
-      const body = new Path2D("M0 -13L8 0L0 13L-8 0Z");
-      fill(body, grad(-6, -12, 6, 12, [c0 + "99", c1 + "cc", c0 + "44"]));
-      line(body, "#ffffffbb", 0.65);
-      const facet = new Path2D("M0 -13L8 0L0 2Z");
-      fill(facet, "#ffffff48");
-      line(new Path2D("M0 -11L0 11M-6 0L6 0"), "#ffffff55", 0.45);
+      glow(0, 0, len * 1.15, wid * 1.6, cMain + "40");
+      const p = new Path2D();
+      p.moveTo(0, -len);
+      p.bezierCurveTo(wid * 0.95, -len * 0.42, wid * 0.95, len * 0.42, 0, len);
+      p.bezierCurveTo(-wid * 0.95, len * 0.42, -wid * 0.95, -len * 0.42, 0, -len);
+      p.closePath();
+      fill(p, grad(-wid, -len, wid, len, [cMain + "30", cMain + "aa", cHi + "cc", "#fff8e899"]));
+      // Clipped sweeping specular refraction gleam + inner crystal facets
+      c.save();
+      c.clip(p);
+      const sx = len * 0.7 * sin(v);
+      c.fillStyle = grad(-wid, sx - 8, wid, sx + 8, ["#ffffff00", "#ffffff66", "#ffffff00"]);
+      c.fillRect(-wid * 1.2, -len * 1.2, wid * 2.4, len * 2.4);
+      line(new Path2D(`M0 ${-len * 0.9}L0 ${len * 0.9}M${-wid * 0.55} 0L${wid * 0.55} 0`), "#ffffff66", 0.42);
+      c.restore();
+      line(p, grad(0, -len, 0, len, ["#fff5dc", cHi, cMain + "cc"]), 0.68);
+      dot(0, -len * 0.92, 0.95, "#fff8e4");
       c.restore();
     }
 
-    function drawFernFrond(x, y, ang, len, bend, ph, v, hueCol) {
+    function drawSilkLeaf(x, y, ang, len, bend, ph, v, cEdge, cFill) {
       c.save();
       c.translate(x, y);
-      c.rotate(ang + 0.04 * sin(v + ph));
-      const stem = new Path2D();
-      stem.moveTo(0, 0);
-      stem.quadraticCurveTo(len * 0.48, bend, len, bend * 0.25);
-      line(stem, grad(0, 0, len, 0, [hueCol + "cc", "#ffe8a388", hueCol + "00"]), 1.0);
+      c.rotate(ang + 0.035 * sin(v + ph));
+      const shell = `M0 0 C${len * 0.25} ${-bend * 0.7} ${len * 0.65} ${-bend * 1.15} ${len} 0 Q${len * 0.68} ${bend * 0.45} 0 0Z`;
+      const p = new Path2D(shell);
+      fill(p, grad(0, -bend, len, bend * 0.5, [cFill + "44", cEdge + "66", cFill + "22", "#ffffff00"]));
+      line(p, grad(0, 0, len, 0, [cEdge + "dd", "#fff0c4bb", cEdge + "44"]), 0.78);
+      c.save();
+      c.clip(p);
       for (let i = 1; i <= 7; i++) {
         const q = i / 8;
-        const bx = len * q;
-        const by = 2 * (1 - q) * q * bend + q * q * bend * 0.25;
-        const leafLen = (1 - q * 0.65) * 18;
-        for (const sgn of [-1, 1]) {
-          c.save();
-          c.translate(bx, by);
-          c.rotate(sgn * 0.68 + 0.14);
-          const leaf = new Path2D();
-          leaf.moveTo(0, 0);
-          leaf.quadraticCurveTo(leafLen * 0.5, -4.5 * sgn, leafLen, 0);
-          leaf.quadraticCurveTo(leafLen * 0.5, 3.2 * sgn, 0, 0);
-          fill(leaf, grad(0, 0, leafLen, 0, [hueCol + "66", "#d8ffe644", "#ffffff00"]));
-          line(leaf, hueCol + "66", 0.45);
-          c.restore();
-        }
+        const vein = new Path2D();
+        vein.moveTo(0, 0);
+        vein.quadraticCurveTo(len * 0.45, -bend * 0.75 * q, len * (0.45 + 0.5 * q), -bend * 0.1 * q);
+        line(vein, i % 2 ? "#fff3d055" : cEdge + "44", 0.42);
       }
+      const sx = len * (0.5 + 0.45 * sin(v + ph));
+      c.fillStyle = grad(sx - 20, 0, sx + 20, -bend, ["#ffffff00", "#fff4d43a", "#ffffff00"]);
+      c.fillRect(0, -bend * 1.4, len, bend * 2.4);
+      c.restore();
+      dot(len * 0.98, 0, 1.0, "#fff4cf");
+      c.restore();
+    }
+
+    function drawPolarRosette(x, y, r, rot, v, c0, c1, alpha = 1) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(rot);
+      c.globalAlpha *= alpha;
+      glow(0, 0, r * 2.1, r * 2.1, c0 + "44");
+      const ring = new Path2D();
+      ring.arc(0, 0, r * 0.62, 0, tau);
+      line(ring, "#d8f8ff88", 0.55);
+      for (let k = 0; k < 6; k++) {
+        c.save();
+        c.rotate((k * tau) / 6);
+        const blade = new Path2D();
+        blade.moveTo(0, 0);
+        blade.quadraticCurveTo(r * 0.24, -r * 0.48, 0, -r);
+        blade.quadraticCurveTo(-r * 0.24, -r * 0.48, 0, 0);
+        fill(blade, grad(0, 0, 0, -r, [c1 + "aa", c0 + "cc", "#ffffffdd"]));
+        line(blade, "#ffffffbb", 0.45);
+        c.restore();
+      }
+      star(0, 0, r * 0.45, "#f0fdff");
+      c.restore();
+    }
+
+    function drawImperialMedallion(x, y, r, rot, v, c0, c1, alpha = 1) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(rot);
+      c.globalAlpha *= alpha;
+      glow(0, 0, r * 2.2, r * 2.2, c0 + "4a");
+      const outer = new Path2D();
+      outer.arc(0, 0, r * 0.72, 0, tau);
+      line(outer, grad(-r, 0, r, 0, ["#fff2c8", c1, "#fff2c8"]), 0.65);
+      for (let k = 0; k < 4; k++) {
+        c.save();
+        c.rotate((k * PI) / 2);
+        const sp = new Path2D();
+        sp.moveTo(0, -r);
+        sp.lineTo(r * 0.16, -r * 0.16);
+        sp.lineTo(0, r);
+        sp.lineTo(-r * 0.16, -r * 0.16);
+        sp.closePath();
+        fill(sp, grad(-r * 0.2, -r, r * 0.2, r, ["#fff8dc", c0 + "dd", c1 + "bb"]));
+        line(sp, "#fff6d8cc", 0.45);
+        c.restore();
+      }
+      const diag = new Path2D("M0 -1L0.2 -0.2L1 0L0.2 0.2L0 1L-0.2 0.2L-1 0L-0.2 -0.2Z");
+      c.save();
+      c.rotate(PI / 4);
+      c.scale(r * 0.62, r * 0.62);
+      fill(diag, grad(-1, -1, 1, 1, ["#fff6d4", c1]));
+      c.restore();
+      dot(0, 0, r * 0.18, "#fffef0");
       c.restore();
     }
 
@@ -1496,12 +1613,12 @@ function mount(
       for (let j = -Math.floor(strandCount / 2); j <= Math.floor(strandCount / 2); j++) {
         const a = strandCount > 1 ? j / Math.floor(strandCount / 2) : 0;
         const p = new Path2D();
-        for (let n = 0; n <= 44; n++) {
-          const q = n / 44;
+        for (let n = 0; n <= 48; n++) {
+          const q = n / 48;
           p.lineTo(L + D * q, yAt(q, a));
         }
-        c.globalAlpha = j === 0 ? 0.34 : 0.065 + 0.03 * (1 - Math.abs(a));
-        line(p, light, j === 0 ? 1.05 : 0.65);
+        c.globalAlpha = j === 0 ? 0.38 : 0.055 + 0.03 * (1 - Math.abs(a));
+        line(p, light, j === 0 ? 1.05 : 0.58);
       }
       seed = 6102 + strandCount * 17;
       for (let i = 0; i < dotCount; i++) {
@@ -1510,7 +1627,7 @@ function mount(
         const x = L + D * q;
         const y = yAt(q, off);
         const col = colors[Math.min(colors.length - 2, Math.max(1, 1 + Math.floor(q * (colors.length - 2))))].slice(0, 7);
-        c.globalAlpha = (0.3 + 0.25 * cos(v + i * 2.1)) * clamp(q * 6) * clamp((1 - q) * 6);
+        c.globalAlpha = (0.34 + 0.25 * cos(v + i * 2.1)) * clamp(q * 6) * clamp((1 - q) * 6);
         dot(x, y, 0.35 + rand() * 0.72, col);
       }
     }
@@ -1529,28 +1646,27 @@ function mount(
         line(p, grad(-ring.r, -16, ring.r, 18, ring.colors), ring.w);
         c.setLineDash([]);
         if (ring.ticks) {
-          c.globalAlpha = ring.alpha * 0.75;
+          c.globalAlpha = ring.alpha * 0.78;
           for (let k = 0; k < ring.ticks; k++) {
             const a = (k * tau) / ring.ticks;
-            const r0 = ring.r - 2.2,
-              r1 = ring.r + 2.2;
+            const len = k % 3 === 0 ? 3.2 : 1.7;
             const tp = new Path2D();
-            tp.moveTo(r0 * cos(a), r0 * sin(a));
-            tp.lineTo(r1 * cos(a), r1 * sin(a));
-            line(tp, ring.colors[0], 0.65);
+            tp.moveTo((ring.r - len) * cos(a), (ring.r - len) * sin(a));
+            tp.lineTo((ring.r + len * 0.6) * cos(a), (ring.r + len * 0.6) * sin(a));
+            line(tp, ring.colors[0], k % 3 === 0 ? 0.78 : 0.45);
           }
         }
         c.restore();
       }
       for (let i = 0; i < starCount; i++) {
         const a = (i * tau) / starCount + v;
-        c.globalAlpha = 0.78;
-        glimmer(49 * cos(a), 49 * sin(a), 2.8 + 0.6 * sin(v + i), starCol);
+        c.globalAlpha = 0.82;
+        glimmer(49 * cos(a), 49 * sin(a), 2.9 + 0.6 * sin(v + i), starCol);
       }
       c.restore();
     }
 
-    // 1. Aurora Veil V2 (极光微澜 · 空间构图丰富版)
+    // 1. Aurora Veil V3 (极光微澜 · 冰晶皇冠精细版)
     function renderAurora(cc, w, phone, time) {
       const h = phone ? 230 : 156,
         px = phone ? 3 : 2,
@@ -1562,32 +1678,36 @@ function mount(
       c.clearRect(0, 0, w, h);
       c.globalCompositeOperation = "lighter";
 
-      // Soft polar corner ice filigree & prisms (kept ~0.48 corner alpha)
+      // Nordic ice-tiara filigree corners & curved marquis sapphires (~0.48 corner alpha)
       for (let side = 0; side < 2; side++) {
         c.save();
         if (side) {
           c.translate(w, 0);
           c.scale(-1, 1);
         }
-        c.globalAlpha = 0.46;
-        const cGrad = grad(0, 120, 170, 24, ["#5ef4d8", "#76b8ffbb", "#b48aff44", "#ffffff00"]);
-        for (let j = 0; j < 4; j++) {
+        c.globalAlpha = 0.48;
+        const cGrad = grad(0, 124, 190, 18, ["#92fff0", "#76b8ffcc", "#c796ff66", "#ffffff00"]);
+        for (let j = 0; j < 8; j++) {
           const arc = new Path2D();
-          arc.moveTo(-8, (phone ? 108 : 138) - j * 14);
+          const q = j / 7;
+          arc.moveTo(-10, (phone ? 114 : 146) - j * 9);
           arc.bezierCurveTo(
-            38,
-            (phone ? 84 : 112) - j * 10 + 3 * sin(v + j),
-            92,
-            (phone ? 64 : 84) - j * 8,
-            phone ? 115 : 195,
-            (phone ? 36 : 110) - j * 6,
+            38 + 8 * cos(v + q),
+            (phone ? 84 : 112) - j * 7,
+            98,
+            (phone ? 58 : 78) - j * 5 + 3 * sin(v + j),
+            phone ? 122 : 215,
+            (phone ? 28 : 98) - j * 6,
           );
-          line(arc, cGrad, j === 0 ? 1.15 : 0.6);
+          c.globalAlpha = j === 0 ? 0.56 : j === 7 ? 0.34 : 0.12;
+          line(arc, cGrad, j === 0 ? 1.05 : 0.52);
         }
-        drawCrystalShard(26, phone ? 92 : 128, -0.25 + 0.04 * sin(v), phone ? 0.95 : 1.15, "#6ef4db", "#93aaff", 0.72);
-        drawCrystalShard(58, phone ? 70 : 108, 0.32 + 0.03 * cos(v), phone ? 0.72 : 0.85, "#8dd4ff", "#d49eff", 0.65);
+        c.globalAlpha = 0.52;
+        drawMarquisJewel(22, phone ? 92 : 128, -0.45 + 0.04 * sin(v), phone ? 12 : 15, 5.2, "#6ef4db", "#93b8ff", 0.85, v);
+        drawMarquisJewel(48, phone ? 74 : 110, 0.18 + 0.03 * cos(v), phone ? 10 : 12, 4.4, "#8dd4ff", "#d49eff", 0.78, v + 1);
+        drawMarquisJewel(76, phone ? 56 : 94, 0.62, phone ? 8 : 9.5, 3.6, "#a4ffee", "#b9a6ff", 0.7, v + 2);
         if (!phone) {
-          drawCrystalShard(18, 34, 0.18, 0.72, "#7bf7df", "#a6b8ff", 0.62);
+          drawMarquisJewel(20, 32, 0.25, 9, 3.8, "#7bf7df", "#a6b8ff", 0.65, v + 0.8);
         }
         c.restore();
       }
@@ -1640,7 +1760,7 @@ function mount(
         crestPts.forEach(([x, y], idx) => (idx ? p.lineTo(x, y) : p.moveTo(x, y)));
         const ink = grad(x0, 0, x1, 0, [layer.c0 + "00", layer.c0 + "cc", layer.c1 + "bb", layer.c1 + "00"]);
         c.globalAlpha = 0.44;
-        line(p, ink, 1.5);
+        line(p, ink, 1.45);
         c.globalAlpha = 0.14;
         line(p, ink, 8.5);
       }
@@ -1649,13 +1769,13 @@ function mount(
         drawAvatarOrbit(
           v,
           [
-            { r: 47, w: 1.0, alpha: 0.72, rot: -0.2, spin: 0.25, colors: ["#88ffe8", "#76b8ffcc", "#d7a8ff", "#6df2d8"] },
-            { r: 51, w: 0.7, alpha: 0.48, rot: 0.3, spin: -0.35, dash: [1, 4.5], colors: ["#c9f8ff", "#9b8dff", "#76f7dd"] },
+            { r: 47, w: 1.05, alpha: 0.78, rot: -0.2, spin: 0.2, colors: ["#94ffec", "#76b8ffcc", "#e0b8ff", "#6df2d8"] },
+            { r: 51, w: 0.7, alpha: 0.54, rot: 0.3, spin: -0.25, dash: [1, 4.5], ticks: 24, colors: ["#d6fbff", "#9b8dff", "#76f7dd"] },
           ],
           3,
-          "#d8fbff",
+          "#e6fcff",
         );
-        drawSilkBridge(355, w - 155, v, 96, 12, ["#5ef4d800", "#5ef4d8", "#7cc6ff", "#c59aff", "#a486ff00"], 7, 56);
+        drawSilkBridge(355, w - 155, v, 96, 12, ["#5ef4d800", "#5ef4d8", "#7cc6ff", "#c59aff", "#a486ff00"], 11, 64);
         c.globalAlpha = 0.45;
         glow(76, 76, 56, 56, "#67f0d836");
         glow(w * 0.62, 66, w * 0.28, 62, "#6ee6d422");
@@ -1666,24 +1786,24 @@ function mount(
         glow(332, 64, 78, 62, "#9a85ff28");
       }
 
-      // Hero floating polar ice-crystal shards in mid-ground
-      const shards = phone
+      // Hero floating 6-fold polar crystal rosettes
+      const rosettes = phone
         ? [
-            { rel: 0.16, y: 46, rx: 8, ry: 6, ph: 0.4, sz: 0.86, c0: "#82fff0", c1: "#8ab8ff" },
-            { rel: 0.83, y: 42, rx: 10, ry: 7, ph: 2.1, sz: 0.96, c0: "#7ec8ff", c1: "#d5a2ff" },
-            { rel: 0.88, y: 82, rx: 9, ry: 6, ph: 4.2, sz: 0.72, c0: "#92ffe9", c1: "#a29dff" },
+            { rel: 0.16, y: 46, rx: 8, ry: 6, ph: 0.4, sz: 11.5, c0: "#82fff0", c1: "#8ab8ff" },
+            { rel: 0.83, y: 42, rx: 10, ry: 7, ph: 2.1, sz: 13.0, c0: "#7ec8ff", c1: "#d5a2ff" },
+            { rel: 0.88, y: 82, rx: 9, ry: 6, ph: 4.2, sz: 9.5, c0: "#92ffe9", c1: "#a29dff" },
           ]
         : [
-            { rel: 0.42, y: 54, rx: 14, ry: 8, ph: 0.4, sz: 0.96, c0: "#78ffe8", c1: "#8ebbff" },
-            { rel: 0.61, y: 78, rx: 16, ry: 9, ph: 2.2, sz: 1.08, c0: "#82ccff", c1: "#d69eff" },
-            { rel: 0.78, y: 48, rx: 14, ry: 7, ph: 4.1, sz: 0.88, c0: "#94ffeb", c1: "#9ea2ff" },
+            { rel: 0.42, y: 54, rx: 14, ry: 8, ph: 0.4, sz: 12.5, c0: "#78ffe8", c1: "#8ebbff" },
+            { rel: 0.61, y: 78, rx: 16, ry: 9, ph: 2.2, sz: 14.0, c0: "#82ccff", c1: "#d69eff" },
+            { rel: 0.78, y: 48, rx: 14, ry: 7, ph: 4.1, sz: 11.5, c0: "#94ffeb", c1: "#9ea2ff" },
           ];
-      for (const s of shards) {
-        const sx = w * s.rel + s.rx * sin(v + s.ph);
-        const sy = s.y + s.ry * cos(v + s.ph);
-        drawCrystalShard(sx, sy, 0.22 * sin(v + s.ph), s.sz, s.c0, s.c1, 0.82);
+      for (const r of rosettes) {
+        const sx = w * r.rel + r.rx * sin(v + r.ph);
+        const sy = r.y + r.ry * cos(v + r.ph);
+        drawPolarRosette(sx, sy, r.sz, 0.2 * v + r.ph, v, r.c0, r.c1, 0.88);
         c.globalAlpha = 0.72;
-        glimmer(sx + 6 * s.sz, sy - 8 * s.sz, 2.2 + 0.5 * sin(v + s.ph), "#e4fbff");
+        glimmer(sx + r.sz * 0.65, sy - r.sz * 0.65, 2.2 + 0.5 * sin(v + r.ph), "#e4fbff");
       }
 
       // Sparse calm ice-crystal stars
@@ -1703,7 +1823,7 @@ function mount(
       finishOverlay(w, h, phone, px, phone ? 96 : 128, phone ? 142 : h);
     }
 
-    // 2. Forest Fireflies V2 (森境流萤 · 月夜林间富层次版)
+    // 2. Forest Fireflies V3 (森境流萤 · 新艺术玻璃光叶精雕版)
     function renderFirefly(cc, w, phone, time) {
       const h = phone ? 230 : 156,
         px = phone ? 3 : 2,
@@ -1715,7 +1835,7 @@ function mount(
       c.clearRect(0, 0, w, h);
       c.globalCompositeOperation = "lighter";
 
-      // Translucent moonlit botanical fern & vine corners (~0.46 corner alpha)
+      // Art Nouveau clipped veined botanical glass-leaves & golden vine filigree (~0.48 corner alpha)
       for (let side = 0; side < 2; side++) {
         c.save();
         if (side) {
@@ -1723,18 +1843,20 @@ function mount(
           c.scale(-1, 1);
         }
         c.globalAlpha = 0.48;
-        const baseY = phone ? 116 : 148;
-        drawFernFrond(-6, baseY, -0.68, phone ? 76 : 122, -16, 0.2, v, "#5cd99c");
-        drawFernFrond(12, baseY + 6, -0.32, phone ? 88 : 145, -12, 1.8, v, "#82e8b4");
-        drawFernFrond(24, baseY + 10, -0.10, phone ? 68 : 115, -8, 3.1, v, "#b5f299");
-        // Sweeping vine filaments in top/bottom corners
-        const vGrad = grad(0, 120, 160, 20, ["#72f0b0", "#ffe596aa", "#66d8a200"]);
-        for (let j = 0; j < 3; j++) {
+        const baseY = phone ? 114 : 146;
+        drawSilkLeaf(-8, baseY, -0.58, phone ? 76 : 122, 18, 0.3, v, "#74f2b4", "#2f8c68");
+        drawSilkLeaf(6, baseY + 6, -0.26, phone ? 88 : 142, 15, 1.6, v, "#b5f298", "#48a674");
+        drawSilkLeaf(18, baseY + 10, -0.04, phone ? 68 : 112, 12, 3.0, v, "#ffe28a", "#58b07a");
+        const vGrad = grad(0, 126, 178, 18, ["#9cf7c4", "#ffe596bb", "#66d8a200"]);
+        for (let j = 0; j < 6; j++) {
           const p = new Path2D();
-          p.moveTo(-4, (phone ? 84 : 114) - j * 22);
-          p.bezierCurveTo(36, (phone ? 64 : 88) - j * 14, 72, (phone ? 48 : 54) + 4 * sin(v + j), phone ? 105 : 178, (phone ? 28 : 22) + j * 14);
-          line(p, vGrad, j === 0 ? 1.0 : 0.55);
+          p.moveTo(-6, (phone ? 96 : 128) - j * 14);
+          p.bezierCurveTo(38, (phone ? 70 : 96) - j * 10, 82, (phone ? 46 : 58) + 4 * sin(v + j), phone ? 112 : 194, (phone ? 26 : 32) + j * 10);
+          c.globalAlpha = j === 0 ? 0.52 : 0.16;
+          line(p, vGrad, j === 0 ? 1.05 : 0.52);
         }
+        c.globalAlpha = 0.56;
+        drawMarquisJewel(32, phone ? 86 : 120, -0.35, phone ? 8.5 : 10.5, 4.2, "#ffe58f", "#80f5b8", 0.78, v);
         c.restore();
       }
 
@@ -1742,13 +1864,13 @@ function mount(
         drawAvatarOrbit(
           v,
           [
-            { r: 47, w: 1.05, alpha: 0.72, rot: 0.1, spin: 0.2, colors: ["#b6ffd6", "#ffe38aaa", "#72eba8", "#fff0b0"] },
-            { r: 51, w: 0.65, alpha: 0.44, rot: -0.2, spin: -0.3, dash: [1, 5], colors: ["#94f7be", "#ffd67088"] },
+            { r: 47, w: 1.05, alpha: 0.76, rot: 0.1, spin: 0.2, colors: ["#c2ffdc", "#ffe38abb", "#72eba8", "#fff0b0"] },
+            { r: 51, w: 0.65, alpha: 0.50, rot: -0.2, spin: -0.25, dash: [1, 4.8], ticks: 18, colors: ["#94f7be", "#ffd67099"] },
           ],
-          2,
-          "#fff2b8",
+          3,
+          "#fff4bf",
         );
-        drawSilkBridge(355, w - 155, v, 108, 10, ["#4ed89600", "#6ef0aa", "#c8f29e", "#ffe28a", "#58d89e00"], 7, 48);
+        drawSilkBridge(355, w - 155, v, 108, 10, ["#4ed89600", "#6ef0aa", "#c8f29e", "#ffe28a", "#58d89e00"], 9, 54);
         c.globalAlpha = 0.52;
         glow(w * 0.56, 126, w * 0.28, 48, "#3bb89426");
         glow(w * 0.84, 118, w * 0.16, 44, "#9bd66e22");
@@ -1793,7 +1915,6 @@ function mount(
         const coreCol = b.hue ? "#c4ffe0" : "#fff2ad";
         const haloCol = b.hue ? "#6eeea8" : "#ffd059";
 
-        // Soft curved ribbon trail behind hero fireflies
         const trail = new Path2D();
         for (let k = 0; k <= 8; k++) {
           const [tx, ty] = pos(v - k * 0.09);
@@ -1812,16 +1933,19 @@ function mount(
         glow(x, y, 30 * b.sz, 30 * b.sz, haloCol + "5e");
         glow(x, y, 13 * b.sz, 13 * b.sz, haloCol + "bc");
         if (b.hero) {
-          // Subtle translucent wing shimmer for hero foreground fireflies
-          const flap = 0.45 + 0.45 * sin(v * 8 + i);
+          // Art Nouveau stained-glass filigree double wings with golden rim
+          const flap = 0.45 + 0.45 * sin(v * 7 + i);
           c.save();
           c.translate(x, y);
-          c.globalAlpha = alpha * 0.48;
+          c.scale(b.sz, b.sz);
+          c.globalAlpha = alpha * 0.72;
           for (const sgn of [-1, 1]) {
             c.save();
-            c.rotate(sgn * (0.45 + 0.35 * flap));
-            const wPath = new Path2D("M0 0Q5 -9 10 -4Q8 2 0 0Z");
-            fill(wPath, "#e4ffeeb8");
+            c.rotate(sgn * (0.42 + 0.32 * flap));
+            const wPath = new Path2D("M0 0C3 -8 10 -12 13 -6C12 -1 6 1 0 0Z");
+            fill(wPath, grad(0, 0, 12, -8, ["#fff7d499", haloCol + "77", "#ffffff44"]));
+            line(wPath, "#ffe89ecc", 0.55);
+            line(new Path2D("M1 -1Q7 -5 11 -5"), "#fff8dc99", 0.38);
             c.restore();
           }
           c.restore();
@@ -1842,7 +1966,7 @@ function mount(
       finishOverlay(w, h, phone, px, phone ? 98 : 128, phone ? 142 : h);
     }
 
-    // 3. Champagne Gold Orbit V2 (碎金星环 · 黑金星象仪富层次版)
+    // 3. Champagne Gold Orbit V3 (碎金星环 · 黑金高定星象仪精细版)
     function renderGolddust(cc, w, phone, time) {
       const h = phone ? 230 : 156,
         px = phone ? 3 : 2,
@@ -1854,39 +1978,56 @@ function mount(
       c.clearRect(0, 0, w, h);
       c.globalCompositeOperation = "lighter";
 
-      // Black-gold celestial corner filigree & art-deco rays (~0.46 corner alpha)
+      // Haute-horlogerie black-gold corner filigree, laurel leaves & cut marquis diamonds (~0.48 corner alpha)
       for (let side = 0; side < 2; side++) {
         c.save();
         if (side) {
           c.translate(w, 0);
           c.scale(-1, 1);
         }
-        c.globalAlpha = 0.46;
-        const gRay = grad(0, 140, 175, 16, ["#ffe9b0", "#e6aa5488", "#ffffff00"]);
-        for (let j = 0; j < 5; j++) {
+        const gRay = grad(0, 144, 195, 16, ["#fff0be", "#e6aa54aa", "#ffffff00"]);
+        for (let j = 0; j < 8; j++) {
           const arc = new Path2D();
-          arc.moveTo(-6, (phone ? 112 : 148) - j * 14);
-          arc.quadraticCurveTo(56, (phone ? 84 : 114) - j * 10, phone ? 108 : 184, (phone ? 42 : 76) - j * 10);
-          line(arc, gRay, j === 0 ? 1.1 : 0.6);
+          arc.moveTo(-8, (phone ? 116 : 148) - j * 9);
+          arc.bezierCurveTo(
+            42 + 6 * sin(v + j),
+            (phone ? 86 : 116) - j * 7,
+            106,
+            (phone ? 58 : 78) - j * 6,
+            phone ? 116 : 204,
+            (phone ? 32 : 52) - j * 6,
+          );
+          c.globalAlpha = j === 0 ? 0.56 : j === 7 ? 0.34 : 0.13;
+          line(arc, gRay, j === 0 ? 1.1 : 0.52);
         }
-        drawCrystalShard(24, phone ? 94 : 130, -0.3 + 0.04 * sin(v), phone ? 0.9 : 1.12, "#ffe59e", "#e69f48", 0.78);
-        drawCrystalShard(54, phone ? 76 : 114, 0.4 + 0.03 * cos(v), phone ? 0.68 : 0.82, "#fff1c8", "#f0b65a", 0.68);
+        c.globalAlpha = 0.54;
+        drawMarquisJewel(22, phone ? 94 : 128, -0.42 + 0.04 * sin(v), phone ? 12 : 15, 5.2, "#e8a848", "#fff0be", 0.88, v);
+        drawMarquisJewel(48, phone ? 76 : 112, 0.16 + 0.03 * cos(v), phone ? 10 : 12, 4.4, "#f5be66", "#fff6d8", 0.8, v + 1.2);
+        drawMarquisJewel(76, phone ? 60 : 96, 0.65, phone ? 8 : 9.5, 3.6, "#ffd98c", "#ffefc4", 0.72, v + 2.4);
         c.restore();
       }
 
       if (!phone) {
-        // 3-layer champagne-gold astrolabe orbit around avatar (76, 76)
+        // Fine hairline luxury black-gold outer border accent
+        c.save();
+        const frame = new Path2D();
+        frame.roundRect(1.5, 1.5, Math.max(4, w - 3), 153, 14);
+        c.globalAlpha = 0.28;
+        line(frame, grad(0, 0, w, 156, ["#ffdf96", "#e8a64e55", "#fff4cf", "#d6943c55", "#ffdf96"]), 0.9);
+        c.restore();
+
+        // 36-tick imperial astrolabe crown around avatar (76, 76)
         drawAvatarOrbit(
           v,
           [
-            { r: 47, w: 1.15, alpha: 0.76, rot: -0.24, spin: 0.08, sx: 1.15, sy: 0.92, colors: ["#ffefb8", "#e8a84e77", "#fff8de", "#d9983c66", "#ffe39f"] },
-            { r: 51, w: 0.75, alpha: 0.56, rot: 0.22, spin: -0.1, sx: 1.14, sy: 0.94, dash: [1.2, 5.0], ticks: 12, colors: ["#ffe6a3", "#f0b86088", "#fff5d2"] },
-            { r: 56, w: 0.55, alpha: 0.34, rot: 0, spin: 0.15, colors: ["#ffe09c66", "#f2bc68aa", "#ffe09c66"] },
+            { r: 46, w: 1.15, alpha: 0.82, rot: -0.24, spin: 0.08, sx: 1.15, sy: 0.92, colors: ["#fff2c4", "#e8a84e88", "#fffbe4", "#d9983c77", "#ffe39f"] },
+            { r: 51, w: 0.75, alpha: 0.62, rot: 0.22, spin: -0.1, sx: 1.14, sy: 0.94, dash: [1.1, 4.4], ticks: 36, colors: ["#ffe8ab", "#f0b86099", "#fff5d2"] },
+            { r: 56, w: 0.55, alpha: 0.40, rot: 0, spin: 0.15, colors: ["#ffe09c88", "#f2bc68cc", "#ffe09c88"] },
           ],
           3,
-          "#fff1c4",
+          "#fff3c9",
         );
-        drawSilkBridge(355, w - 155, v, 102, 11, ["#ffe39a00", "#ffe6a8", "#f2b458", "#fff0c4", "#e0a24c00"], 7, 52);
+        drawSilkBridge(355, w - 155, v, 102, 11, ["#ffe39a00", "#ffe6a8", "#f2b458", "#fff0c4", "#e0a24c00"], 11, 58);
         c.globalAlpha = 0.42;
         glow(76, 76, 56, 56, "#f5be6026");
         glow(w * 0.65, 92, w * 0.28, 52, "#f0b95820");
@@ -1896,33 +2037,33 @@ function mount(
           const p = new Path2D();
           p.moveTo(14, 34 + k * 14);
           p.bezierCurveTo(115, 12 + 4 * sin(v + k), 275, 82 + 4 * cos(v + k), 378, 42 + k * 12);
-          c.globalAlpha = k ? 0.3 : 0.48;
-          line(p, grad(14, 24, 378, 50, ["#ffe3a100", "#ffe8b4cc", "#f0b25477", "#fff3d1cc", "#ffe3a100"]), k ? 0.7 : 1.1);
+          c.globalAlpha = k ? 0.34 : 0.52;
+          line(p, grad(14, 24, 378, 50, ["#ffe3a100", "#ffe8b4cc", "#f0b25488", "#fff3d1cc", "#ffe3a100"]), k ? 0.7 : 1.1);
         }
         c.globalAlpha = 0.44;
         glow(58, 56, 66, 44, "#f0b95826");
         glow(336, 62, 74, 50, "#ffd98c28");
       }
 
-      // Hero floating beveled gold-foil crystals
-      const foils = phone
+      // Hero floating 8-point Imperial Compass Medallions
+      const medallions = phone
         ? [
-            { rel: 0.16, y: 48, rx: 8, ry: 7, ph: 0.6, sz: 0.86 },
-            { rel: 0.82, y: 44, rx: 10, ry: 8, ph: 2.3, sz: 0.94 },
-            { rel: 0.88, y: 86, rx: 9, ry: 6, ph: 4.4, sz: 0.76 },
+            { rel: 0.16, y: 48, rx: 8, ry: 7, ph: 0.6, sz: 11.0 },
+            { rel: 0.82, y: 44, rx: 10, ry: 8, ph: 2.3, sz: 12.5 },
+            { rel: 0.88, y: 86, rx: 9, ry: 6, ph: 4.4, sz: 9.5 },
           ]
         : [
-            { rel: 0.40, y: 52, rx: 12, ry: 9, ph: 0.5, sz: 0.92 },
-            { rel: 0.56, y: 86, rx: 14, ry: 8, ph: 2.1, sz: 1.04 },
-            { rel: 0.72, y: 48, rx: 12, ry: 8, ph: 3.8, sz: 0.88 },
-            { rel: 0.86, y: 82, rx: 10, ry: 7, ph: 5.2, sz: 0.96 },
+            { rel: 0.40, y: 52, rx: 12, ry: 9, ph: 0.5, sz: 11.5 },
+            { rel: 0.56, y: 86, rx: 14, ry: 8, ph: 2.1, sz: 13.5 },
+            { rel: 0.72, y: 48, rx: 12, ry: 8, ph: 3.8, sz: 11.0 },
+            { rel: 0.86, y: 82, rx: 10, ry: 7, ph: 5.2, sz: 12.0 },
           ];
-      for (const f of foils) {
-        const fx = w * f.rel + f.rx * sin(v + f.ph);
-        const fy = f.y + f.ry * cos(v + f.ph);
-        drawCrystalShard(fx, fy, 0.35 * sin(v + f.ph) + f.ph, f.sz, "#ffeaa8", "#ebaa4a", 0.86);
+      for (const m of medallions) {
+        const fx = w * m.rel + m.rx * sin(v + m.ph);
+        const fy = m.y + m.ry * cos(v + m.ph);
+        drawImperialMedallion(fx, fy, m.sz, 0.25 * v + m.ph, v, "#ffeaa8", "#ebaa4a", 0.90);
         c.globalAlpha = 0.78;
-        glimmer(fx - 5 * f.sz, fy - 7 * f.sz, 2.3 + 0.6 * cos(v + f.ph), "#fff4cf");
+        glimmer(fx - m.sz * 0.6, fy - m.sz * 0.6, 2.3 + 0.6 * cos(v + m.ph), "#fff4cf");
       }
 
       // Sparse ascending champagne gold foil motes (seamless 8s loop)
@@ -2030,6 +2171,12 @@ function mount(
           playbackSpeed = nextSpeed;
         }
       },
+      setBorderOpacity(nextOpacity) {
+        if (Number.isFinite(nextOpacity)) {
+          borderAlpha = Math.max(0, Math.min(1, nextOpacity));
+          render(current);
+        }
+      },
       getCurrentTime() {
         return current;
       },
@@ -2055,12 +2202,14 @@ function mount(
   const effect = params.get('effect') || 'meteor';
   const knockout = params.get('knockout') !== '0';
   const speed = Number(params.get('speed')) || 1;
+  const rawBorder = params.get('borderOpacity');
+  const borderOpacity = rawBorder !== null && Number.isFinite(Number(rawBorder)) ? Math.max(0, Math.min(1, Number(rawBorder))) : 0.5;
   const stage = document.getElementById('fx-root');
   const canvas = document.getElementById('fx-canvas');
   if (platform === 'web') {
     stage.style.height = '156px';
   }
-  const player = window.SipplayFX.mount(canvas, { platform, effect, autoplay: true, speed, knockout });
+  const player = window.SipplayFX.mount(canvas, { platform, effect, autoplay: true, speed, knockout, borderOpacity });
   let paused = false;
   document.addEventListener('keydown', function(e){
     if (e.code === 'Space') {
@@ -2077,12 +2226,14 @@ function mount(
     else if (data.command === 'pause') { paused = true; player.pause(); }
     else if (data.command === 'poster') { paused = true; player.pause(); player.seek(effect === 'butterfly' ? 103/30 : 92/30); }
     else if (data.command === 'replay') { paused = false; player.seek(0); player.play(); }
+    else if (data.command === 'setBorderOpacity' && typeof data.value === 'number') { player.setBorderOpacity(data.value); }
   });
   window.__sipplayMotionPreview = {
     play: function(){ paused = false; player.play(); },
     pause: function(){ paused = true; player.pause(); },
     replay: function(){ paused = false; player.seek(0); player.play(); },
     setSpeed: function(s){ player.setSpeed(s); },
+    setBorderOpacity: function(v){ player.setBorderOpacity(v); },
     setLoop: function(){}
   };
 })();

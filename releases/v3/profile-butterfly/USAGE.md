@@ -23,6 +23,7 @@ export function ProfileHeader({ isMobileLayout = false }: { isMobileLayout?: boo
         compatMode="auto"    // 自动选优：Canvas 2D -> 透明视频 -> 静态 PNG 降级
         assetsBaseUrl="/fx"
         knockout={true}      // 可选传 safeZones 自定义避让区，或 false 关闭
+        borderOpacity={0.5}  // 0~1 可调蝴蝶边框透明度
       />
     </div>
   );
