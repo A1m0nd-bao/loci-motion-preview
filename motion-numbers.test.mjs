@@ -27,7 +27,7 @@ assert.equal(catalog.counts.W2, 38);
 assert.equal(catalog.counts.W3, 29);
 assert.deepEqual(
   catalog.entries.filter((entry) => entry.status === "已下线").map((entry) => entry.number).sort(),
-  ["L2-57", "V-16", "W2-35", "W2-36", "W2-37", "W2-38", "W3-17"],
+  ["L2-57", "V-16", "W2-35", "W2-36", "W2-37", "W2-38", "W3-17", "W3-23"],
 );
 const alias = catalog.entries.filter((entry) => entry.alias_of);
 assert.equal(alias.length, 1);
@@ -67,7 +67,7 @@ for (const id of webIds) {
 
 const pageSource = `${slice(app, "const publishedV2", "const localDrafts")}\n${slice(app, "const publishedV3", "const pageGroups")}`;
 const pages = [...pageSource.matchAll(/"id":\s*"([^"]+)"[\s\S]*?"file":\s*"([^"]+)"/g)].map((match) => ({ id: match[1], file: match[2] }));
-assert.equal(pages.length, 62);
+assert.equal(pages.length, 61);
 for (const page of pages) {
   const webRelease = page.file.includes("/releases/v3/") ? "v3" : "v2";
   const windowName = webRelease === "v3" ? "Web v3" : "Web v2";

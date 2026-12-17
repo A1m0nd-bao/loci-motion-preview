@@ -71,7 +71,7 @@ assert.match(css, /\.item-comments\b/);
 assert.equal(css.includes(".item-comments-frame:empty"), false);
 const html = await readFile(new URL("./index.html", import.meta.url), "utf8");
 assert.match(html, /styles\.css\?v=quiet-fit-20261203/);
-assert.match(html, /app\.js\?v=profile-video-20261217-r3/);
+assert.match(html, /app\.js\?v=profile-video-20261217-r4/);
 assert.equal(css.toLowerCase().includes("f6d7a8"), false);
 assert.match(css, /\.is-web-detail \.detail-preview \{[^}]*min-height: min\(52dvh, 640px\)/);
 assert.match(css, /\.is-web-detail \.detail-frame \{[^}]*grid-template-rows: auto minmax\(0, 1fr\) min\(152px, 24dvh\)/);
@@ -80,7 +80,7 @@ assert.match(css, /\.is-web-detail \.detail-shell > \.item-comments \{[^}]*overf
 assert.equal(css.includes(".is-web-detail .detail-shell > .item-comments {") && css.includes("max-height: min(152px, 24dvh)"), false);
 assert.equal(css.includes(".is-web-detail .item-comments-frame"), false);
 const app = await readFile(new URL("./app.js", import.meta.url), "utf8");
-assert.match(app, /page-preview\.js\?v=profile-video-20261217-r3/);
+assert.match(app, /page-preview\.js\?v=profile-video-20261217-r4/);
 assert.match(app, /integration\.js\?v=preview-viewport-20261126/);
 const comments = await readFile(new URL("./comments/item-comments.js", import.meta.url), "utf8");
 assert.match(comments, /dataset\.mapping = "specific"/);

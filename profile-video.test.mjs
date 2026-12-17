@@ -7,7 +7,10 @@ const app = read("./app.js");
 const entries = JSON.parse(app.slice(app.indexOf("[", app.indexOf("const publishedV3 =")), app.indexOf("];",app.indexOf("const publishedV3 ="))+1));
 const catalog = JSON.parse(read("./motion-catalog.json")).entries;
 const profiles = entries.filter(item => item.category === "个人主页");
-assert.equal(profiles.length,12);
+assert.equal(profiles.length,11);
+assert.ok(!profiles.some(item => item.id === "sipplay-profile-rain"));
+assert.ok(!release.components.some(item => item.id === "sipplay-profile-rain"));
+assert.ok(profiles.some(item => item.id === "sipplay-profile-storm"));
 for (const entry of profiles) {
   const record = release.components.find(m => m.id === entry.id);
   const number = catalog.find(m => m.id === entry.id);
@@ -25,4 +28,4 @@ for (const entry of profiles) {
   }
   if(record.original) for(const file of ["preview","download","usage","package"]) assert.ok(statSync(new URL("./releases/v3/"+record.original[file],import.meta.url)).size);
 }
-console.log("12 profile entries, 24 MP4 downloads, original links and byte limits verified");
+console.log("11 profile entries, 22 MP4 downloads, original links and byte limits verified");

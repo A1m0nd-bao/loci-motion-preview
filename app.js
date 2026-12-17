@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-video-20261217-r3";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-video-20261217-r4";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -478,18 +478,6 @@ const publishedV3 = [
     "published": true,
     "category": "个人主页",
     "mobileVideo": "./releases/v3/profile-golddust/mobile.mp4"
-  },
-  {
-    "id": "sipplay-profile-rain",
-    "file": "./releases/v3/profile-rain/index.html",
-    "download": "./releases/v3/profile-rain/web.mp4",
-    "symbol": "☂",
-    "published": true,
-    "name": "个人主页动效 · 雨夜窗景【小额付费 · $0.99】",
-    "note": "Rain Check · 雨滴沿玻璃滑落，远处灯光轻轻失焦。MP4 · 网页 197.6 KB / 手机 198.8 KB · 8 秒",
-    "tags": "profile MP4 雨夜窗景 rain 小额付费",
-    "category": "个人主页",
-    "mobileVideo": "./releases/v3/profile-rain/mobile.mp4"
   },
   {
     "id": "sipplay-profile-loveletter",
@@ -2741,7 +2729,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-video-20261217-r3`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-video-20261217-r4`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

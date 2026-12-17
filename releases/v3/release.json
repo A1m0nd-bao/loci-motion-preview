@@ -273,42 +273,6 @@
       "mobileFileSize": 197363
     },
     {
-      "id": "sipplay-profile-rain",
-      "name": "个人主页动效 · 雨夜窗景【小额付费 · $0.99】",
-      "preview": "profile-rain/index.html",
-      "download": "profile-rain/web.mp4",
-      "usage": "profile-rain/VIDEO.md",
-      "states": [
-        "rain",
-        "web-video",
-        "mobile-video",
-        "paused",
-        "reduced-motion"
-      ],
-      "size": "Web 1590×234 / 手机 780×460",
-      "duration": 8,
-      "tier": "micro",
-      "fileSize": 197556,
-      "original": {
-        "preview": "profile-rain/original.html",
-        "download": "profile-rain/sipplay-profile-rain-transparent.html",
-        "source": "profile-rain/sipplay-profile-rain-transparent.html",
-        "package": "profile-rain/source.zip",
-        "usage": "profile-rain/USAGE.md",
-        "fileSize": 806033,
-        "states": [
-          "rain",
-          "web-canvas",
-          "mobile-canvas",
-          "fallback",
-          "paused",
-          "reduced-motion"
-        ]
-      },
-      "mobileDownload": "profile-rain/mobile.mp4",
-      "mobileFileSize": 198825
-    },
-    {
       "id": "sipplay-profile-loveletter",
       "name": "个人主页动效 · 心动涂鸦【月费会员 · $15.99】",
       "preview": "profile-loveletter/index.html",

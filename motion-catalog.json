@@ -3371,10 +3371,10 @@
       "title": "个人主页动效 · 雨夜窗景【小额付费 · $0.99】",
       "id": "sipplay-profile-rain",
       "window": "Web v3",
-      "status": "正式",
-      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-rain/index.html",
+      "status": "已下线",
+      "preview_url": "",
       "file": "./releases/v3/profile-rain/index.html",
-      "notes": "Rain Check · 雨滴沿玻璃滑落，远处灯光轻轻失焦。MP4 · 网页 197.6 KB / 手机 198.8 KB · 8 秒",
+      "notes": "2026-12-17 已下线，保留原编号。",
       "related": "",
       "editable_in_tuner": false
     },
