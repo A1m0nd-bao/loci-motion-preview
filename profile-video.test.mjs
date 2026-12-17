@@ -11,6 +11,13 @@ assert.equal(profiles.length,11);
 assert.ok(!profiles.some(item => item.id === "sipplay-profile-rain"));
 assert.ok(!release.components.some(item => item.id === "sipplay-profile-rain"));
 assert.ok(profiles.some(item => item.id === "sipplay-profile-storm"));
+const detailLimits = new Map([
+  ["profile-butterfly/web-detail.mp4", 250000],
+  ["profile-tide/web-detail.mp4", 225000],
+  ["profile-tide/mobile-detail.mp4", 225000],
+  ["profile-live/web-detail.mp4", 225000],
+  ["profile-live/mobile-detail.mp4", 225000],
+]);
 for (const entry of profiles) {
   const record = release.components.find(m => m.id === entry.id);
   const number = catalog.find(m => m.id === entry.id);
@@ -23,9 +30,16 @@ for (const entry of profiles) {
     assert.equal(uri,entry[link]);
     assert.match(uri,/\.mp4$/);
     const bytes = statSync(new URL(uri,import.meta.url)).size;
-    assert.ok(bytes > 0 && bytes <= 200000, uri);
+    const limit = detailLimits.get(record[field]) ?? 200000;
+    assert.ok(bytes > 0 && bytes <= limit, uri);
+    if (limit > 200000) {
+      const original = statSync(new URL(uri.replace("-detail.mp4", ".mp4"), import.meta.url)).size;
+      assert.ok(original > 0 && original <= 200000);
+      detailLimits.delete(record[field]);
+    }
     assert.equal(bytes,record[size]);
   }
   if(record.original) for(const file of ["preview","download","usage","package"]) assert.ok(statSync(new URL("./releases/v3/"+record.original[file],import.meta.url)).size);
 }
+assert.equal(detailLimits.size, 0);
 console.log("11 profile entries, 22 MP4 downloads, original links and byte limits verified");

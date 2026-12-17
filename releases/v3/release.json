@@ -16,10 +16,10 @@
         "reduced-motion"
       ],
       "name": "个人主页动效 · 深海水母【年费候选】",
-      "download": "profile-tide/web.mp4",
-      "mobileDownload": "profile-tide/mobile.mp4",
-      "fileSize": 193897,
-      "mobileFileSize": 193304,
+      "download": "profile-tide/web-detail.mp4",
+      "mobileDownload": "profile-tide/mobile-detail.mp4",
+      "fileSize": 223532,
+      "mobileFileSize": 222602,
       "usage": "profile-tide/VIDEO.md",
       "duration": 4,
       "size": "Web 1590×234 / 手机 780×460"
@@ -79,10 +79,10 @@
         "reduced-motion"
       ],
       "name": "个人主页动效 · 演出现场【月费会员 · $15.99】",
-      "download": "profile-live/web.mp4",
-      "mobileDownload": "profile-live/mobile.mp4",
-      "fileSize": 195390,
-      "mobileFileSize": 193834,
+      "download": "profile-live/web-detail.mp4",
+      "mobileDownload": "profile-live/mobile-detail.mp4",
+      "fileSize": 223645,
+      "mobileFileSize": 222282,
       "usage": "profile-live/VIDEO.md",
       "duration": 4,
       "size": "Web 1590×234 / 手机 780×460"
@@ -91,7 +91,7 @@
       "id": "sipplay-profile-butterfly",
       "name": "个人主页动效 · 蝶恋【月费会员 · $15.99】",
       "preview": "profile-butterfly/index.html",
-      "download": "profile-butterfly/web.mp4",
+      "download": "profile-butterfly/web-detail.mp4",
       "usage": "profile-butterfly/VIDEO.md",
       "states": [
         "butterfly",
@@ -102,7 +102,7 @@
       ],
       "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
-      "fileSize": 193790,
+      "fileSize": 245976,
       "tier": "monthly",
       "original": {
         "preview": "profile-butterfly/original.html",

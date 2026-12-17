@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-video-20261217-r4";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-video-20261217-r5";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -377,9 +377,9 @@ const publishedV3 = [
     "symbol": "◌",
     "published": true,
     "name": "个人主页动效 · 深海水母【年费候选】",
-    "note": "Midnight Bloom · 水母舒展与深海光束。MP4 · 网页 193.9 KB / 手机 193.3 KB · 4 秒",
-    "download": "./releases/v3/profile-tide/web.mp4",
-    "mobileVideo": "./releases/v3/profile-tide/mobile.mp4",
+    "note": "Midnight Bloom · 水母舒展与深海光束。MP4 · 网页 223.5 KB / 手机 222.6 KB · 4 秒",
+    "download": "./releases/v3/profile-tide/web-detail.mp4",
+    "mobileVideo": "./releases/v3/profile-tide/mobile-detail.mp4",
     "category": "个人主页",
     "tags": "profile MP4 深海水母 tide 年费候选"
   },
@@ -413,18 +413,18 @@ const publishedV3 = [
     "symbol": "♬",
     "published": true,
     "name": "个人主页动效 · 演出现场【月费会员 · $15.99】",
-    "note": "Headliner · 节拍灯束与舞台火花。MP4 · 网页 195.4 KB / 手机 193.8 KB · 4 秒",
-    "download": "./releases/v3/profile-live/web.mp4",
-    "mobileVideo": "./releases/v3/profile-live/mobile.mp4",
+    "note": "Headliner · 节拍灯束与舞台火花。MP4 · 网页 223.6 KB / 手机 222.3 KB · 4 秒",
+    "download": "./releases/v3/profile-live/web-detail.mp4",
+    "mobileVideo": "./releases/v3/profile-live/mobile-detail.mp4",
     "category": "个人主页",
     "tags": "profile MP4 演出现场 live 月费会员"
   },
   {
     "id": "sipplay-profile-butterfly",
     "name": "个人主页动效 · 蝶恋【月费会员 · $15.99】",
-    "note": "Butterfly Kiss · 自由飞舞 V4 · 手机柔光。MP4 · 网页 193.8 KB / 手机 196.0 KB · 8 秒",
+    "note": "Butterfly Kiss · 自由飞舞 V4 · 手机柔光。MP4 · 网页 246.0 KB / 手机 196.0 KB · 8 秒",
     "file": "./releases/v3/profile-butterfly/index.html",
-    "download": "./releases/v3/profile-butterfly/web.mp4",
+    "download": "./releases/v3/profile-butterfly/web-detail.mp4",
     "symbol": "🦋",
     "tags": "profile MP4 蝶恋 butterfly 月费会员",
     "published": true,
@@ -692,9 +692,9 @@ function toPageMotion(item, webRelease) {
     tags,
     kind: "web-page",
     kindLabel: "Web",
-    file: item.mobileVideo ? item.file + "?v=3" : item.file,
-    download: item.mobileVideo ? item.download + "?v=3" : item.download || item.file,
-    mobileVideo: item.mobileVideo ? item.mobileVideo + "?v=3" : undefined,
+    file: item.mobileVideo ? item.file + "?v=4" : item.file,
+    download: item.mobileVideo ? item.download + "?v=4" : item.download || item.file,
+    mobileVideo: item.mobileVideo ? item.mobileVideo + "?v=4" : undefined,
     fileName: item.mobileVideo ? `${item.id}-web.mp4` : `${item.id}.html`,
     width: scene.width,
     height: scene.height,
@@ -2729,7 +2729,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-video-20261217-r4`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-video-20261217-r5`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }
