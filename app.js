@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-fx-v3jewel-20261216";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-tiers-20261216-r2";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -373,53 +373,91 @@ const v2Entries = [...publishedV2, ...localDrafts];
 const publishedV3 = [
   {
     "id": "sipplay-profile-butterfly",
-    "name": "个人主页动效 · 蝶恋（会员 · React + Motion）",
-    "note": "会员款蝶恋（Web 珠光 V3 1060×156 + 手机原版 390×230）：预览页含完整主页模拟 UI，下载透明层与源码包零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+    "name": "个人主页动效 · 蝶恋【月费会员 · $15.99】",
+    "note": "Butterfly Kiss · 自由飞舞 V4 · 手机柔光。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
     "file": "./releases/v3/profile-butterfly/index.html",
     "download": "./releases/v3/profile-butterfly/sipplay-profile-butterfly-transparent.html",
     "symbol": "🦋",
-    "tags": "个人主页 profile 蝶恋 会员 butterfly react motion 透明 图层 ios android web 兼容",
-    "published": true
+    "tags": "个人主页 装饰 profile 蝶恋 Butterfly Kiss butterfly 月费会员 · $15.99 react motion 透明 ios android web",
+    "published": true,
+    "category": "个人主页"
   },
   {
     "id": "sipplay-profile-meteor",
-    "name": "个人主页动效 · 流星雨（中级 · React + Motion）",
-    "note": "中级款流星雨（Web 原版 1060×156 + 手机增强 V2 390×230）：预览页含完整主页模拟 UI，下载透明层与源码包零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+    "name": "个人主页动效 · 流星雨【小额付费 · $0.99】",
+    "note": "Meteor Shower · 24° 流星 · 间歇波次。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
     "file": "./releases/v3/profile-meteor/index.html",
     "download": "./releases/v3/profile-meteor/sipplay-profile-meteor-transparent.html",
     "symbol": "☄",
-    "tags": "个人主页 profile 流星雨 中级 meteor react motion 透明 图层 ios android web 兼容",
-    "published": true
+    "tags": "个人主页 装饰 profile 流星雨 Meteor Shower meteor 小额付费 · $0.99 react motion 透明 ios android web",
+    "published": true,
+    "category": "个人主页"
   },
   {
     "id": "sipplay-profile-aurora",
-    "name": "个人主页动效 · 极光微澜（尊享 · React + Motion）",
-    "note": "极光微澜（Web 1060×156 自适应 + 手机 390×230）：多层低饱和极光丝幕与冰晶星芒，安全区避让，预览页含完整主页模拟 UI，下载包零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+    "name": "个人主页动效 · 极光微澜【月费会员 · $15.99】",
+    "note": "Aurora Veil · 冰晶星芒与极光丝幕。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
     "file": "./releases/v3/profile-aurora/index.html",
     "download": "./releases/v3/profile-aurora/sipplay-profile-aurora-transparent.html",
     "symbol": "🌌",
-    "tags": "个人主页 profile 极光 aurora 尊享 react motion 透明 图层 ios android web 兼容",
-    "published": true
+    "tags": "个人主页 装饰 profile 极光微澜 Aurora Veil aurora 月费会员 · $15.99 react motion 透明 ios android web",
+    "published": true,
+    "category": "个人主页"
   },
   {
     "id": "sipplay-profile-firefly",
-    "name": "个人主页动效 · 森境流萤（静谧 · React + Motion）",
-    "note": "森境流萤（Web 1060×156 自适应 + 手机 390×230）：暖金与青绿萤火呼吸游走与微雾柔光，预览页含完整主页模拟 UI，下载包零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+    "name": "个人主页动效 · 森境流萤【小额付费 · $0.99】",
+    "note": "Forest Fireflies · 双色萤火 · 呼吸游走。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
     "file": "./releases/v3/profile-firefly/index.html",
     "download": "./releases/v3/profile-firefly/sipplay-profile-firefly-transparent.html",
     "symbol": "✨",
-    "tags": "个人主页 profile 萤火虫 firefly 静谧 react motion 透明 图层 ios android web 兼容",
-    "published": true
+    "tags": "个人主页 装饰 profile 森境流萤 Forest Fireflies firefly 小额付费 · $0.99 react motion 透明 ios android web",
+    "published": true,
+    "category": "个人主页"
   },
   {
     "id": "sipplay-profile-golddust",
-    "name": "个人主页动效 · 碎金星环（黑金 VIP · React + Motion）",
-    "note": "碎金星环（Web 1060×156 自适应 + 手机 390×230）：香槟金倾斜双轨星环与慢速上浮细碎金箔星芒，预览页含完整主页模拟 UI，下载包零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
+    "name": "个人主页动效 · 碎金星环【月费会员 · $15.99】",
+    "note": "Champagne Orbit · 双轨星环与香槟金星芒。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
     "file": "./releases/v3/profile-golddust/index.html",
     "download": "./releases/v3/profile-golddust/sipplay-profile-golddust-transparent.html",
     "symbol": "✦",
-    "tags": "个人主页 profile 黑金 香槟金 golddust vip react motion 透明 图层 ios android web 兼容",
-    "published": true
+    "tags": "个人主页 装饰 profile 碎金星环 Champagne Orbit golddust 月费会员 · $15.99 react motion 透明 ios android web",
+    "published": true,
+    "category": "个人主页"
+  },
+  {
+    "id": "sipplay-profile-rain",
+    "file": "./releases/v3/profile-rain/index.html",
+    "download": "./releases/v3/profile-rain/sipplay-profile-rain-transparent.html",
+    "symbol": "☂",
+    "published": true,
+    "name": "个人主页动效 · 雨夜窗景【小额付费 · $0.99】",
+    "note": "Rain Check · 雨滴沿玻璃滑落，远处灯光轻轻失焦。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+    "tags": "个人主页 装饰 profile 雨夜窗景 Rain Check rain 小额付费 · $0.99 react motion 透明 ios android web",
+    "category": "个人主页"
+  },
+  {
+    "id": "sipplay-profile-loveletter",
+    "file": "./releases/v3/profile-loveletter/index.html",
+    "download": "./releases/v3/profile-loveletter/sipplay-profile-loveletter-transparent.html",
+    "symbol": "♡",
+    "published": true,
+    "name": "个人主页动效 · 心动涂鸦【月费会员 · $15.99】",
+    "note": "Love Notes · 玫粉手绘双心、霓虹笔迹与头像角标。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+    "tags": "个人主页 装饰 profile 心动涂鸦 Love Notes loveletter 月费会员 · $15.99 react motion 透明 ios android web",
+    "category": "个人主页"
+  },
+  {
+    "id": "sipplay-profile-supernova",
+    "file": "./releases/v3/profile-supernova/index.html",
+    "download": "./releases/v3/profile-supernova/sipplay-profile-supernova-transparent.html",
+    "symbol": "✦",
+    "published": true,
+    "name": "个人主页动效 · 超新星【年费会员】",
+    "note": "Supernova · 银紫立体星体、轨道入场与环绕头像星标。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+    "tags": "个人主页 装饰 profile 超新星 Supernova supernova 年费会员 react motion 透明 ios android web",
+    "category": "个人主页"
   },
   {
     "id": "sipplay-snow",
@@ -2609,7 +2647,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-fx-v3jewel-20261216`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-tiers-20261216-r2`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

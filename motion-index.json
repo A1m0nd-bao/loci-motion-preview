@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-11",
+  "version": "2026-12-16",
   "source": "Frozen numbers from /workspace/motion-index-20261201 plus new prefixes for previously unnumbered entries.",
   "rules": [
     "Numbers are frozen. Never renumber. Never reuse a number.",
@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-23",
+    "W3": "W3-26",
     "L1": "L1-20",
     "L2": "L2-61",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 22
+    "W3": 25
   },
   "entries": [
     {
@@ -3297,72 +3297,111 @@
       "preview_url": "",
       "file": "./releases/v3/profile-fx/index.html（已拆分为 W3-18 蝶恋与 W3-19 流星雨，现网 404）",
       "notes": "2026-12-15 拆分为 W3-18（蝶恋）与 W3-19（流星雨）两个独立交付条目，旧合集编号保留不复用。",
-      "related": "W3-18 个人主页动效 · 蝶恋（会员 · React + Motion）；W3-19 个人主页动效 · 流星雨（中级 · React + Motion）",
+      "related": "W3-18 个人主页动效 · 蝶恋【月费会员 · $15.99】；W3-19 个人主页动效 · 流星雨【小额付费 · $0.99】",
       "editable_in_tuner": false
     },
     {
       "number": "W3-18",
       "alias_of": null,
-      "title": "个人主页动效 · 蝶恋（会员 · React + Motion）",
+      "title": "个人主页动效 · 蝶恋【月费会员 · $15.99】",
       "id": "sipplay-profile-butterfly",
       "window": "Web v3",
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-butterfly/index.html",
       "file": "./releases/v3/profile-butterfly/index.html",
-      "notes": "2026-12-15 新增（拆分自 W3-17）。会员款蝶恋（Web 珠光 V3 1060×156 + 手机原版 390×230），预览页为完整主页模拟，下载透明层与 source.zip 零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
-      "related": "W3-17 个人主页动效 · 蝶恋 & 流星雨 (React + Motion)；W3-19 个人主页动效 · 流星雨（中级 · React + Motion）",
+      "notes": "Butterfly Kiss · 自由飞舞 V4 · 手机柔光。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "related": "W3-17 个人主页动效 · 蝶恋 & 流星雨 (React + Motion)；W3-19 个人主页动效 · 流星雨【小额付费 · $0.99】",
       "editable_in_tuner": false
     },
     {
       "number": "W3-19",
       "alias_of": null,
-      "title": "个人主页动效 · 流星雨（中级 · React + Motion）",
+      "title": "个人主页动效 · 流星雨【小额付费 · $0.99】",
       "id": "sipplay-profile-meteor",
       "window": "Web v3",
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-meteor/index.html",
       "file": "./releases/v3/profile-meteor/index.html",
-      "notes": "2026-12-15 新增（拆分自 W3-17）。中级款流星雨（Web 原版 1060×156 + 手机增强 V2 390×230），预览页为完整主页模拟，下载透明层与 source.zip 零模拟 UI，内置 Web / iOS / Android 三端兼容模式。",
-      "related": "W3-17 个人主页动效 · 蝶恋 & 流星雨 (React + Motion)；W3-18 个人主页动效 · 蝶恋（会员 · React + Motion）",
+      "notes": "Meteor Shower · 24° 流星 · 间歇波次。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "related": "W3-17 个人主页动效 · 蝶恋 & 流星雨 (React + Motion)；W3-18 个人主页动效 · 蝶恋【月费会员 · $15.99】",
       "editable_in_tuner": false
     },
     {
       "number": "W3-20",
       "alias_of": null,
-      "title": "个人主页动效 · 极光微澜（尊享 · React + Motion）",
+      "title": "个人主页动效 · 极光微澜【月费会员 · $15.99】",
       "id": "sipplay-profile-aurora",
       "window": "Web v3",
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-aurora/index.html",
       "file": "./releases/v3/profile-aurora/index.html",
-      "notes": "2026-12-16 新增。尊享款极光微澜（Web 1060×156 自适应 + 手机 390×230），多层平滑极光光幕与冰晶星芒，安全区避让，预览页为完整主页模拟，下载透明层与 source.zip 零模拟 UI。",
-      "related": "W3-18 个人主页动效 · 蝶恋（会员 · React + Motion）；W3-19 个人主页动效 · 流星雨（中级 · React + Motion）",
+      "notes": "Aurora Veil · 冰晶星芒与极光丝幕。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "related": "W3-18 个人主页动效 · 蝶恋【月费会员 · $15.99】；W3-19 个人主页动效 · 流星雨【小额付费 · $0.99】",
       "editable_in_tuner": false
     },
     {
       "number": "W3-21",
       "alias_of": null,
-      "title": "个人主页动效 · 森境流萤（静谧 · React + Motion）",
+      "title": "个人主页动效 · 森境流萤【小额付费 · $0.99】",
       "id": "sipplay-profile-firefly",
       "window": "Web v3",
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-firefly/index.html",
       "file": "./releases/v3/profile-firefly/index.html",
-      "notes": "2026-12-16 新增。静谧款森境流萤（Web 1060×156 自适应 + 手机 390×230），暖金与青绿萤火错相呼吸游走，预览页为完整主页模拟，下载透明层与 source.zip 零模拟 UI。",
-      "related": "W3-20 个人主页动效 · 极光微澜（尊享 · React + Motion）；W3-22 个人主页动效 · 碎金星环（黑金 VIP · React + Motion）",
+      "notes": "Forest Fireflies · 双色萤火 · 呼吸游走。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "related": "W3-20 个人主页动效 · 极光微澜【月费会员 · $15.99】；W3-22 个人主页动效 · 碎金星环【月费会员 · $15.99】",
       "editable_in_tuner": false
     },
     {
       "number": "W3-22",
       "alias_of": null,
-      "title": "个人主页动效 · 碎金星环（黑金 VIP · React + Motion）",
+      "title": "个人主页动效 · 碎金星环【月费会员 · $15.99】",
       "id": "sipplay-profile-golddust",
       "window": "Web v3",
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-golddust/index.html",
       "file": "./releases/v3/profile-golddust/index.html",
-      "notes": "2026-12-16 新增。黑金 VIP 碎金星环（Web 1060×156 自适应 + 手机 390×230），香槟金倾斜双轨星环与细碎金箔上升粒子，预览页为完整主页模拟，下载透明层与 source.zip 零模拟 UI。",
-      "related": "W3-20 个人主页动效 · 极光微澜（尊享 · React + Motion）；W3-21 个人主页动效 · 森境流萤（静谧 · React + Motion）",
+      "notes": "Champagne Orbit · 双轨星环与香槟金星芒。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "related": "W3-20 个人主页动效 · 极光微澜【月费会员 · $15.99】；W3-21 个人主页动效 · 森境流萤【小额付费 · $0.99】",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-23",
+      "alias_of": null,
+      "title": "个人主页动效 · 雨夜窗景【小额付费 · $0.99】",
+      "id": "sipplay-profile-rain",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-rain/index.html",
+      "file": "./releases/v3/profile-rain/index.html",
+      "notes": "Rain Check · 雨滴沿玻璃滑落，远处灯光轻轻失焦。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-24",
+      "alias_of": null,
+      "title": "个人主页动效 · 心动涂鸦【月费会员 · $15.99】",
+      "id": "sipplay-profile-loveletter",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-loveletter/index.html",
+      "file": "./releases/v3/profile-loveletter/index.html",
+      "notes": "Love Notes · 玫粉手绘双心、霓虹笔迹与头像角标。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "related": "",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-25",
+      "alias_of": null,
+      "title": "个人主页动效 · 超新星【年费会员】",
+      "id": "sipplay-profile-supernova",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-supernova/index.html",
+      "file": "./releases/v3/profile-supernova/index.html",
+      "notes": "Supernova · 银紫立体星体、轨道入场与环绕头像星标。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "related": "",
       "editable_in_tuner": false
     }
   ]

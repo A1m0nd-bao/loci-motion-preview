@@ -1,11 +1,11 @@
 {
   "version": "v3",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "status": "open",
   "components": [
     {
       "id": "sipplay-profile-butterfly",
-      "name": "个人主页动效 · 蝶恋（会员 · React + Motion）",
+      "name": "个人主页动效 · 蝶恋【月费会员 · $15.99】",
       "preview": "profile-butterfly/index.html",
       "download": "profile-butterfly/sipplay-profile-butterfly-transparent.html",
       "source": "profile-butterfly/sipplay-profile-butterfly-transparent.html",
@@ -22,11 +22,12 @@
       ],
       "size": "Web 1060×156 (自适应宽) / 手机 390×230",
       "duration": 8,
-      "fileSize": 8515318
+      "fileSize": 8515318,
+      "tier": "monthly"
     },
     {
       "id": "sipplay-profile-meteor",
-      "name": "个人主页动效 · 流星雨（中级 · React + Motion）",
+      "name": "个人主页动效 · 流星雨【小额付费 · $0.99】",
       "preview": "profile-meteor/index.html",
       "download": "profile-meteor/sipplay-profile-meteor-transparent.html",
       "source": "profile-meteor/sipplay-profile-meteor-transparent.html",
@@ -43,11 +44,12 @@
       ],
       "size": "Web 1060×156 (自适应宽) / 手机 390×230",
       "duration": 8,
-      "fileSize": 7439542
+      "fileSize": 7439542,
+      "tier": "micro"
     },
     {
       "id": "sipplay-profile-aurora",
-      "name": "个人主页动效 · 极光微澜（尊享 · React + Motion）",
+      "name": "个人主页动效 · 极光微澜【月费会员 · $15.99】",
       "preview": "profile-aurora/index.html",
       "download": "profile-aurora/sipplay-profile-aurora-transparent.html",
       "source": "profile-aurora/sipplay-profile-aurora-transparent.html",
@@ -64,11 +66,12 @@
       ],
       "size": "Web 1060×156 (自适应宽) / 手机 390×230",
       "duration": 8,
-      "fileSize": 20680523
+      "fileSize": 20680523,
+      "tier": "monthly"
     },
     {
       "id": "sipplay-profile-firefly",
-      "name": "个人主页动效 · 森境流萤（静谧 · React + Motion）",
+      "name": "个人主页动效 · 森境流萤【小额付费 · $0.99】",
       "preview": "profile-firefly/index.html",
       "download": "profile-firefly/sipplay-profile-firefly-transparent.html",
       "source": "profile-firefly/sipplay-profile-firefly-transparent.html",
@@ -85,11 +88,12 @@
       ],
       "size": "Web 1060×156 (自适应宽) / 手机 390×230",
       "duration": 8,
-      "fileSize": 16927158
+      "fileSize": 16927158,
+      "tier": "micro"
     },
     {
       "id": "sipplay-profile-golddust",
-      "name": "个人主页动效 · 碎金星环（黑金 VIP · React + Motion）",
+      "name": "个人主页动效 · 碎金星环【月费会员 · $15.99】",
       "preview": "profile-golddust/index.html",
       "download": "profile-golddust/sipplay-profile-golddust-transparent.html",
       "source": "profile-golddust/sipplay-profile-golddust-transparent.html",
@@ -106,7 +110,71 @@
       ],
       "size": "Web 1060×156 (自适应宽) / 手机 390×230",
       "duration": 8,
-      "fileSize": 17201652
+      "fileSize": 17201652,
+      "tier": "monthly"
+    },
+    {
+      "id": "sipplay-profile-rain",
+      "name": "个人主页动效 · 雨夜窗景【小额付费 · $0.99】",
+      "preview": "profile-rain/index.html",
+      "download": "profile-rain/sipplay-profile-rain-transparent.html",
+      "source": "profile-rain/sipplay-profile-rain-transparent.html",
+      "package": "profile-rain/source.zip",
+      "usage": "profile-rain/USAGE.md",
+      "states": [
+        "rain",
+        "web-canvas",
+        "mobile-canvas",
+        "fallback",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "Web 1060×156 (自适应宽) / 手机 390×230",
+      "duration": 8,
+      "tier": "micro",
+      "fileSize": 806033
+    },
+    {
+      "id": "sipplay-profile-loveletter",
+      "name": "个人主页动效 · 心动涂鸦【月费会员 · $15.99】",
+      "preview": "profile-loveletter/index.html",
+      "download": "profile-loveletter/sipplay-profile-loveletter-transparent.html",
+      "source": "profile-loveletter/sipplay-profile-loveletter-transparent.html",
+      "package": "profile-loveletter/source.zip",
+      "usage": "profile-loveletter/USAGE.md",
+      "states": [
+        "loveletter",
+        "web-canvas",
+        "mobile-canvas",
+        "fallback",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "Web 1060×156 (自适应宽) / 手机 390×230",
+      "duration": 8,
+      "tier": "monthly",
+      "fileSize": 814660
+    },
+    {
+      "id": "sipplay-profile-supernova",
+      "name": "个人主页动效 · 超新星【年费会员】",
+      "preview": "profile-supernova/index.html",
+      "download": "profile-supernova/sipplay-profile-supernova-transparent.html",
+      "source": "profile-supernova/sipplay-profile-supernova-transparent.html",
+      "package": "profile-supernova/source.zip",
+      "usage": "profile-supernova/USAGE.md",
+      "states": [
+        "supernova",
+        "web-canvas",
+        "mobile-canvas",
+        "fallback",
+        "paused",
+        "reduced-motion"
+      ],
+      "size": "Web 1060×156 (自适应宽) / 手机 390×230",
+      "duration": 8,
+      "tier": "annual",
+      "fileSize": 877444
     },
     {
       "id": "sipplay-snow",

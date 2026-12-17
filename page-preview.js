@@ -15,6 +15,9 @@ const PHONE_SCENES = new Set([
 ]);
 
 const SCENE_SIZES = {
+  "sipplay-profile-supernova": [1060, 230],
+  "sipplay-profile-loveletter": [1060, 230],
+  "sipplay-profile-rain": [1060, 230],
   "sipplay-christmas-bottom-bar": [375, 106],
   "sipplay-billionaire-button-lite": [380, 220],
   "sipplay-ice-hockey-button-lite": [380, 220],
