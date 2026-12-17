@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-video-20261217-r2";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-video-20261217-r3";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -377,7 +377,7 @@ const publishedV3 = [
     "symbol": "◌",
     "published": true,
     "name": "个人主页动效 · 深海水母【年费候选】",
-    "note": "Midnight Bloom · 水母舒展与深海光束。MP4 · 网页 190.0 KB / 手机 190.5 KB · 4 秒",
+    "note": "Midnight Bloom · 水母舒展与深海光束。MP4 · 网页 193.9 KB / 手机 193.3 KB · 4 秒",
     "download": "./releases/v3/profile-tide/web.mp4",
     "mobileVideo": "./releases/v3/profile-tide/mobile.mp4",
     "category": "个人主页",
@@ -389,7 +389,7 @@ const publishedV3 = [
     "symbol": "◉",
     "published": true,
     "name": "个人主页动效 · 黑洞星轨【年费候选】",
-    "note": "Event Horizon · 引力星轨与金色吸积盘。MP4 · 网页 191.0 KB / 手机 193.2 KB · 8 秒",
+    "note": "Event Horizon · 引力星轨与金色吸积盘。MP4 · 网页 194.7 KB / 手机 194.6 KB · 8 秒",
     "download": "./releases/v3/profile-space/web.mp4",
     "mobileVideo": "./releases/v3/profile-space/mobile.mp4",
     "category": "个人主页",
@@ -401,7 +401,7 @@ const publishedV3 = [
     "symbol": "☂",
     "published": true,
     "name": "个人主页动效 · 霓虹雨窗【月费会员 · $15.99】",
-    "note": "After Hours · 窗外霓虹失焦，雨珠滑落，远处闪电。MP4 · 网页 186.2 KB / 手机 195.8 KB · 8 秒",
+    "note": "After Hours · 窗外霓虹失焦，雨珠滑落，远处闪电。MP4 · 网页 189.9 KB / 手机 197.1 KB · 8 秒",
     "download": "./releases/v3/profile-storm/web.mp4",
     "mobileVideo": "./releases/v3/profile-storm/mobile.mp4",
     "category": "个人主页",
@@ -413,7 +413,7 @@ const publishedV3 = [
     "symbol": "♬",
     "published": true,
     "name": "个人主页动效 · 演出现场【月费会员 · $15.99】",
-    "note": "Headliner · 节拍灯束与舞台火花。MP4 · 网页 188.7 KB / 手机 190.6 KB · 4 秒",
+    "note": "Headliner · 节拍灯束与舞台火花。MP4 · 网页 195.4 KB / 手机 193.8 KB · 4 秒",
     "download": "./releases/v3/profile-live/web.mp4",
     "mobileVideo": "./releases/v3/profile-live/mobile.mp4",
     "category": "个人主页",
@@ -422,7 +422,7 @@ const publishedV3 = [
   {
     "id": "sipplay-profile-butterfly",
     "name": "个人主页动效 · 蝶恋【月费会员 · $15.99】",
-    "note": "Butterfly Kiss · 自由飞舞 V4 · 手机柔光。MP4 · 网页 191.2 KB / 手机 192.8 KB · 8 秒",
+    "note": "Butterfly Kiss · 自由飞舞 V4 · 手机柔光。MP4 · 网页 193.8 KB / 手机 196.0 KB · 8 秒",
     "file": "./releases/v3/profile-butterfly/index.html",
     "download": "./releases/v3/profile-butterfly/web.mp4",
     "symbol": "🦋",
@@ -434,7 +434,7 @@ const publishedV3 = [
   {
     "id": "sipplay-profile-meteor",
     "name": "个人主页动效 · 流星雨【小额付费 · $0.99】",
-    "note": "Meteor Shower · 24° 流星 · 间歇波次。MP4 · 网页 193.6 KB / 手机 199.4 KB · 8 秒",
+    "note": "Meteor Shower · 24° 流星 · 间歇波次。MP4 · 网页 195.1 KB / 手机 193.9 KB · 8 秒",
     "file": "./releases/v3/profile-meteor/index.html",
     "download": "./releases/v3/profile-meteor/web.mp4",
     "symbol": "☄",
@@ -446,7 +446,7 @@ const publishedV3 = [
   {
     "id": "sipplay-profile-aurora",
     "name": "个人主页动效 · 极光微澜【月费会员 · $15.99】",
-    "note": "Aurora Veil · 冰晶星芒与极光丝幕。MP4 · 网页 192.5 KB / 手机 193.8 KB · 8 秒",
+    "note": "Aurora Veil · 冰晶星芒与极光丝幕。MP4 · 网页 193.9 KB / 手机 195.4 KB · 8 秒",
     "file": "./releases/v3/profile-aurora/index.html",
     "download": "./releases/v3/profile-aurora/web.mp4",
     "symbol": "🌌",
@@ -458,7 +458,7 @@ const publishedV3 = [
   {
     "id": "sipplay-profile-firefly",
     "name": "个人主页动效 · 森境流萤【小额付费 · $0.99】",
-    "note": "Forest Fireflies · 双色萤火 · 呼吸游走。MP4 · 网页 191.7 KB / 手机 193.0 KB · 8 秒",
+    "note": "Forest Fireflies · 双色萤火 · 呼吸游走。MP4 · 网页 196.0 KB / 手机 197.2 KB · 8 秒",
     "file": "./releases/v3/profile-firefly/index.html",
     "download": "./releases/v3/profile-firefly/web.mp4",
     "symbol": "✨",
@@ -470,7 +470,7 @@ const publishedV3 = [
   {
     "id": "sipplay-profile-golddust",
     "name": "个人主页动效 · 碎金星环【月费会员 · $15.99】",
-    "note": "Champagne Orbit · 双轨星环与香槟金星芒。MP4 · 网页 192.7 KB / 手机 193.5 KB · 8 秒",
+    "note": "Champagne Orbit · 双轨星环与香槟金星芒。MP4 · 网页 195.5 KB / 手机 197.4 KB · 8 秒",
     "file": "./releases/v3/profile-golddust/index.html",
     "download": "./releases/v3/profile-golddust/web.mp4",
     "symbol": "✦",
@@ -486,7 +486,7 @@ const publishedV3 = [
     "symbol": "☂",
     "published": true,
     "name": "个人主页动效 · 雨夜窗景【小额付费 · $0.99】",
-    "note": "Rain Check · 雨滴沿玻璃滑落，远处灯光轻轻失焦。MP4 · 网页 192.9 KB / 手机 194.4 KB · 8 秒",
+    "note": "Rain Check · 雨滴沿玻璃滑落，远处灯光轻轻失焦。MP4 · 网页 197.6 KB / 手机 198.8 KB · 8 秒",
     "tags": "profile MP4 雨夜窗景 rain 小额付费",
     "category": "个人主页",
     "mobileVideo": "./releases/v3/profile-rain/mobile.mp4"
@@ -498,7 +498,7 @@ const publishedV3 = [
     "symbol": "♡",
     "published": true,
     "name": "个人主页动效 · 心动涂鸦【月费会员 · $15.99】",
-    "note": "Love Notes · 玫粉手绘双心、霓虹笔迹与头像角标。MP4 · 网页 192.7 KB / 手机 198.1 KB · 8 秒",
+    "note": "Love Notes · 玫粉手绘双心、霓虹笔迹与头像角标。MP4 · 网页 199.2 KB / 手机 193.5 KB · 8 秒",
     "tags": "profile MP4 心动涂鸦 loveletter 月费会员",
     "category": "个人主页",
     "mobileVideo": "./releases/v3/profile-loveletter/mobile.mp4"
@@ -510,7 +510,7 @@ const publishedV3 = [
     "symbol": "✦",
     "published": true,
     "name": "个人主页动效 · 超新星【年费会员】",
-    "note": "Supernova · 银紫立体星体、轨道入场与环绕头像星标。MP4 · 网页 189.9 KB / 手机 192.9 KB · 8 秒",
+    "note": "Supernova · 银紫立体星体、轨道入场与环绕头像星标。MP4 · 网页 194.9 KB / 手机 196.8 KB · 8 秒",
     "tags": "profile MP4 超新星 supernova 年费会员",
     "category": "个人主页",
     "mobileVideo": "./releases/v3/profile-supernova/mobile.mp4"
@@ -704,9 +704,9 @@ function toPageMotion(item, webRelease) {
     tags,
     kind: "web-page",
     kindLabel: "Web",
-    file: item.mobileVideo ? item.file + "?v=2" : item.file,
-    download: item.mobileVideo ? item.download + "?v=2" : item.download || item.file,
-    mobileVideo: item.mobileVideo ? item.mobileVideo + "?v=2" : undefined,
+    file: item.mobileVideo ? item.file + "?v=3" : item.file,
+    download: item.mobileVideo ? item.download + "?v=3" : item.download || item.file,
+    mobileVideo: item.mobileVideo ? item.mobileVideo + "?v=3" : undefined,
     fileName: item.mobileVideo ? `${item.id}-web.mp4` : `${item.id}.html`,
     width: scene.width,
     height: scene.height,
@@ -2741,7 +2741,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-video-20261217-r2`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-video-20261217-r3`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

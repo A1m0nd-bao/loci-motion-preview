@@ -18,11 +18,11 @@
       "name": "个人主页动效 · 深海水母【年费候选】",
       "download": "profile-tide/web.mp4",
       "mobileDownload": "profile-tide/mobile.mp4",
-      "fileSize": 190007,
-      "mobileFileSize": 190508,
+      "fileSize": 193897,
+      "mobileFileSize": 193304,
       "usage": "profile-tide/VIDEO.md",
       "duration": 4,
-      "size": "Web 1060×156 / 手机 624×368"
+      "size": "Web 1590×234 / 手机 780×460"
     },
     {
       "id": "sipplay-profile-space",
@@ -39,11 +39,11 @@
       "name": "个人主页动效 · 黑洞星轨【年费候选】",
       "download": "profile-space/web.mp4",
       "mobileDownload": "profile-space/mobile.mp4",
-      "fileSize": 191010,
-      "mobileFileSize": 193177,
+      "fileSize": 194744,
+      "mobileFileSize": 194620,
       "usage": "profile-space/VIDEO.md",
       "duration": 8,
-      "size": "Web 1590×234 / 手机 624×368"
+      "size": "Web 1590×234 / 手机 780×460"
     },
     {
       "id": "sipplay-profile-storm",
@@ -60,11 +60,11 @@
       "name": "个人主页动效 · 霓虹雨窗【月费会员 · $15.99】",
       "download": "profile-storm/web.mp4",
       "mobileDownload": "profile-storm/mobile.mp4",
-      "fileSize": 186175,
-      "mobileFileSize": 195772,
+      "fileSize": 189933,
+      "mobileFileSize": 197094,
       "usage": "profile-storm/VIDEO.md",
       "duration": 8,
-      "size": "Web 1590×234 / 手机 624×368"
+      "size": "Web 1590×234 / 手机 780×460"
     },
     {
       "id": "sipplay-profile-live",
@@ -81,11 +81,11 @@
       "name": "个人主页动效 · 演出现场【月费会员 · $15.99】",
       "download": "profile-live/web.mp4",
       "mobileDownload": "profile-live/mobile.mp4",
-      "fileSize": 188661,
-      "mobileFileSize": 190612,
+      "fileSize": 195390,
+      "mobileFileSize": 193834,
       "usage": "profile-live/VIDEO.md",
       "duration": 4,
-      "size": "Web 1060×156 / 手机 624×368"
+      "size": "Web 1590×234 / 手机 780×460"
     },
     {
       "id": "sipplay-profile-butterfly",
@@ -100,9 +100,9 @@
         "paused",
         "reduced-motion"
       ],
-      "size": "Web 1060×156 / 手机 624×368",
+      "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
-      "fileSize": 191235,
+      "fileSize": 193790,
       "tier": "monthly",
       "original": {
         "preview": "profile-butterfly/original.html",
@@ -122,7 +122,7 @@
         ]
       },
       "mobileDownload": "profile-butterfly/mobile.mp4",
-      "mobileFileSize": 192830
+      "mobileFileSize": 196019
     },
     {
       "id": "sipplay-profile-meteor",
@@ -137,9 +137,9 @@
         "paused",
         "reduced-motion"
       ],
-      "size": "Web 1590×234 / 手机 624×368",
+      "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
-      "fileSize": 193630,
+      "fileSize": 195063,
       "tier": "micro",
       "original": {
         "preview": "profile-meteor/original.html",
@@ -159,7 +159,7 @@
         ]
       },
       "mobileDownload": "profile-meteor/mobile.mp4",
-      "mobileFileSize": 199385
+      "mobileFileSize": 193875
     },
     {
       "id": "sipplay-profile-aurora",
@@ -174,9 +174,9 @@
         "paused",
         "reduced-motion"
       ],
-      "size": "Web 1060×156 / 手机 624×368",
+      "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
-      "fileSize": 192457,
+      "fileSize": 193868,
       "tier": "monthly",
       "original": {
         "preview": "profile-aurora/original.html",
@@ -196,7 +196,7 @@
         ]
       },
       "mobileDownload": "profile-aurora/mobile.mp4",
-      "mobileFileSize": 193757
+      "mobileFileSize": 195398
     },
     {
       "id": "sipplay-profile-firefly",
@@ -211,9 +211,9 @@
         "paused",
         "reduced-motion"
       ],
-      "size": "Web 1590×234 / 手机 624×368",
+      "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
-      "fileSize": 191684,
+      "fileSize": 195963,
       "tier": "micro",
       "original": {
         "preview": "profile-firefly/original.html",
@@ -233,7 +233,7 @@
         ]
       },
       "mobileDownload": "profile-firefly/mobile.mp4",
-      "mobileFileSize": 192965
+      "mobileFileSize": 197165
     },
     {
       "id": "sipplay-profile-golddust",
@@ -248,9 +248,9 @@
         "paused",
         "reduced-motion"
       ],
-      "size": "Web 1590×234 / 手机 624×368",
+      "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
-      "fileSize": 192692,
+      "fileSize": 195520,
       "tier": "monthly",
       "original": {
         "preview": "profile-golddust/original.html",
@@ -270,7 +270,7 @@
         ]
       },
       "mobileDownload": "profile-golddust/mobile.mp4",
-      "mobileFileSize": 193504
+      "mobileFileSize": 197363
     },
     {
       "id": "sipplay-profile-rain",
@@ -285,10 +285,10 @@
         "paused",
         "reduced-motion"
       ],
-      "size": "Web 1060×156 / 手机 624×368",
+      "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
       "tier": "micro",
-      "fileSize": 192893,
+      "fileSize": 197556,
       "original": {
         "preview": "profile-rain/original.html",
         "download": "profile-rain/sipplay-profile-rain-transparent.html",
@@ -306,7 +306,7 @@
         ]
       },
       "mobileDownload": "profile-rain/mobile.mp4",
-      "mobileFileSize": 194429
+      "mobileFileSize": 198825
     },
     {
       "id": "sipplay-profile-loveletter",
@@ -321,10 +321,10 @@
         "paused",
         "reduced-motion"
       ],
-      "size": "Web 1590×234 / 手机 624×368",
+      "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
       "tier": "monthly",
-      "fileSize": 192741,
+      "fileSize": 199200,
       "original": {
         "preview": "profile-loveletter/original.html",
         "download": "profile-loveletter/sipplay-profile-loveletter-transparent.html",
@@ -342,7 +342,7 @@
         ]
       },
       "mobileDownload": "profile-loveletter/mobile.mp4",
-      "mobileFileSize": 198055
+      "mobileFileSize": 193519
     },
     {
       "id": "sipplay-profile-supernova",
@@ -357,10 +357,10 @@
         "paused",
         "reduced-motion"
       ],
-      "size": "Web 1590×234 / 手机 624×368",
+      "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
       "tier": "annual",
-      "fileSize": 189938,
+      "fileSize": 194925,
       "original": {
         "preview": "profile-supernova/original.html",
         "download": "profile-supernova/sipplay-profile-supernova-transparent.html",
@@ -378,7 +378,7 @@
         ]
       },
       "mobileDownload": "profile-supernova/mobile.mp4",
-      "mobileFileSize": 192897
+      "mobileFileSize": 196804
     },
     {
       "id": "sipplay-snow",
