@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-tiers-20261216-r2";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-video-20261217-r1";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -372,92 +372,148 @@ const localDrafts = [];
 const v2Entries = [...publishedV2, ...localDrafts];
 const publishedV3 = [
   {
+    "id": "sipplay-profile-tide",
+    "file": "./releases/v3/profile-tide/index.html",
+    "symbol": "◌",
+    "published": true,
+    "name": "个人主页动效 · 深海水母【年费候选】",
+    "note": "Midnight Bloom · 水母舒展与深海光束。MP4 · 网页 192.3 KB / 手机 192.0 KB · 16 秒",
+    "download": "./releases/v3/profile-tide/web.mp4",
+    "mobileVideo": "./releases/v3/profile-tide/mobile.mp4",
+    "category": "个人主页",
+    "tags": "profile MP4 深海水母 tide 年费候选"
+  },
+  {
+    "id": "sipplay-profile-space",
+    "file": "./releases/v3/profile-space/index.html",
+    "symbol": "◉",
+    "published": true,
+    "name": "个人主页动效 · 黑洞星轨【年费候选】",
+    "note": "Event Horizon · 引力星轨与金色吸积盘。MP4 · 网页 193.3 KB / 手机 192.5 KB · 16 秒",
+    "download": "./releases/v3/profile-space/web.mp4",
+    "mobileVideo": "./releases/v3/profile-space/mobile.mp4",
+    "category": "个人主页",
+    "tags": "profile MP4 黑洞星轨 space 年费候选"
+  },
+  {
+    "id": "sipplay-profile-storm",
+    "file": "./releases/v3/profile-storm/index.html",
+    "symbol": "☂",
+    "published": true,
+    "name": "个人主页动效 · 霓虹雨窗【月费会员 · $15.99】",
+    "note": "After Hours · 窗外霓虹失焦，雨珠滑落，远处闪电。MP4 · 网页 195.5 KB / 手机 190.7 KB · 16 秒",
+    "download": "./releases/v3/profile-storm/web.mp4",
+    "mobileVideo": "./releases/v3/profile-storm/mobile.mp4",
+    "category": "个人主页",
+    "tags": "profile MP4 霓虹雨窗 storm 月费会员"
+  },
+  {
+    "id": "sipplay-profile-live",
+    "file": "./releases/v3/profile-live/index.html",
+    "symbol": "♬",
+    "published": true,
+    "name": "个人主页动效 · 演出现场【月费会员 · $15.99】",
+    "note": "Headliner · 节拍灯束与舞台火花。MP4 · 网页 192.0 KB / 手机 191.6 KB · 16 秒",
+    "download": "./releases/v3/profile-live/web.mp4",
+    "mobileVideo": "./releases/v3/profile-live/mobile.mp4",
+    "category": "个人主页",
+    "tags": "profile MP4 演出现场 live 月费会员"
+  },
+  {
     "id": "sipplay-profile-butterfly",
     "name": "个人主页动效 · 蝶恋【月费会员 · $15.99】",
-    "note": "Butterfly Kiss · 自由飞舞 V4 · 手机柔光。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+    "note": "Butterfly Kiss · 自由飞舞 V4 · 手机柔光。MP4 · 网页 190.8 KB / 手机 193.0 KB · 8 秒",
     "file": "./releases/v3/profile-butterfly/index.html",
-    "download": "./releases/v3/profile-butterfly/sipplay-profile-butterfly-transparent.html",
+    "download": "./releases/v3/profile-butterfly/web.mp4",
     "symbol": "🦋",
-    "tags": "个人主页 装饰 profile 蝶恋 Butterfly Kiss butterfly 月费会员 · $15.99 react motion 透明 ios android web",
+    "tags": "profile MP4 蝶恋 butterfly 月费会员",
     "published": true,
-    "category": "个人主页"
+    "category": "个人主页",
+    "mobileVideo": "./releases/v3/profile-butterfly/mobile.mp4"
   },
   {
     "id": "sipplay-profile-meteor",
     "name": "个人主页动效 · 流星雨【小额付费 · $0.99】",
-    "note": "Meteor Shower · 24° 流星 · 间歇波次。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+    "note": "Meteor Shower · 24° 流星 · 间歇波次。MP4 · 网页 195.6 KB / 手机 194.7 KB · 8 秒",
     "file": "./releases/v3/profile-meteor/index.html",
-    "download": "./releases/v3/profile-meteor/sipplay-profile-meteor-transparent.html",
+    "download": "./releases/v3/profile-meteor/web.mp4",
     "symbol": "☄",
-    "tags": "个人主页 装饰 profile 流星雨 Meteor Shower meteor 小额付费 · $0.99 react motion 透明 ios android web",
+    "tags": "profile MP4 流星雨 meteor 小额付费",
     "published": true,
-    "category": "个人主页"
+    "category": "个人主页",
+    "mobileVideo": "./releases/v3/profile-meteor/mobile.mp4"
   },
   {
     "id": "sipplay-profile-aurora",
     "name": "个人主页动效 · 极光微澜【月费会员 · $15.99】",
-    "note": "Aurora Veil · 冰晶星芒与极光丝幕。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+    "note": "Aurora Veil · 冰晶星芒与极光丝幕。MP4 · 网页 191.7 KB / 手机 195.4 KB · 8 秒",
     "file": "./releases/v3/profile-aurora/index.html",
-    "download": "./releases/v3/profile-aurora/sipplay-profile-aurora-transparent.html",
+    "download": "./releases/v3/profile-aurora/web.mp4",
     "symbol": "🌌",
-    "tags": "个人主页 装饰 profile 极光微澜 Aurora Veil aurora 月费会员 · $15.99 react motion 透明 ios android web",
+    "tags": "profile MP4 极光微澜 aurora 月费会员",
     "published": true,
-    "category": "个人主页"
+    "category": "个人主页",
+    "mobileVideo": "./releases/v3/profile-aurora/mobile.mp4"
   },
   {
     "id": "sipplay-profile-firefly",
     "name": "个人主页动效 · 森境流萤【小额付费 · $0.99】",
-    "note": "Forest Fireflies · 双色萤火 · 呼吸游走。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+    "note": "Forest Fireflies · 双色萤火 · 呼吸游走。MP4 · 网页 193.5 KB / 手机 194.5 KB · 8 秒",
     "file": "./releases/v3/profile-firefly/index.html",
-    "download": "./releases/v3/profile-firefly/sipplay-profile-firefly-transparent.html",
+    "download": "./releases/v3/profile-firefly/web.mp4",
     "symbol": "✨",
-    "tags": "个人主页 装饰 profile 森境流萤 Forest Fireflies firefly 小额付费 · $0.99 react motion 透明 ios android web",
+    "tags": "profile MP4 森境流萤 firefly 小额付费",
     "published": true,
-    "category": "个人主页"
+    "category": "个人主页",
+    "mobileVideo": "./releases/v3/profile-firefly/mobile.mp4"
   },
   {
     "id": "sipplay-profile-golddust",
     "name": "个人主页动效 · 碎金星环【月费会员 · $15.99】",
-    "note": "Champagne Orbit · 双轨星环与香槟金星芒。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+    "note": "Champagne Orbit · 双轨星环与香槟金星芒。MP4 · 网页 192.7 KB / 手机 195.2 KB · 8 秒",
     "file": "./releases/v3/profile-golddust/index.html",
-    "download": "./releases/v3/profile-golddust/sipplay-profile-golddust-transparent.html",
+    "download": "./releases/v3/profile-golddust/web.mp4",
     "symbol": "✦",
-    "tags": "个人主页 装饰 profile 碎金星环 Champagne Orbit golddust 月费会员 · $15.99 react motion 透明 ios android web",
+    "tags": "profile MP4 碎金星环 golddust 月费会员",
     "published": true,
-    "category": "个人主页"
+    "category": "个人主页",
+    "mobileVideo": "./releases/v3/profile-golddust/mobile.mp4"
   },
   {
     "id": "sipplay-profile-rain",
     "file": "./releases/v3/profile-rain/index.html",
-    "download": "./releases/v3/profile-rain/sipplay-profile-rain-transparent.html",
+    "download": "./releases/v3/profile-rain/web.mp4",
     "symbol": "☂",
     "published": true,
     "name": "个人主页动效 · 雨夜窗景【小额付费 · $0.99】",
-    "note": "Rain Check · 雨滴沿玻璃滑落，远处灯光轻轻失焦。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
-    "tags": "个人主页 装饰 profile 雨夜窗景 Rain Check rain 小额付费 · $0.99 react motion 透明 ios android web",
-    "category": "个人主页"
+    "note": "Rain Check · 雨滴沿玻璃滑落，远处灯光轻轻失焦。MP4 · 网页 192.7 KB / 手机 192.4 KB · 8 秒",
+    "tags": "profile MP4 雨夜窗景 rain 小额付费",
+    "category": "个人主页",
+    "mobileVideo": "./releases/v3/profile-rain/mobile.mp4"
   },
   {
     "id": "sipplay-profile-loveletter",
     "file": "./releases/v3/profile-loveletter/index.html",
-    "download": "./releases/v3/profile-loveletter/sipplay-profile-loveletter-transparent.html",
+    "download": "./releases/v3/profile-loveletter/web.mp4",
     "symbol": "♡",
     "published": true,
     "name": "个人主页动效 · 心动涂鸦【月费会员 · $15.99】",
-    "note": "Love Notes · 玫粉手绘双心、霓虹笔迹与头像角标。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
-    "tags": "个人主页 装饰 profile 心动涂鸦 Love Notes loveletter 月费会员 · $15.99 react motion 透明 ios android web",
-    "category": "个人主页"
+    "note": "Love Notes · 玫粉手绘双心、霓虹笔迹与头像角标。MP4 · 网页 196.2 KB / 手机 198.9 KB · 8 秒",
+    "tags": "profile MP4 心动涂鸦 loveletter 月费会员",
+    "category": "个人主页",
+    "mobileVideo": "./releases/v3/profile-loveletter/mobile.mp4"
   },
   {
     "id": "sipplay-profile-supernova",
     "file": "./releases/v3/profile-supernova/index.html",
-    "download": "./releases/v3/profile-supernova/sipplay-profile-supernova-transparent.html",
+    "download": "./releases/v3/profile-supernova/web.mp4",
     "symbol": "✦",
     "published": true,
     "name": "个人主页动效 · 超新星【年费会员】",
-    "note": "Supernova · 银紫立体星体、轨道入场与环绕头像星标。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
-    "tags": "个人主页 装饰 profile 超新星 Supernova supernova 年费会员 react motion 透明 ios android web",
-    "category": "个人主页"
+    "note": "Supernova · 银紫立体星体、轨道入场与环绕头像星标。MP4 · 网页 192.4 KB / 手机 195.2 KB · 8 秒",
+    "tags": "profile MP4 超新星 supernova 年费会员",
+    "category": "个人主页",
+    "mobileVideo": "./releases/v3/profile-supernova/mobile.mp4"
   },
   {
     "id": "sipplay-snow",
@@ -650,7 +706,8 @@ function toPageMotion(item, webRelease) {
     kindLabel: "Web",
     file: item.file,
     download: item.download || item.file,
-    fileName: `${item.id}.html`,
+    mobileVideo: item.mobileVideo,
+    fileName: item.mobileVideo ? `${item.id}-web.mp4` : `${item.id}.html`,
     width: scene.width,
     height: scene.height,
     webRelease,
@@ -1263,7 +1320,7 @@ function render() {
   category.disabled = false;
   const versionCount = webVersionCount();
   document.querySelector("#webReleaseTitle").textContent = selectedWebRelease === "all" ? "全部 Web 动效" : `动效 ${selectedWebRelease}`;
-  document.querySelector("#webReleaseNote").textContent = `${versionCount} 个动效 · 悬停预览，打开详情可体验、复制或下载 HTML`;
+  document.querySelector("#webReleaseNote").textContent = `${versionCount} 个动效 · 悬停预览，打开详情可体验或下载`;
   document.querySelector("#v1Download").hidden = selectedWebRelease !== "v1";
   document.querySelector("#v2Download").hidden = selectedWebRelease !== "v2";
   document.querySelectorAll("[data-web-release]").forEach(button => {
@@ -1446,6 +1503,17 @@ function createCard(motion) {
     if (motion.kind === "web-page") {
       downloadLink.href = motion.download || motion.file;
       downloadLink.download = `${motion.id}.html`;
+      if (motion.mobileVideo) {
+        const phone = downloadLink.cloneNode(false);
+        phone.classList.remove("download-link");
+        phone.href = motion.mobileVideo;
+        phone.download = `${motion.id}-mobile.mp4`;
+        phone.textContent = "手机 MP4";
+        node.querySelector('[data-action="copy"]').replaceWith(phone);
+        downloadLink.download = motion.fileName;
+        downloadLink.textContent = "网页 MP4";
+        node.querySelector('[data-action="detail"]').textContent = "视频详情";
+      }
     } else {
       downloadLink.addEventListener("click", (event) => {
         event.preventDefault();
@@ -1624,6 +1692,18 @@ async function openDetail(motion, family = motion.variants ? motion : null) {
   detailDownload.download = motion.kind === "web-page" ? `${motion.id}.html` : getDownloadName(motion);
   detailHost.dataset.kind = motion.kind === "web-page" ? "web" : motion.kind;
   setupWebDetail(motion, () => detailController);
+  document.querySelector("#detailMobileVideo")?.remove();
+  if (motion.mobileVideo) {
+    detailDownload.download = motion.fileName;
+    detailDownload.textContent = "网页 MP4";
+    const phone = document.createElement("a");
+    phone.id = "detailMobileVideo";
+    phone.href = motion.mobileVideo;
+    phone.download = `${motion.id}-mobile.mp4`;
+    phone.textContent = "手机 MP4";
+    detailDownload.after(phone);
+    document.querySelector("#webCode").textContent = profileVideoMarkup(motion);
+  }
   renderFamilyPanel(family, motion, (variant, group) => openDetail(variant, group));
   renderStateMachinePanel(motion, () => detailController);
   setupDotLottieActions(motion);
@@ -1654,9 +1734,23 @@ async function openDetail(motion, family = motion.variants ? motion : null) {
   if (!isInteractiveKind(motion.kind)) startTimelineLoop();
 }
 
+function profileVideoMarkup(motion) {
+  const link = path => new URL(path, document.baseURI).href;
+  return `<video muted loop playsinline preload="metadata" controls style="display:block;width:100%;height:auto">
+  <source media="(max-width: 620px)" src="${link(motion.mobileVideo)}" type="video/mp4">
+  <source src="${link(motion.download)}" type="video/mp4">
+</video>`;
+}
+
 async function copyPageHtml(button, motion) {
   const label = button.textContent;
   try {
+    if (motion.mobileVideo) {
+      await navigator.clipboard.writeText(profileVideoMarkup(motion));
+      button.textContent = "已复制 HTML";
+      window.setTimeout(() => { if (button.isConnected) button.textContent = label; }, 1600);
+      return;
+    }
     const response = await fetch(motion.download || motion.file);
     if (!response.ok) throw new Error("html");
     await navigator.clipboard.writeText(await response.text());
@@ -2647,7 +2741,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-tiers-20261216-r2`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-video-20261217-r1`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }

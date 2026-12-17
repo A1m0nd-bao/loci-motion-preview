@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-16",
+  "version": "2026-12-17",
   "source": "Frozen numbers from /workspace/motion-index-20261201 plus new prefixes for previously unnumbered entries.",
   "rules": [
     "Numbers are frozen. Never renumber. Never reuse a number.",
@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-26",
+    "W3": "W3-30",
     "L1": "L1-20",
     "L2": "L2-61",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 25
+    "W3": 29
   },
   "entries": [
     {
@@ -3309,7 +3309,7 @@
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-butterfly/index.html",
       "file": "./releases/v3/profile-butterfly/index.html",
-      "notes": "Butterfly Kiss · 自由飞舞 V4 · 手机柔光。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "notes": "Butterfly Kiss · 自由飞舞 V4 · 手机柔光。MP4 · 网页 190.8 KB / 手机 193.0 KB · 8 秒",
       "related": "W3-17 个人主页动效 · 蝶恋 & 流星雨 (React + Motion)；W3-19 个人主页动效 · 流星雨【小额付费 · $0.99】",
       "editable_in_tuner": false
     },
@@ -3322,7 +3322,7 @@
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-meteor/index.html",
       "file": "./releases/v3/profile-meteor/index.html",
-      "notes": "Meteor Shower · 24° 流星 · 间歇波次。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "notes": "Meteor Shower · 24° 流星 · 间歇波次。MP4 · 网页 195.6 KB / 手机 194.7 KB · 8 秒",
       "related": "W3-17 个人主页动效 · 蝶恋 & 流星雨 (React + Motion)；W3-18 个人主页动效 · 蝶恋【月费会员 · $15.99】",
       "editable_in_tuner": false
     },
@@ -3335,7 +3335,7 @@
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-aurora/index.html",
       "file": "./releases/v3/profile-aurora/index.html",
-      "notes": "Aurora Veil · 冰晶星芒与极光丝幕。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "notes": "Aurora Veil · 冰晶星芒与极光丝幕。MP4 · 网页 191.7 KB / 手机 195.4 KB · 8 秒",
       "related": "W3-18 个人主页动效 · 蝶恋【月费会员 · $15.99】；W3-19 个人主页动效 · 流星雨【小额付费 · $0.99】",
       "editable_in_tuner": false
     },
@@ -3348,7 +3348,7 @@
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-firefly/index.html",
       "file": "./releases/v3/profile-firefly/index.html",
-      "notes": "Forest Fireflies · 双色萤火 · 呼吸游走。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "notes": "Forest Fireflies · 双色萤火 · 呼吸游走。MP4 · 网页 193.5 KB / 手机 194.5 KB · 8 秒",
       "related": "W3-20 个人主页动效 · 极光微澜【月费会员 · $15.99】；W3-22 个人主页动效 · 碎金星环【月费会员 · $15.99】",
       "editable_in_tuner": false
     },
@@ -3361,7 +3361,7 @@
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-golddust/index.html",
       "file": "./releases/v3/profile-golddust/index.html",
-      "notes": "Champagne Orbit · 双轨星环与香槟金星芒。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "notes": "Champagne Orbit · 双轨星环与香槟金星芒。MP4 · 网页 192.7 KB / 手机 195.2 KB · 8 秒",
       "related": "W3-20 个人主页动效 · 极光微澜【月费会员 · $15.99】；W3-21 个人主页动效 · 森境流萤【小额付费 · $0.99】",
       "editable_in_tuner": false
     },
@@ -3374,7 +3374,7 @@
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-rain/index.html",
       "file": "./releases/v3/profile-rain/index.html",
-      "notes": "Rain Check · 雨滴沿玻璃滑落，远处灯光轻轻失焦。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "notes": "Rain Check · 雨滴沿玻璃滑落，远处灯光轻轻失焦。MP4 · 网页 192.7 KB / 手机 192.4 KB · 8 秒",
       "related": "",
       "editable_in_tuner": false
     },
@@ -3387,7 +3387,7 @@
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-loveletter/index.html",
       "file": "./releases/v3/profile-loveletter/index.html",
-      "notes": "Love Notes · 玫粉手绘双心、霓虹笔迹与头像角标。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "notes": "Love Notes · 玫粉手绘双心、霓虹笔迹与头像角标。MP4 · 网页 196.2 KB / 手机 198.9 KB · 8 秒",
       "related": "",
       "editable_in_tuner": false
     },
@@ -3400,9 +3400,61 @@
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-supernova/index.html",
       "file": "./releases/v3/profile-supernova/index.html",
-      "notes": "Supernova · 银紫立体星体、轨道入场与环绕头像星标。Web 自适应页头与手机人像预览，含 React + Motion、透明图层和静态降级。",
+      "notes": "Supernova · 银紫立体星体、轨道入场与环绕头像星标。MP4 · 网页 192.4 KB / 手机 195.2 KB · 8 秒",
       "related": "",
       "editable_in_tuner": false
+    },
+    {
+      "number": "W3-26",
+      "alias_of": null,
+      "id": "sipplay-profile-tide",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-tide/index.html",
+      "file": "./releases/v3/profile-tide/index.html",
+      "related": "",
+      "editable_in_tuner": false,
+      "title": "个人主页动效 · 深海水母【年费候选】",
+      "notes": "Midnight Bloom · 水母舒展与深海光束。MP4 · 网页 192.3 KB / 手机 192.0 KB · 16 秒"
+    },
+    {
+      "number": "W3-27",
+      "alias_of": null,
+      "id": "sipplay-profile-space",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-space/index.html",
+      "file": "./releases/v3/profile-space/index.html",
+      "related": "",
+      "editable_in_tuner": false,
+      "title": "个人主页动效 · 黑洞星轨【年费候选】",
+      "notes": "Event Horizon · 引力星轨与金色吸积盘。MP4 · 网页 193.3 KB / 手机 192.5 KB · 16 秒"
+    },
+    {
+      "number": "W3-28",
+      "alias_of": null,
+      "id": "sipplay-profile-storm",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-storm/index.html",
+      "file": "./releases/v3/profile-storm/index.html",
+      "related": "",
+      "editable_in_tuner": false,
+      "title": "个人主页动效 · 霓虹雨窗【月费会员 · $15.99】",
+      "notes": "After Hours · 窗外霓虹失焦，雨珠滑落，远处闪电。MP4 · 网页 195.5 KB / 手机 190.7 KB · 16 秒"
+    },
+    {
+      "number": "W3-29",
+      "alias_of": null,
+      "id": "sipplay-profile-live",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/profile-live/index.html",
+      "file": "./releases/v3/profile-live/index.html",
+      "related": "",
+      "editable_in_tuner": false,
+      "title": "个人主页动效 · 演出现场【月费会员 · $15.99】",
+      "notes": "Headliner · 节拍灯束与舞台火花。MP4 · 网页 192.0 KB / 手机 191.6 KB · 16 秒"
     }
   ]
 }
