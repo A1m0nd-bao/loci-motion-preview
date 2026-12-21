@@ -1,5 +1,5 @@
 /* Sipplay profile background video integration.
-   Source videos are 1590×234 (web) and 780×460 (mobile). */
+   Source videos are 1590×360 (web) and 780×1688 (mobile). */
 .sipplay-profile-video-shell {
   position: relative;
   width: 100%;

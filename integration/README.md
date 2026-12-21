@@ -1,6 +1,6 @@
 # Profile video integration
 
-The background layer must belong to the whole profile page. This keeps it behind the top action row, including the `Invite & Rewards` button and balance pills.
+The background layer must belong to the whole profile page. This keeps it behind the top action row, including the top action row.
 
 ```html
 <link rel="stylesheet" href="profile-video-shell.css">
@@ -11,7 +11,7 @@ The background layer must belong to the whole profile page. This keeps it behind
       <source src="web.mp4" type="video/mp4">
     </video>
   </div>
-  <header class="profile-topbar">…Invite &amp; Rewards…</header>
+  <header class="profile-topbar">…top actions…</header>
   <main class="profile-main">…profile UI…</main>
 </div>
 ```

@@ -15,12 +15,12 @@ const PHONE_SCENES = new Set([
 ]);
 
 const SCENE_SIZES = {
-  "sipplay-profile-live": [1060, 230],
-  "sipplay-profile-storm": [1060, 230],
-  "sipplay-profile-space": [1060, 230],
-  "sipplay-profile-tide": [1060, 230],
-  "sipplay-profile-supernova": [1060, 230],
-  "sipplay-profile-loveletter": [1060, 230],
+  "sipplay-profile-live": [1060, 240],
+  "sipplay-profile-storm": [1060, 240],
+  "sipplay-profile-space": [1060, 240],
+  "sipplay-profile-tide": [1060, 240],
+  "sipplay-profile-supernova": [1060, 240],
+  "sipplay-profile-loveletter": [1060, 240],
   "sipplay-christmas-bottom-bar": [375, 106],
   "sipplay-billionaire-button-lite": [380, 220],
   "sipplay-ice-hockey-button-lite": [380, 220],
@@ -37,11 +37,11 @@ const SCENE_SIZES = {
   "sipplay-red-gold-chest-v3": [420, 510],
   "sipplay-battlepass-pack-textured": [560, 558],
   "sipplay-chest-two-state": [760, 685],
-  "sipplay-profile-butterfly": [1060, 230],
-  "sipplay-profile-meteor": [1060, 230],
-  "sipplay-profile-aurora": [1060, 230],
-  "sipplay-profile-firefly": [1060, 230],
-  "sipplay-profile-golddust": [1060, 230],
+  "sipplay-profile-butterfly": [1060, 240],
+  "sipplay-profile-meteor": [1060, 240],
+  "sipplay-profile-aurora": [1060, 240],
+  "sipplay-profile-firefly": [1060, 240],
+  "sipplay-profile-golddust": [1060, 240],
 };
 
 export function pageSceneSize(id) {

@@ -23,7 +23,7 @@ for (const entry of profiles) {
   const number = catalog.find(m => m.id === entry.id);
   assert.equal(number.title, entry.name);
   assert.equal(record.name, entry.name);
-  assert.equal(pageSceneSize(entry.id).height,230);
+  assert.equal(pageSceneSize(entry.id).height,240);
   assert.ok(read(entry.file).includes(number.number));
   for (const [field, size, link] of [["download","fileSize","download"],["mobileDownload","mobileFileSize","mobileVideo"]]) {
     const uri = "./releases/v3/" + record[field];
