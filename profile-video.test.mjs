@@ -12,11 +12,11 @@ assert.ok(!profiles.some(item => item.id === "sipplay-profile-rain"));
 assert.ok(!release.components.some(item => item.id === "sipplay-profile-rain"));
 assert.ok(profiles.some(item => item.id === "sipplay-profile-storm"));
 const detailLimits = new Map([
-  ["profile-butterfly/web-detail-v6.mp4", 250000],
-  ["profile-tide/web-detail-v6.mp4", 225000],
-  ["profile-tide/mobile-detail.mp4", 225000],
-  ["profile-live/web-detail-v6.mp4", 225000],
-  ["profile-live/mobile-detail.mp4", 225000],
+  ["profile-butterfly/web-detail-v7.mp4", 250000],
+  ["profile-tide/web-detail-v7.mp4", 225000],
+  ["profile-tide/mobile-detail-v7.mp4", 225000],
+  ["profile-live/web-detail-v7.mp4", 225000],
+  ["profile-live/mobile-detail-v7.mp4", 225000],
 ]);
 for (const entry of profiles) {
   const record = release.components.find(m => m.id === entry.id);
@@ -33,7 +33,7 @@ for (const entry of profiles) {
     const limit = detailLimits.get(record[field]) ?? 200000;
     assert.ok(bytes > 0 && bytes <= limit, uri);
     if (limit > 200000) {
-      const original = statSync(new URL(uri.replace("-detail-v6.mp4", ".mp4").replace("-v6.mp4", ".mp4"), import.meta.url)).size;
+      const original = statSync(new URL(uri.replace("-detail-v7.mp4", ".mp4"), import.meta.url)).size;
       assert.ok(original > 0 && original <= 200000);
       detailLimits.delete(record[field]);
     }

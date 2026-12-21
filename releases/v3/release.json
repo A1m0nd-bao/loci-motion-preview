@@ -16,10 +16,10 @@
         "reduced-motion"
       ],
       "name": "个人主页动效 · 深海水母【年费候选】",
-      "download": "profile-tide/web-detail-v6.mp4",
-      "mobileDownload": "profile-tide/mobile-detail.mp4",
-      "fileSize": 170843,
-      "mobileFileSize": 178421,
+      "download": "profile-tide/web-detail-v7.mp4",
+      "mobileDownload": "profile-tide/mobile-detail-v7.mp4",
+      "fileSize": 157275,
+      "mobileFileSize": 184807,
       "usage": "profile-tide/VIDEO.md",
       "duration": 4,
       "size": "Web 1590×234 / 手机 780×460"
@@ -37,10 +37,10 @@
         "reduced-motion"
       ],
       "name": "个人主页动效 · 黑洞星轨【年费候选】",
-      "download": "profile-space/web-v6.mp4",
-      "mobileDownload": "profile-space/mobile.mp4",
-      "fileSize": 148960,
-      "mobileFileSize": 158608,
+      "download": "profile-space/web-v7.mp4",
+      "mobileDownload": "profile-space/mobile-v7.mp4",
+      "fileSize": 137076,
+      "mobileFileSize": 168597,
       "usage": "profile-space/VIDEO.md",
       "duration": 8,
       "size": "Web 1590×234 / 手机 780×460"
@@ -58,10 +58,10 @@
         "reduced-motion"
       ],
       "name": "个人主页动效 · 霓虹雨窗【月费会员 · $15.99】",
-      "download": "profile-storm/web-v6.mp4",
-      "mobileDownload": "profile-storm/mobile.mp4",
-      "fileSize": 93780,
-      "mobileFileSize": 133634,
+      "download": "profile-storm/web-v7.mp4",
+      "mobileDownload": "profile-storm/mobile-v7.mp4",
+      "fileSize": 102419,
+      "mobileFileSize": 115367,
       "usage": "profile-storm/VIDEO.md",
       "duration": 8,
       "size": "Web 1590×234 / 手机 780×460"
@@ -79,10 +79,10 @@
         "reduced-motion"
       ],
       "name": "个人主页动效 · 演出现场【月费会员 · $15.99】",
-      "download": "profile-live/web-detail-v6.mp4",
-      "mobileDownload": "profile-live/mobile-detail.mp4",
-      "fileSize": 140891,
-      "mobileFileSize": 141314,
+      "download": "profile-live/web-detail-v7.mp4",
+      "mobileDownload": "profile-live/mobile-detail-v7.mp4",
+      "fileSize": 152196,
+      "mobileFileSize": 140314,
       "usage": "profile-live/VIDEO.md",
       "duration": 4,
       "size": "Web 1590×234 / 手机 780×460"
@@ -91,7 +91,7 @@
       "id": "sipplay-profile-butterfly",
       "name": "个人主页动效 · 蝶恋【月费会员 · $15.99】",
       "preview": "profile-butterfly/index.html",
-      "download": "profile-butterfly/web-detail-v6.mp4",
+      "download": "profile-butterfly/web-detail-v7.mp4",
       "usage": "profile-butterfly/VIDEO.md",
       "states": [
         "butterfly",
@@ -102,7 +102,7 @@
       ],
       "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
-      "fileSize": 210517,
+      "fileSize": 182841,
       "tier": "monthly",
       "original": {
         "preview": "profile-butterfly/original.html",
@@ -121,14 +121,14 @@
           "reduced-motion"
         ]
       },
-      "mobileDownload": "profile-butterfly/mobile.mp4",
-      "mobileFileSize": 183854
+      "mobileDownload": "profile-butterfly/mobile-v7.mp4",
+      "mobileFileSize": 89002
     },
     {
       "id": "sipplay-profile-meteor",
       "name": "个人主页动效 · 流星雨【小额付费 · $0.99】",
       "preview": "profile-meteor/index.html",
-      "download": "profile-meteor/web-v6.mp4",
+      "download": "profile-meteor/web-v7.mp4",
       "usage": "profile-meteor/VIDEO.md",
       "states": [
         "meteor",
@@ -139,7 +139,7 @@
       ],
       "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
-      "fileSize": 48071,
+      "fileSize": 47710,
       "tier": "micro",
       "original": {
         "preview": "profile-meteor/original.html",
@@ -158,14 +158,14 @@
           "reduced-motion"
         ]
       },
-      "mobileDownload": "profile-meteor/mobile.mp4",
-      "mobileFileSize": 54214
+      "mobileDownload": "profile-meteor/mobile-v7.mp4",
+      "mobileFileSize": 49481
     },
     {
       "id": "sipplay-profile-aurora",
       "name": "个人主页动效 · 极光微澜【月费会员 · $15.99】",
       "preview": "profile-aurora/index.html",
-      "download": "profile-aurora/web-v6.mp4",
+      "download": "profile-aurora/web-v7.mp4",
       "usage": "profile-aurora/VIDEO.md",
       "states": [
         "aurora",
@@ -176,7 +176,7 @@
       ],
       "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
-      "fileSize": 187505,
+      "fileSize": 179496,
       "tier": "monthly",
       "original": {
         "preview": "profile-aurora/original.html",
@@ -195,14 +195,14 @@
           "reduced-motion"
         ]
       },
-      "mobileDownload": "profile-aurora/mobile.mp4",
-      "mobileFileSize": 137132
+      "mobileDownload": "profile-aurora/mobile-v7.mp4",
+      "mobileFileSize": 113588
     },
     {
       "id": "sipplay-profile-firefly",
       "name": "个人主页动效 · 森境流萤【小额付费 · $0.99】",
       "preview": "profile-firefly/index.html",
-      "download": "profile-firefly/web-v6.mp4",
+      "download": "profile-firefly/web-v7.mp4",
       "usage": "profile-firefly/VIDEO.md",
       "states": [
         "firefly",
@@ -213,7 +213,7 @@
       ],
       "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
-      "fileSize": 123202,
+      "fileSize": 119615,
       "tier": "micro",
       "original": {
         "preview": "profile-firefly/original.html",
@@ -232,14 +232,14 @@
           "reduced-motion"
         ]
       },
-      "mobileDownload": "profile-firefly/mobile.mp4",
-      "mobileFileSize": 132499
+      "mobileDownload": "profile-firefly/mobile-v7.mp4",
+      "mobileFileSize": 101864
     },
     {
       "id": "sipplay-profile-golddust",
       "name": "个人主页动效 · 碎金星环【月费会员 · $15.99】",
       "preview": "profile-golddust/index.html",
-      "download": "profile-golddust/web-v6.mp4",
+      "download": "profile-golddust/web-v7.mp4",
       "usage": "profile-golddust/VIDEO.md",
       "states": [
         "golddust",
@@ -250,7 +250,7 @@
       ],
       "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
-      "fileSize": 135034,
+      "fileSize": 136580,
       "tier": "monthly",
       "original": {
         "preview": "profile-golddust/original.html",
@@ -269,14 +269,14 @@
           "reduced-motion"
         ]
       },
-      "mobileDownload": "profile-golddust/mobile.mp4",
-      "mobileFileSize": 129105
+      "mobileDownload": "profile-golddust/mobile-v7.mp4",
+      "mobileFileSize": 105144
     },
     {
       "id": "sipplay-profile-loveletter",
       "name": "个人主页动效 · 心动涂鸦【月费会员 · $15.99】",
       "preview": "profile-loveletter/index.html",
-      "download": "profile-loveletter/web-v6.mp4",
+      "download": "profile-loveletter/web-v7.mp4",
       "usage": "profile-loveletter/VIDEO.md",
       "states": [
         "loveletter",
@@ -288,7 +288,7 @@
       "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
       "tier": "monthly",
-      "fileSize": 69001,
+      "fileSize": 70678,
       "original": {
         "preview": "profile-loveletter/original.html",
         "download": "profile-loveletter/sipplay-profile-loveletter-transparent.html",
@@ -305,14 +305,14 @@
           "reduced-motion"
         ]
       },
-      "mobileDownload": "profile-loveletter/mobile.mp4",
-      "mobileFileSize": 53255
+      "mobileDownload": "profile-loveletter/mobile-v7.mp4",
+      "mobileFileSize": 46821
     },
     {
       "id": "sipplay-profile-supernova",
       "name": "个人主页动效 · 超新星【年费会员】",
       "preview": "profile-supernova/index.html",
-      "download": "profile-supernova/web-v6.mp4",
+      "download": "profile-supernova/web-v7.mp4",
       "usage": "profile-supernova/VIDEO.md",
       "states": [
         "supernova",
@@ -324,7 +324,7 @@
       "size": "Web 1590×234 / 手机 780×460",
       "duration": 8,
       "tier": "annual",
-      "fileSize": 172621,
+      "fileSize": 97381,
       "original": {
         "preview": "profile-supernova/original.html",
         "download": "profile-supernova/sipplay-profile-supernova-transparent.html",
@@ -341,8 +341,8 @@
           "reduced-motion"
         ]
       },
-      "mobileDownload": "profile-supernova/mobile.mp4",
-      "mobileFileSize": 190044
+      "mobileDownload": "profile-supernova/mobile-v7.mp4",
+      "mobileFileSize": 76061
     },
     {
       "id": "sipplay-snow",
