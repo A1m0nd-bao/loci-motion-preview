@@ -7,8 +7,8 @@
 main{width:min(94%,1060px);margin:0 auto;padding:24px 0}header,.tools,footer,.legacy{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 header{justify-content:space-between;margin-bottom:20px}h1{font-weight:620;font-size:clamp(20px,4vw,30px);margin:5px 0 0;letter-spacing:-.04em}small,.meta{font-size:12px;color:#acadb9}
 a,button{color:white;background:#25252d;border:1px solid #ffffff10;border-radius:9px;padding:9px 14px;cursor:pointer;font:inherit;text-decoration:none}a:hover,button:hover{background:#373744}button[aria-pressed=true],a.primary{background:#f3efff;color:#1a1823}
-section{position:relative;border-radius:14px;overflow:hidden;width:100%;aspect-ratio:1060/156;background:#110b12;margin:auto;container-type:inline-size}
-video{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;display:block}
+section{position:relative;isolation:isolate;border-radius:14px;overflow:hidden;width:100%;aspect-ratio:1060/156;background:#110b12;margin:auto;container-type:inline-size}
+video{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:block;object-fit:cover;object-position:50% 0;background:#110b12}
 .overlay{pointer-events:none;font-family:Arial,sans-serif;position:absolute;inset:0}
 .avatar,.rim,.name,.stats,.follow{position:absolute}
 .avatar{width:8.302%;aspect-ratio:1;border-radius:50%;left:3.019%;top:20.513%;border:1px solid #ffffff66}
