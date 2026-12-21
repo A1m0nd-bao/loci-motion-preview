@@ -16,7 +16,7 @@
         "reduced-motion"
       ],
       "name": "个人主页动效 · 深海水母【年费候选】",
-      "download": "profile-tide/web-detail.mp4",
+      "download": "profile-tide/web-detail-v6.mp4",
       "mobileDownload": "profile-tide/mobile-detail.mp4",
       "fileSize": 170843,
       "mobileFileSize": 178421,
@@ -37,7 +37,7 @@
         "reduced-motion"
       ],
       "name": "个人主页动效 · 黑洞星轨【年费候选】",
-      "download": "profile-space/web.mp4",
+      "download": "profile-space/web-v6.mp4",
       "mobileDownload": "profile-space/mobile.mp4",
       "fileSize": 148960,
       "mobileFileSize": 158608,
@@ -58,7 +58,7 @@
         "reduced-motion"
       ],
       "name": "个人主页动效 · 霓虹雨窗【月费会员 · $15.99】",
-      "download": "profile-storm/web.mp4",
+      "download": "profile-storm/web-v6.mp4",
       "mobileDownload": "profile-storm/mobile.mp4",
       "fileSize": 93780,
       "mobileFileSize": 133634,
@@ -79,7 +79,7 @@
         "reduced-motion"
       ],
       "name": "个人主页动效 · 演出现场【月费会员 · $15.99】",
-      "download": "profile-live/web-detail.mp4",
+      "download": "profile-live/web-detail-v6.mp4",
       "mobileDownload": "profile-live/mobile-detail.mp4",
       "fileSize": 140891,
       "mobileFileSize": 141314,
@@ -91,7 +91,7 @@
       "id": "sipplay-profile-butterfly",
       "name": "个人主页动效 · 蝶恋【月费会员 · $15.99】",
       "preview": "profile-butterfly/index.html",
-      "download": "profile-butterfly/web-detail.mp4",
+      "download": "profile-butterfly/web-detail-v6.mp4",
       "usage": "profile-butterfly/VIDEO.md",
       "states": [
         "butterfly",
@@ -128,7 +128,7 @@
       "id": "sipplay-profile-meteor",
       "name": "个人主页动效 · 流星雨【小额付费 · $0.99】",
       "preview": "profile-meteor/index.html",
-      "download": "profile-meteor/web.mp4",
+      "download": "profile-meteor/web-v6.mp4",
       "usage": "profile-meteor/VIDEO.md",
       "states": [
         "meteor",
@@ -165,7 +165,7 @@
       "id": "sipplay-profile-aurora",
       "name": "个人主页动效 · 极光微澜【月费会员 · $15.99】",
       "preview": "profile-aurora/index.html",
-      "download": "profile-aurora/web.mp4",
+      "download": "profile-aurora/web-v6.mp4",
       "usage": "profile-aurora/VIDEO.md",
       "states": [
         "aurora",
@@ -202,7 +202,7 @@
       "id": "sipplay-profile-firefly",
       "name": "个人主页动效 · 森境流萤【小额付费 · $0.99】",
       "preview": "profile-firefly/index.html",
-      "download": "profile-firefly/web.mp4",
+      "download": "profile-firefly/web-v6.mp4",
       "usage": "profile-firefly/VIDEO.md",
       "states": [
         "firefly",
@@ -239,7 +239,7 @@
       "id": "sipplay-profile-golddust",
       "name": "个人主页动效 · 碎金星环【月费会员 · $15.99】",
       "preview": "profile-golddust/index.html",
-      "download": "profile-golddust/web.mp4",
+      "download": "profile-golddust/web-v6.mp4",
       "usage": "profile-golddust/VIDEO.md",
       "states": [
         "golddust",
@@ -276,7 +276,7 @@
       "id": "sipplay-profile-loveletter",
       "name": "个人主页动效 · 心动涂鸦【月费会员 · $15.99】",
       "preview": "profile-loveletter/index.html",
-      "download": "profile-loveletter/web.mp4",
+      "download": "profile-loveletter/web-v6.mp4",
       "usage": "profile-loveletter/VIDEO.md",
       "states": [
         "loveletter",
@@ -312,7 +312,7 @@
       "id": "sipplay-profile-supernova",
       "name": "个人主页动效 · 超新星【年费会员】",
       "preview": "profile-supernova/index.html",
-      "download": "profile-supernova/web.mp4",
+      "download": "profile-supernova/web-v6.mp4",
       "usage": "profile-supernova/VIDEO.md",
       "states": [
         "supernova",

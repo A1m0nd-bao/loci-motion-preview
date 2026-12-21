@@ -34,7 +34,7 @@ footer{border-top:1px solid #ffffff18;padding-top:18px}footer .meta{margin-left:
 <div class="stats"><b>1</b> Like &nbsp; <b>0</b> Following &nbsp; <b>0</b> Followers</div><div class="follow">＋ Follow</div></div></section>
 <div class="caption"><b>Supernova</b><span>MP4 &nbsp; · &nbsp; 194.9 KB &nbsp; · &nbsp; 8 s</span></div>
 <div class="tools"><button id="play">播放</button><button id="restart">重播</button><input aria-label="进度" type="range" min="0" max="8" step=".01" value="0"><output>0.0 / 8 s</output><button id="clean">只看背景</button></div>
-<footer><a class="primary" href="web.mp4?v=5" download="supernova-web.mp4">网页 MP4 · 172.6 KB</a><a class="primary" href="mobile.mp4?v=5" download="supernova-mobile.mp4">手机 MP4 · 190.0 KB</a><div class="meta">1590 × 360 &nbsp; / &nbsp; 780 × 1688 &nbsp; · &nbsp; 24 fps</div></footer>
+<footer><a class="primary" href="web-v6.mp4?v=6" download="supernova-web.mp4">网页 MP4 · 172.6 KB</a><a class="primary" href="mobile.mp4?v=5" download="supernova-mobile.mp4">手机 MP4 · 190.0 KB</a><div class="meta">1590 × 360 &nbsp; / &nbsp; 780 × 1688 &nbsp; · &nbsp; 24 fps</div></footer>
 <div class="legacy"><a href="original.html" target="_blank" rel="noopener">原版预览 ↗</a><a href="sipplay-profile-supernova-transparent.html" download>原版透明叠层 HTML</a><a href="source.zip" download>历史源码包（含原始素材）</a></div>
 </main>
 <script>
@@ -52,7 +52,7 @@ function switchTo(m){
  if(v.hasAttribute('src'))pos=v.currentTime;
  document.body.classList.toggle('mobile',m);
  $('#web').setAttribute('aria-pressed',!m);$('#mobile').setAttribute('aria-pressed',m);
- v.src=m?'mobile.mp4?v=5':'web.mp4?v=5'
+ v.src=m?'mobile.mp4?v=5':'web-v6.mp4?v=6'
 }
 v.addEventListener('loadedmetadata',()=>{v.currentTime=pos;sync()});
 v.addEventListener('play',state);v.addEventListener('pause',state);
