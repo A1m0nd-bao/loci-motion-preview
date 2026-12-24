@@ -20,7 +20,7 @@
     "V": "V-17",
     "G": "G-07",
     "M": "M-08",
-    "P": "P-04"
+    "P": "P-05"
   },
   "counts": {
     "G": 6,
@@ -29,7 +29,7 @@
     "L2": 60,
     "LP": 24,
     "M": 7,
-    "P": 3,
+    "P": 4,
     "R": 37,
     "V": 16,
     "W1": 23,
@@ -865,8 +865,8 @@
       "status": "正式",
       "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/mobile-input-bar/index.html?v=mobile-input-text-default-20261204",
       "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-text-default-20261204；./releases/v3/mobile-input-bar/mobile-input-bar.html?v=mobile-input-text-default-20261204；./releases/v3/mobile-input-bar/USAGE.md?v=mobile-input-text-default-20261204；./releases/v3/mobile-input-bar/source.zip?v=mobile-input-text-default-20261204",
-      "notes": "v3 已上线（批次开放中，尚未生成研发总交付包）；2026-12-04 默认文字版：默认文字输入框：未激活加号 → 点入空内容灰箭头 → 有内容彩色箭头；语音仅主动切换后进入。窄屏不裁切，下载 HTML 可直接打开。 初始不显示 Hold to talk、不主动聚焦；点入才展开，空内容不可发送。发送清空后保持灰箭头，空输入点击外部 / Esc 恢复加号，已有草稿保留。麦克风主动进入语音后才可按住录音 / 上滑取消。原 W2-01、W2-04、W2-05 形变、波形和时长不变。源码包 135697 字节。仅更新 W3-03，保留退役编号及其他组件。",
-      "related": "W2-38 SipPlay 手机输入框（已下线）；V-16 SipPlay 手机输入框（已下线）；W2-01 加号与发送箭头 · 三态切换；W2-04 麦克风与键盘切换；W2-05 语音正在输入",
+      "notes": "v3 已上线（批次开放中，尚未生成研发总交付包）；2026-12-04 默认文字版：默认文字输入框：未激活加号 → 点入空内容灰箭头 → 有内容彩色箭头；语音仅主动切换后进入。窄屏不裁切，下载 HTML 可直接打开。 初始不显示 Hold to talk、不主动聚焦；点入才展开，空内容不可发送。发送清空后保持灰箭头，空输入点击外部 / Esc 恢复加号，已有草稿保留。麦克风主动进入语音后才可按住录音 / 上滑取消。原 W2-01、W2-04、W2-05 形变、波形和时长不变。源码包 135697 字节。仅更新 W3-03，保留退役编号及其他组件。 已附 SwiftUI 原生移植版（见 P-04 / ./releases/v3/mobile-input-bar/swiftui/）。",
+      "related": "W2-38 SipPlay 手机输入框（已下线）；V-16 SipPlay 手机输入框（已下线）；W2-01 加号与发送箭头 · 三态切换；W2-04 麦克风与键盘切换；W2-05 语音正在输入；P-04 SipPlay 手机输入框 · SwiftUI 原生组件包",
       "editable_in_tuner": true
     },
     {
@@ -3455,6 +3455,19 @@
       "editable_in_tuner": false,
       "title": "个人主页动效 · 演出现场【月费会员 · $15.99】",
       "notes": "Headliner · 节拍灯束与舞台火花。MP4 · 网页 223.6 KB / 手机 222.3 KB · 4 秒"
+    },
+    {
+      "number": "P-04",
+      "alias_of": null,
+      "title": "SipPlay 手机输入框 · SwiftUI 原生组件包",
+      "id": "sipplay-mobile-input-bar-swiftui",
+      "window": "实践型动效",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/mobile-input-bar/swiftui/README.md",
+      "file": "./motions/实践型动效/SipPlay手机输入框SwiftUI/SipplayMobileInputBar-SwiftUI-Handoff.zip；./releases/v3/mobile-input-bar/swiftui/SipplayMobileInputBar.swift；./releases/v3/mobile-input-bar/swiftui/MotionComponents.swift；./releases/v3/mobile-input-bar/swiftui/DesignTokens.swift",
+      "notes": "2026-12-24 新增 SwiftUI 原生移植版（iOS 17+，零第三方依赖）：包含 W3-03 手机输入框三态（input/idle/record）、W2-01 +↔↑ 路径变形、W2-04 麦克风↔键盘变形、W2-05 44 根语音波形与上滑取消、W3-13 灵感灯泡，并附 MotionComponents.swift（W1-02、W1-16、W2-02、W2-06、W2-07、W3-12/M-07、M-02、M-03）及所需 PNG 素材。交付包 59533 字节。已在 iOS 26.4 SDK 通过 swiftc -typecheck 零错误校验。",
+      "related": "W3-03 SipPlay 手机输入框；W2-01 加号与发送箭头 · 三态切换；W2-04 麦克风与键盘切换；W2-05 语音正在输入；W3-13 灵感灯泡",
+      "editable_in_tuner": false
     }
   ]
 }

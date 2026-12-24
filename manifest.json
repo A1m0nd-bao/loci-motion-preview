@@ -3681,6 +3681,29 @@
       "frames": 54.0,
       "duration": 0.9,
       "updatedAt": "2026-12-11T04:15:00.000Z"
+    },
+    {
+      "name": "SipplayMobileInputBar SwiftUI Handoff",
+      "fileName": "SipplayMobileInputBar-SwiftUI-Handoff.zip",
+      "file": "./motions/实践型动效/SipPlay手机输入框SwiftUI/SipplayMobileInputBar-SwiftUI-Handoff.zip",
+      "kind": "practice",
+      "kindLabel": "实践型动效",
+      "category": "SipPlay手机输入框SwiftUI",
+      "interactionType": "App内交互原型",
+      "tags": [
+        "SwiftUI",
+        "输入框",
+        "语音",
+        "状态反馈"
+      ],
+      "mimeType": "application/zip",
+      "width": 0,
+      "height": 0,
+      "frameRate": 0,
+      "frames": 0,
+      "duration": 0,
+      "firstSeenAt": "2026-12-24T05:51:51.000Z",
+      "updatedAt": "2026-12-24T05:51:51.000Z"
     }
   ],
   "kindLabels": {
