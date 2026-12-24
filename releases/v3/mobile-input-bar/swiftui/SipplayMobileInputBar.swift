@@ -678,7 +678,7 @@ private struct VoiceWaveEntryIcon: View {
     }
 }
 
-// MARK: - W3-13 Inspiration Bulb Chip (with purple-pink glow & bolt zap)
+// MARK: - W3-13 Inspiration Bulb Chip (exact 48x48 SVG paths, bolt cutout, purple-pink glow)
 
 private struct InspirationBulbChip: View {
     var isOn: Bool
@@ -692,78 +692,196 @@ private struct InspirationBulbChip: View {
         Button(action: action) {
             ZStack {
                 Circle()
-                    .fill(isOn ? Color(red: 29/255, green: 23/255, blue: 33/255).opacity(0.90) : Color.white.opacity(0.03))
+                    .fill(
+                        isOn
+                            ? Color(red: 29/255, green: 23/255, blue: 33/255).opacity(0.90)
+                            : Color.clear
+                    )
+                    .background(
+                        .ultraThinMaterial,
+                        in: Circle()
+                    )
                     .overlay(
                         Circle()
                             .strokeBorder(
-                                isOn ? Color(red: 235/255, green: 130/255, blue: 255/255).opacity(0.45) : Color.white.opacity(0.10),
+                                isOn
+                                    ? Color(red: 235/255, green: 130/255, blue: 255/255).opacity(0.42)
+                                    : Color.white.opacity(0.10),
                                 lineWidth: 1
                             )
                     )
-                    .shadow(color: isOn ? Color(red: 232/255, green: 107/255, blue: 255/255).opacity(0.38) : .clear, radius: 10, y: 3)
+                    .shadow(
+                        color: isOn
+                            ? Color(red: 232/255, green: 107/255, blue: 255/255).opacity(0.34)
+                            : .clear,
+                        radius: 7,
+                        x: 0,
+                        y: 4
+                    )
 
-                // Inner radial pink-purple glow
+                // Inner radial pink-purple glow (matching CSS .inner-glow)
                 Circle()
                     .fill(
                         RadialGradient(
-                            colors: [Color(red: 238/255, green: 120/255, blue: 255/255).opacity(0.42), .clear],
+                            colors: [
+                                Color(red: 238/255, green: 120/255, blue: 255/255).opacity(0.42),
+                                .clear,
+                            ],
                             center: UnitPoint(x: 0.5, y: 0.45),
-                            startRadius: 1,
-                            endRadius: 16
+                            startRadius: 0,
+                            endRadius: 15
                         )
                     )
                     .opacity(isOn ? 1 : 0)
                     .scaleEffect(isOn ? 1.0 : 0.7)
 
-                // Bulb glyph + base bar + lightning bolt
-                VStack(spacing: 1.5) {
-                    ZStack {
-                        Image(systemName: isOn ? "lightbulb.fill" : "lightbulb")
-                            .font(.system(size: 13.5, weight: .medium))
-                            .foregroundStyle(
-                                isOn
-                                    ? AnyShapeStyle(LinearGradient(
-                                        colors: [.white, Color(hex: 0xF7C6FF), Color(hex: 0xE566FF)],
-                                        startPoint: .top,
-                                        endPoint: .bottom
-                                    ))
-                                    : AnyShapeStyle(Color(hex: 0x757575))
-                            )
-                            .scaleEffect(isOn ? 1.06 : 1.0)
-
-                        if isOn {
-                            Image(systemName: "bolt.fill")
-                                .font(.system(size: 6.8, weight: .bold))
-                                .foregroundColor(Color(red: 29/255, green: 23/255, blue: 33/255))
-                                .offset(y: -1.5)
-                                .scaleEffect(boltScale)
-                                .rotationEffect(.degrees(boltAngle))
-                        }
-                    }
-
-                    Capsule()
-                        .fill(isOn ? Color(hex: 0xE566FF) : Color(hex: 0x757575))
-                        .frame(width: isOn ? 6.5 : 5.5, height: 1.5)
-                }
+                // Exact 48x48 SVG bulb rendered at 19x19pt (outline <-> solid gradient w/ true bolt cutout)
+                ExactBulbGlyph(isOn: isOn, boltScale: boltScale, boltAngle: boltAngle)
+                    .frame(width: 19, height: 19)
             }
             .frame(width: 30, height: 30)
         }
         .buttonStyle(PressBounceButtonStyle(pressedScale: 0.90))
+        .animation(.timingCurve(0.22, 1.0, 0.36, 1.0, duration: 0.28), value: isOn)
         .onChange(of: zapTrigger) { _, _ in
             boltScale = 0.72
             boltAngle = -6
-            withAnimation(.timingCurve(0.34, 1.56, 0.64, 1.0, duration: 0.22)) {
-                boltScale = 1.18
-                boltAngle = 4
+            withAnimation(.timingCurve(0.34, 1.56, 0.64, 1.0, duration: 0.20)) {
+                boltScale = 1.16
+                boltAngle = 3
             }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.22) {
-                withAnimation(.timingCurve(0.34, 1.56, 0.64, 1.0, duration: 0.20)) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.20) {
+                withAnimation(.timingCurve(0.34, 1.56, 0.64, 1.0, duration: 0.22)) {
                     boltScale = 1.0
                     boltAngle = 0
                 }
             }
         }
         .accessibilityLabel("Inspiration mode")
+    }
+}
+
+private struct ExactBulbGlyph: View {
+    var isOn: Bool
+    var boltScale: CGFloat
+    var boltAngle: Double
+
+    private let offGray = Color(hex: 0x757575)
+    private let onPink = Color(hex: 0xE566FF)
+
+    var body: some View {
+        Canvas { ctx, size in
+            let sx = size.width / 48.0
+            let sy = size.height / 48.0
+
+            if isOn {
+                // Solid bulb with true transparent lightning-bolt cutout
+                ctx.drawLayer { layer in
+                    let solidPath = Self.solidBulbPath(sx: sx, sy: sy)
+                    let grad = Gradient(stops: [
+                        .init(color: .white, location: 0.0),
+                        .init(color: Color(hex: 0xF7C6FF), location: 0.48),
+                        .init(color: Color(hex: 0xE566FF), location: 1.0),
+                    ])
+                    layer.fill(
+                        solidPath,
+                        with: .linearGradient(
+                            grad,
+                            startPoint: CGPoint(x: 24 * sx, y: 8 * sy),
+                            endPoint: CGPoint(x: 24 * sx, y: 33 * sy)
+                        )
+                    )
+
+                    // Punch out lightning bolt around transform-origin (24, 20)
+                    layer.blendMode = .destinationOut
+                    layer.fill(
+                        Self.boltPath(sx: sx, sy: sy, scale: boltScale, angleDeg: boltAngle),
+                        with: .color(.white)
+                    )
+                }
+
+                // Active base bar (#E566FF, scaleX 1.08 around x=24)
+                let barW: CGFloat = 11.0 * 1.08
+                let barRect = CGRect(
+                    x: (24.0 - barW / 2.0) * sx,
+                    y: 35.8 * sy,
+                    width: barW * sx,
+                    height: 2.8 * sy
+                )
+                ctx.fill(Path(roundedRect: barRect, cornerRadius: 1.4 * sy), with: .color(onPink))
+            } else {
+                // Inactive outline bulb (#757575, stroke-width 2.6, round cap/join)
+                ctx.stroke(
+                    Self.outlineBulbPath(sx: sx, sy: sy),
+                    with: .color(offGray),
+                    style: StrokeStyle(lineWidth: 2.6 * sx, lineCap: .round, lineJoin: .round)
+                )
+
+                // Inactive solid lightning bolt (#757575)
+                ctx.fill(
+                    Self.boltPath(sx: sx, sy: sy, scale: 1.0, angleDeg: 0.0),
+                    with: .color(offGray)
+                )
+
+                // Inactive base bar (#757575)
+                let barRect = CGRect(x: 18.5 * sx, y: 35.8 * sy, width: 11.0 * sx, height: 2.8 * sy)
+                ctx.fill(Path(roundedRect: barRect, cornerRadius: 1.4 * sy), with: .color(offGray))
+            }
+        }
+    }
+
+    private static func outlineBulbPath(sx: CGFloat, sy: CGFloat) -> Path {
+        var p = Path()
+        func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * sx, y: y * sy) }
+        p.move(to: pt(24, 9.5))
+        p.addCurve(to: pt(12.5, 20.55), control1: pt(17.65, 9.5), control2: pt(12.5, 14.45))
+        p.addCurve(to: pt(17.75, 29.8), control1: pt(12.5, 24.45), control2: pt(14.6, 27.85))
+        p.addCurve(to: pt(18.85, 31.52), control1: pt(18.35, 30.18), control2: pt(18.75, 30.82))
+        p.addLine(to: pt(19.05, 32.8))
+        p.addLine(to: pt(28.95, 32.8))
+        p.addLine(to: pt(29.15, 31.52))
+        p.addCurve(to: pt(30.25, 29.8), control1: pt(29.25, 30.82), control2: pt(29.65, 30.18))
+        p.addCurve(to: pt(35.5, 20.55), control1: pt(33.4, 27.85), control2: pt(35.5, 24.45))
+        p.addCurve(to: pt(24, 9.5), control1: pt(35.5, 14.45), control2: pt(30.35, 9.5))
+        p.closeSubpath()
+        return p
+    }
+
+    private static func solidBulbPath(sx: CGFloat, sy: CGFloat) -> Path {
+        var p = Path()
+        func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * sx, y: y * sy) }
+        p.move(to: pt(24, 8.3))
+        p.addCurve(to: pt(11.3, 20.55), control1: pt(17.0, 8.3), control2: pt(11.3, 13.78))
+        p.addCurve(to: pt(17.12, 30.82), control1: pt(11.3, 24.88), control2: pt(13.62, 28.66))
+        p.addCurve(to: pt(17.93, 32.08), control1: pt(17.56, 31.1), control2: pt(17.86, 31.56))
+        p.addLine(to: pt(18.18, 33.8))
+        p.addLine(to: pt(29.82, 33.8))
+        p.addLine(to: pt(30.07, 32.08))
+        p.addCurve(to: pt(30.88, 30.82), control1: pt(30.14, 31.56), control2: pt(30.44, 31.1))
+        p.addCurve(to: pt(36.7, 20.55), control1: pt(34.38, 28.66), control2: pt(36.7, 24.88))
+        p.addCurve(to: pt(24, 8.3), control1: pt(36.7, 13.78), control2: pt(31.0, 8.3))
+        p.closeSubpath()
+        return p
+    }
+
+    private static func boltPath(sx: CGFloat, sy: CGFloat, scale: CGFloat, angleDeg: Double) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: 25.2, y: 14.5))
+        p.addLine(to: CGPoint(x: 19.8, y: 21.4))
+        p.addLine(to: CGPoint(x: 23.6, y: 21.4))
+        p.addLine(to: CGPoint(x: 22.5, y: 26.5))
+        p.addLine(to: CGPoint(x: 28.2, y: 19.6))
+        p.addLine(to: CGPoint(x: 24.3, y: 19.6))
+        p.closeSubpath()
+
+        let rad = CGFloat(angleDeg * .pi / 180.0)
+        var t = CGAffineTransform.identity
+        t = t.scaledBy(x: sx, y: sy)
+        t = t.translatedBy(x: 24, y: 20)
+        t = t.rotated(by: rad)
+        t = t.scaledBy(x: scale, y: scale)
+        t = t.translatedBy(x: -24, y: -20)
+        return p.applying(t)
     }
 }
 
