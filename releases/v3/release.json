@@ -490,7 +490,29 @@
       "size": "343×102",
       "duration": 0.36,
       "fileSize": 135697,
-      "revision": "mobile-input-text-default-20261204"
+      "revision": "mobile-input-text-default-20261204",
+      "swiftui": {
+        "package": "mobile-input-bar/swiftui/SipplayMobileInputBar-SwiftUI-Handoff.zip?v=swiftui-20261224",
+        "readme": "mobile-input-bar/swiftui/README.md?v=swiftui-20261224",
+        "files": [
+          {
+            "name": "SipplayMobileInputBar.swift",
+            "path": "mobile-input-bar/swiftui/SipplayMobileInputBar.swift?v=swiftui-20261224"
+          },
+          {
+            "name": "MotionComponents.swift",
+            "path": "mobile-input-bar/swiftui/MotionComponents.swift?v=swiftui-20261224"
+          },
+          {
+            "name": "DesignTokens.swift",
+            "path": "mobile-input-bar/swiftui/DesignTokens.swift?v=swiftui-20261224"
+          },
+          {
+            "name": "README.md",
+            "path": "mobile-input-bar/swiftui/README.md?v=swiftui-20261224"
+          }
+        ]
+      }
     },
     {
       "id": "sipplay-christmas-snow",

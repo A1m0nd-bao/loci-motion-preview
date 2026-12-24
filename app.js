@@ -2697,6 +2697,72 @@ function renderReleaseUsage(host, markdown) {
   flush(); if (inCode) flushCode();
 }
 
+async function renderReleaseSwiftUI(entry, version, epoch) {
+  const link = document.querySelector('#releaseDetailSwiftUI');
+  const panel = document.querySelector('#releaseDetailSwiftUIPanel');
+  const tabs = document.querySelector('#releaseSwiftUITabs');
+  const code = document.querySelector('#releaseSwiftUICode');
+  const copyBtn = document.querySelector('#releaseSwiftUICopy');
+  if (!link || !panel || !tabs || !code || !copyBtn) return;
+  const spec = entry?.swiftui;
+  if (!spec || !Array.isArray(spec.files) || !spec.files.length) {
+    link.hidden = panel.hidden = true;
+    link.removeAttribute('href');
+    tabs.replaceChildren();
+    code.textContent = '';
+    return;
+  }
+  const pkgUrl = releaseAsset(spec.package, version);
+  if (pkgUrl) { link.href = pkgUrl; link.hidden = false; }
+  else { link.hidden = true; link.removeAttribute('href'); }
+  panel.hidden = false;
+  tabs.replaceChildren();
+  const cache = new Map();
+  let activeText = '';
+  const loadFile = async (file, btn) => {
+    tabs.querySelectorAll('.release-swiftui-tab').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+    code.textContent = '正在加载 SwiftUI 源码…';
+    const url = releaseAsset(file.path, version);
+    if (!url) { code.textContent = '路径无效'; return; }
+    try {
+      if (!cache.has(url)) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('fetch');
+        cache.set(url, await res.text());
+      }
+      if (epoch !== releaseDetailEpoch || !releaseDetailDialog.open) return;
+      activeText = cache.get(url);
+      code.textContent = activeText;
+    } catch {
+      if (epoch === releaseDetailEpoch && releaseDetailDialog.open) code.textContent = '源码加载失败，可点击「下载 SwiftUI 包」获取完整文件。';
+    }
+  };
+  copyBtn.textContent = '复制当前代码';
+  copyBtn.onclick = async () => {
+    if (!activeText) return;
+    try {
+      await navigator.clipboard.writeText(activeText);
+      copyBtn.textContent = '已复制';
+    } catch {
+      copyBtn.textContent = '复制失败';
+    }
+    setTimeout(() => { if (copyBtn.isConnected) copyBtn.textContent = '复制当前代码'; }, 1600);
+  };
+  let firstBtn = null;
+  spec.files.forEach((file, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'release-swiftui-tab';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(idx === 0));
+    btn.textContent = file.name;
+    btn.addEventListener('click', () => loadFile(file, btn));
+    tabs.append(btn);
+    if (idx === 0) firstBtn = btn;
+  });
+  if (firstBtn) loadFile(spec.files[0], firstBtn);
+}
+
 async function openReleaseDetail(item, version = "v2") {
   const epoch = ++releaseDetailEpoch;
   document.querySelector('.release-detail-aside').scrollTop = 0;
@@ -2709,7 +2775,10 @@ async function openReleaseDetail(item, version = "v2") {
   const download = document.querySelector('#releaseDetailDownload');
   download.href = item.download || item.file; download.download = `Sipplay-${version}-${item.id.replace('sipplay-', '')}.html`;
   const source = document.querySelector('#releaseDetailSource'), docs = document.querySelector('#releaseDetailDocs');
+  const swiftLink = document.querySelector('#releaseDetailSwiftUI'), swiftPanel = document.querySelector('#releaseDetailSwiftUIPanel');
   source.hidden = docs.hidden = true; source.removeAttribute('href'); docs.removeAttribute('href');
+  if (swiftLink) { swiftLink.hidden = true; swiftLink.removeAttribute('href'); }
+  if (swiftPanel) swiftPanel.hidden = true;
   const loading = document.createElement('p'); loading.className = 'release-detail-loading'; loading.textContent = '正在载入交互预览…';
   const frame = document.createElement('iframe'); frame.id = 'releaseDetailFrame'; frame.title = `${item.name} · 完整交互预览`;
   frame.addEventListener('load', () => {
@@ -2729,7 +2798,7 @@ async function openReleaseDetail(item, version = "v2") {
   if (releaseComments?.dataset.term !== previousComment) releaseComments.closest(".release-detail-shell")?.scrollTo?.(0, 0);
   try {
     if (!releaseManifestPromises.has(version)) {
-      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=profile-video-20261217-r5`).then(response => {
+      releaseManifestPromises.set(version, fetch(`./releases/${version}/release.json?v=mobile-input-swiftui-20261224`).then(response => {
         if (!response.ok) throw new Error('manifest'); return response.json();
       }).catch(error => { releaseManifestPromises.delete(version); throw error; }));
     }
@@ -2744,6 +2813,7 @@ async function openReleaseDetail(item, version = "v2") {
     }
     const sourceUrl = releaseAsset(entry.package || entry.source, version), docsUrl = releaseAsset(entry.usage, version);
     if (sourceUrl) { source.href = sourceUrl; source.hidden = false; source.textContent = entry.package ? '下载源码包' : '下载组件源码'; }
+    renderReleaseSwiftUI(entry, version, epoch);
     if (!docsUrl) throw new Error('usage');
     docs.href = docsUrl; docs.hidden = false;
     const response = await fetch(docsUrl); if (!response.ok) throw new Error('usage');

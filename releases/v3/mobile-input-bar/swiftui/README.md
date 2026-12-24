@@ -1,4 +1,4 @@
-# SipPlay SwiftUI Motion Handoff (P-04 · 对应 W3-03 等)
+# SipPlay SwiftUI Motion Handoff (W3-03 同窗口交付)
 
 从 Web Motion 原版（`sipplay-mobile-input-bar.html` / `loci-motion-preview`）逐帧移植的 **原生 SwiftUI 实现**（iOS 17+，零第三方依赖，仅依赖 SwiftUI `Canvas` / `Animatable` / `TimelineView` / `DragGesture`）。
 

@@ -2113,6 +2113,15 @@ code {
 @media(max-width:760px){.release-detail-dialog{width:calc(100vw - 16px);height:calc(100dvh - 16px);border-radius:12px}.release-detail-header{padding:16px}.release-detail-header h2{font-size:18px}.release-detail-body{display:block;overflow:auto}.release-detail-stage{height:65dvh;min-height:360px}.release-detail-aside{overflow:visible;border-left:0;border-top:1px solid var(--line);padding:20px}}
 
 .release-detail-usage pre code{padding:0;border:0;background:none;color:inherit;font:inherit;white-space:inherit}
+.release-detail-swiftui{margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.release-swiftui-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.release-swiftui-head h3{margin:0}
+.release-swiftui-copy{padding:6px 10px;border:1px solid var(--line-strong);border-radius:7px;background:var(--panel-2);color:var(--ink);font-size:11px;cursor:pointer;white-space:nowrap}
+.release-swiftui-copy:hover{border-color:rgba(255,255,255,.35)}
+.release-swiftui-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.release-swiftui-tab{padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:11px;cursor:pointer}
+.release-swiftui-tab[aria-selected="true"]{background:var(--panel-2);color:var(--ink);border-color:var(--line-strong)}
+.release-swiftui-code{margin:0;padding:12px;max-height:280px;overflow:auto;background:#0a0c10;border:1px solid var(--line);border-radius:8px;color:#d9d3e1;font-size:11px;line-height:1.6;white-space:pre;tab-size:4}
+.release-swiftui-code code{padding:0;border:0;background:none;color:inherit;font:inherit}
 .release-detail-aside,.release-detail-body{overscroll-behavior:contain}
 
 /* Shared release-card rules. The Web window itself uses the same gallery for v1, v2, and v3. */

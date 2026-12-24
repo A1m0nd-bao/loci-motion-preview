@@ -54,12 +54,12 @@
 
 v2 总交付 ZIP 仍是 2026-11-25 冻结快照。本条目只原地更新独立 v3 目录和单组件包，不复用 v2 的文件路径，也不改 W3-02 或其他 v3 条目。
 
-## SwiftUI 原生交付（P-04）
+## SwiftUI 原生实现（同窗口交付）
 
-已同步提供 **iOS 17+ 原生 SwiftUI** 移植版本（零第三方依赖），位于同级 `./swiftui/` 目录，并打包归档为实践型动效 **P-04**：
+已在本组件详情窗口内置 **SwiftUI 原生实现** 面板（iOS 17+，零第三方依赖），位于同级 `./swiftui/` 目录：
 
-- `swiftui/README.md` — 接入说明与组件清单
 - `swiftui/SipplayMobileInputBar.swift` — W3-03 三态输入框（含 W2-01、W2-04、W2-05、W3-13 灵感灯泡）
 - `swiftui/MotionComponents.swift` — 复用动效组件（W1-02、W1-16、W2-02、W2-06、W2-07、W3-12/M-07、M-02、M-03）
 - `swiftui/DesignTokens.swift` — 颜色 Token 与 `Color(hex:)`
-- 实践型动效下载包：`../../../motions/实践型动效/SipPlay手机输入框SwiftUI/SipplayMobileInputBar-SwiftUI-Handoff.zip`（`59533` 字节）
+- `swiftui/README.md` — 接入说明与组件清单
+- 一键下载包：`swiftui/SipplayMobileInputBar-SwiftUI-Handoff.zip`

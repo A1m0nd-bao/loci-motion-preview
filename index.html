@@ -7,7 +7,7 @@
     <title>SipPlay Motion Library</title>
     <link rel="preload" href="./manifest.json" as="fetch" />
     <link rel="preload" href="./motion-catalog.json" as="fetch" />
-    <link rel="stylesheet" href="./styles.css?v=quiet-fit-20261203" />
+    <link rel="stylesheet" href="./styles.css?v=mobile-input-swiftui-20261224" />
     <link rel="stylesheet" href="./lottie-families.css?v=motion-numbers-quiet-20261201" />
     <link rel="stylesheet" href="./web-components/handoff.css?v=20261029-release-v1" />
     <script type="importmap">{"imports":{"motion":"./motion/vendor/motion.js"}}</script>
@@ -296,9 +296,18 @@
             <nav class="release-detail-actions" aria-label="文件与下载">
               <a id="releaseDetailDownload" download>下载 HTML</a>
               <a id="releaseDetailSource" download hidden>下载源码包</a>
+              <a id="releaseDetailSwiftUI" download hidden>下载 SwiftUI 包</a>
               <a id="releaseDetailOpen" target="_blank" rel="noopener noreferrer">独立打开预览 ↗</a>
               <a id="releaseDetailDocs" target="_blank" rel="noopener noreferrer" hidden>打开说明原文件 ↗</a>
             </nav>
+            <section id="releaseDetailSwiftUIPanel" class="release-detail-docs release-detail-swiftui" aria-label="SwiftUI 原生实现" hidden>
+              <div class="release-swiftui-head">
+                <h3>SwiftUI 原生实现</h3>
+                <button id="releaseSwiftUICopy" class="release-swiftui-copy" type="button">复制当前代码</button>
+              </div>
+              <div id="releaseSwiftUITabs" class="release-swiftui-tabs" role="tablist" aria-label="SwiftUI 文件"></div>
+              <pre class="release-swiftui-code" tabindex="0"><code id="releaseSwiftUICode"></code></pre>
+            </section>
             <section class="release-detail-docs"><h3>接入说明</h3><div id="releaseDetailUsage" class="release-detail-usage"></div></section>
           </aside>
         </div>
@@ -393,7 +402,7 @@
       </div>
     </dialog>
 
-    <script src="./app.js?v=profile-video-20261217-r5" type="module"></script>
+    <script src="./app.js?v=mobile-input-swiftui-20261224" type="module"></script>
     <script src="./scripts/line-waves-static.mjs?v=20260802a" type="module"></script>
   </body>
 </html>
