@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=profile-video-20261217-r5";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=relic-web-20261225";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -110,9 +110,9 @@ const publishedV2 = [
   {
     "id": "sipplay-relic-journey",
     "name": "Relic Journey · 活动页",
-    "note": "活动页最终定稿 · 完整页面与交互预览",
-    "file": "./releases/v2/relic-journey/index.html",
-    "download": "./releases/v2/relic-journey/index.html",
+    "note": "Lv1–40 扩展版 · Lv20 后迷雾散开无缝续接酒红蜡滴路径，全英文界面，支持 Lv21–40 随机/可配置排布。",
+    "file": "./releases/v2/relic-journey/index.html?v=relic-lv40-20261225",
+    "download": "./releases/v2/relic-journey/index.html?v=relic-lv40-20261225",
     "symbol": "✦",
     "tags": "活动页 遗物 Relic Journey",
     "published": true
@@ -372,6 +372,16 @@ const localDrafts = [];
 const v2Entries = [...publishedV2, ...localDrafts];
 const publishedV3 = [
   {
+    "id": "sipplay-relic-journey-web",
+    "name": "Relic Journey · Web 端抽屉 (Lv1–40)",
+    "note": "Web 端 380×900 右侧抽屉适配 · 垂直发光时间轴 + 头像节点，扩展至 40 级，达 Lv20 迷雾散开，支持 Lv21–40 随机与可视化配置。",
+    "file": "./releases/v3/relic-journey-web/index.html",
+    "download": "./releases/v3/relic-journey-web/sipplay-relic-journey-web.html",
+    "symbol": "✦",
+    "tags": "Relic Journey Web 抽屉 40级 迷雾 散雾 活动页 遗物 奖励 timeline mist",
+    "published": true
+  },
+  {
     "id": "sipplay-profile-tide",
     "file": "./releases/v3/profile-tide/index.html",
     "symbol": "◌",
@@ -586,9 +596,9 @@ const publishedV3 = [
   {
     "id": "sipplay-mobile-input-bar",
     "name": "SipPlay 手机输入框",
-    "note": "默认文字输入框：未激活加号 → 点入空内容灰箭头 → 有内容彩色箭头；语音仅主动切换后进入。窄屏不裁切，下载 HTML 可直接打开。",
-    "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-text-default-20261204",
-    "download": "./releases/v3/mobile-input-bar/mobile-input-bar.html?v=mobile-input-text-default-20261204",
+    "note": "新版未输入展开态：左下灵感灯泡（bulb-motion 动效）、右上 5 竖条语音波纹（短按切换语音条 / 长按直接录音）、右下三态（未点加号 → 点入灰箭头 → 打字粉橙发送箭头）。",
+    "file": "./releases/v3/mobile-input-bar/index.html?v=mobile-input-v3-20261225",
+    "download": "./releases/v3/mobile-input-bar/mobile-input-bar.html?v=mobile-input-v3-20261225",
     "symbol": "▭",
     "tags": "SipPlay 手机 输入框 按住说话 录音 波形 加号 发送 键盘 麦克风 不可发送 Hold to talk",
     "published": true

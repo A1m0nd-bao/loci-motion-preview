@@ -12,7 +12,7 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-30",
+    "W3": "W3-31",
     "L1": "L1-20",
     "L2": "L2-61",
     "LP": "LP-25",
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 29
+    "W3": 30
   },
   "entries": [
     {
@@ -3455,6 +3455,19 @@
       "editable_in_tuner": false,
       "title": "个人主页动效 · 演出现场【月费会员 · $15.99】",
       "notes": "Headliner · 节拍灯束与舞台火花。MP4 · 网页 223.6 KB / 手机 222.3 KB · 4 秒"
+    },
+    {
+      "number": "W3-30",
+      "alias_of": null,
+      "title": "Relic Journey · Web 端抽屉 (Lv1–40)",
+      "id": "sipplay-relic-journey-web",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/relic-journey-web/index.html",
+      "file": "./releases/v3/relic-journey-web/index.html",
+      "notes": "2026-12-25 新增。Web 端 380×900 右侧抽屉适配版 Relic Journey：垂直发光时间轴 + 头像进度指示，等级扩展至 Lv40，达到 Lv20 后迷雾平滑散开，支持 Lv21–40 随机重排与可视化 JSON 配置。",
+      "related": "W2-15",
+      "editable_in_tuner": false
     }
   ]
 }

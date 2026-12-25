@@ -4,6 +4,24 @@
   "status": "open",
   "components": [
     {
+      "id": "sipplay-relic-journey-web",
+      "name": "Relic Journey · Web 端抽屉 (Lv1–40)",
+      "preview": "relic-journey-web/index.html",
+      "download": "relic-journey-web/sipplay-relic-journey-web.html",
+      "source": "relic-journey-web/sipplay-relic-journey-web.html",
+      "package": "relic-journey-web/source.zip",
+      "usage": "relic-journey-web/USAGE.md",
+      "states": [
+        "lv0-19-mist",
+        "lv20-dispel",
+        "lv21-40-revealed",
+        "configurable"
+      ],
+      "size": "380×900",
+      "duration": 1.15,
+      "fileSize": 442887
+    },
+    {
       "id": "sipplay-profile-tide",
       "preview": "profile-tide/index.html",
       "tier": "annual-candidate",
@@ -475,10 +493,10 @@
     {
       "id": "sipplay-mobile-input-bar",
       "name": "SipPlay 手机输入框",
-      "preview": "mobile-input-bar/index.html?v=mobile-input-text-default-20261204",
-      "download": "mobile-input-bar/mobile-input-bar.html?v=mobile-input-text-default-20261204",
-      "source": "mobile-input-bar/mobile-input-bar.html?v=mobile-input-text-default-20261204",
-      "package": "mobile-input-bar/source.zip?v=mobile-input-text-default-20261204",
+      "preview": "mobile-input-bar/index.html?v=mobile-input-v3-20261225",
+      "download": "mobile-input-bar/mobile-input-bar.html?v=mobile-input-v3-20261225",
+      "source": "mobile-input-bar/mobile-input-bar.html?v=mobile-input-v3-20261225",
+      "package": "mobile-input-bar/source.zip?v=mobile-input-v3-20261225",
       "usage": "mobile-input-bar/USAGE.md?v=mobile-input-text-default-20261204",
       "states": [
         "browse",
@@ -489,8 +507,8 @@
       ],
       "size": "343×102",
       "duration": 0.36,
-      "fileSize": 135697,
-      "revision": "mobile-input-text-default-20261204",
+      "fileSize": 175227,
+      "revision": "mobile-input-v3-20261225",
       "swiftui": {
         "package": "mobile-input-bar/swiftui/SipplayMobileInputBar-SwiftUI-Handoff.zip?v=swiftui-20261224",
         "readme": "mobile-input-bar/swiftui/README.md?v=swiftui-20261224",
@@ -650,5 +668,5 @@
       "duration": null
     }
   ],
-  "updated": "2026-12-15"
+  "updated": "2026-12-25"
 }
