@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=relic-web-20261225";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=reply-popups-20261228";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -371,6 +371,16 @@ const publishedV2 = [
 const localDrafts = [];
 const v2Entries = [...publishedV2, ...localDrafts];
 const publishedV3 = [
+  {
+    "id": "sipplay-reply-inspiration-popups",
+    "name": "回复灵感 · 弹窗动效 (Motion)",
+    "note": "仅弹窗与触发灯泡（不含聊天框）：点击灯泡单次粉紫发光，3 个回复建议弹窗由下至上错峰 70ms 弹性弹出，附 861×356 精简 Lottie JSON / .lottie。",
+    "file": "./releases/v3/reply-inspiration-popups/index.html",
+    "download": "./releases/v3/reply-inspiration-popups/reply-inspiration-popups.html",
+    "symbol": "💡",
+    "tags": "回复灵感 弹窗 引导 灯泡 Motion reply inspiration popups",
+    "published": true
+  },
   {
     "id": "sipplay-relic-journey-web",
     "name": "Relic Journey · Web 端抽屉 (Lv1–40)",

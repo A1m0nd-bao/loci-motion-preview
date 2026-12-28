@@ -4,6 +4,24 @@
   "status": "open",
   "components": [
     {
+      "id": "sipplay-reply-inspiration-popups",
+      "name": "回复灵感 · 弹窗动效 (Motion)",
+      "preview": "reply-inspiration-popups/index.html",
+      "download": "reply-inspiration-popups/reply-inspiration-popups.html",
+      "source": "reply-inspiration-popups/reply-inspiration-popups.html",
+      "package": "reply-inspiration-popups/source.zip",
+      "usage": "reply-inspiration-popups/USAGE.md",
+      "states": [
+        "closed",
+        "opening",
+        "open",
+        "closing"
+      ],
+      "size": "860×380",
+      "duration": 0.66,
+      "fileSize": 82300
+    },
+    {
       "id": "sipplay-relic-journey-web",
       "name": "Relic Journey · Web 端抽屉 (Lv1–40)",
       "preview": "relic-journey-web/index.html",
@@ -668,5 +686,5 @@
       "duration": null
     }
   ],
-  "updated": "2026-12-25"
+  "updated": "2026-12-28"
 }

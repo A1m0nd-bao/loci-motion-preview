@@ -3681,6 +3681,54 @@
       "frames": 54.0,
       "duration": 0.9,
       "updatedAt": "2026-12-11T04:15:00.000Z"
+    },
+    {
+      "name": "回复灵感 · 弹窗精简版 (JSON)",
+      "fileName": "reply-inspiration-popups.json",
+      "file": "./lotties/回复灵感/reply-inspiration-popups.json",
+      "kind": "lottie",
+      "kindLabel": "Lottie",
+      "category": "回复灵感",
+      "interactionType": "点击弹出",
+      "tags": [
+        "回复灵感",
+        "弹窗",
+        "精简",
+        "JSON",
+        "reply",
+        "popup"
+      ],
+      "mimeType": "application/json",
+      "width": 861,
+      "height": 356,
+      "frameRate": 60.0,
+      "frames": 204.0,
+      "duration": 3.4,
+      "updatedAt": "2026-12-28T03:00:00.000Z"
+    },
+    {
+      "name": "回复灵感 · 弹窗精简版 (.lottie)",
+      "fileName": "reply-inspiration-popups.lottie",
+      "file": "./lotties/回复灵感/reply-inspiration-popups.lottie",
+      "kind": "dotlottie",
+      "kindLabel": "dotLottie",
+      "category": "回复灵感",
+      "interactionType": "点击弹出",
+      "tags": [
+        "回复灵感",
+        "弹窗",
+        "精简",
+        "dotLottie",
+        "reply",
+        "popup"
+      ],
+      "mimeType": "application/octet-stream",
+      "width": 861,
+      "height": 356,
+      "frameRate": 60.0,
+      "frames": 204.0,
+      "duration": 3.4,
+      "updatedAt": "2026-12-28T03:00:00.000Z"
     }
   ],
   "kindLabels": {
