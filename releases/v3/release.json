@@ -4,6 +4,24 @@
   "status": "open",
   "components": [
     {
+      "id": "sipplay-reply-inspiration-popups-mobile",
+      "name": "回复灵感 · 手机端弹窗动效 (Motion)",
+      "preview": "reply-inspiration-popups-mobile/index.html",
+      "download": "reply-inspiration-popups-mobile/reply-inspiration-popups-mobile.html",
+      "source": "reply-inspiration-popups-mobile/reply-inspiration-popups-mobile.html",
+      "package": "reply-inspiration-popups-mobile/source.zip",
+      "usage": "reply-inspiration-popups-mobile/USAGE.md",
+      "states": [
+        "generating",
+        "normal-disabled",
+        "hint-blink",
+        "closed"
+      ],
+      "size": "375×290",
+      "duration": 0.66,
+      "fileSize": 87627
+    },
+    {
       "id": "sipplay-reply-inspiration-popups",
       "name": "回复灵感 · 弹窗动效 (Motion)",
       "preview": "reply-inspiration-popups/index.html",

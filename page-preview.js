@@ -44,6 +44,7 @@ const SCENE_SIZES = {
   "sipplay-profile-golddust": [1060, 240],
   "sipplay-relic-journey-web": [380, 900],
   "sipplay-reply-inspiration-popups": [860, 380],
+  "sipplay-reply-inspiration-popups-mobile": [375, 290],
 };
 
 export function pageSceneSize(id) {

@@ -6,7 +6,7 @@ import { entriesForNumber, motionCatalogReady, motionSearchTokens, setMotionCata
 import { webMotions } from "./web-components/catalog.js?v=20261029-release-v1";
 import { createWebController, copyExample, downloadExample, setupWebDetail, getWebValues, syncWebBackgrounds } from "./web-components/integration.js?v=preview-viewport-20261126";
 import { clearItemComments, mountItemComments } from "./comments/item-comments.js?v=preview-fit-20261126";
-import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=reply-popups-20261228";
+import { fitWebFrame, pagePreviewURL, pageSceneSize } from "./page-preview.js?v=reply-mobile-20261228";
 
 if (import.meta.env?.DEV) document.querySelector("#motionStudioLocal").hidden = false;
 
@@ -371,6 +371,16 @@ const publishedV2 = [
 const localDrafts = [];
 const v2Entries = [...publishedV2, ...localDrafts];
 const publishedV3 = [
+  {
+    "id": "sipplay-reply-inspiration-popups-mobile",
+    "name": "回复灵感 · 手机端弹窗动效 (Motion)",
+    "note": "手机端 341×48 候选卡（含铅笔图标、淡紫剩余次数胶囊、圆形灯泡，不含聊天框）：支持生成弹出（亮→复原）、常态点击（即置灰）、提示闪动三态。",
+    "file": "./releases/v3/reply-inspiration-popups-mobile/index.html",
+    "download": "./releases/v3/reply-inspiration-popups-mobile/reply-inspiration-popups-mobile.html",
+    "symbol": "💡",
+    "tags": "回复灵感 手机端 弹窗 引导 灯泡 Motion mobile reply inspiration popups",
+    "published": true
+  },
   {
     "id": "sipplay-reply-inspiration-popups",
     "name": "回复灵感 · 弹窗动效 (Motion)",

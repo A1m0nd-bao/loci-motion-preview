@@ -12,9 +12,9 @@
   "next_free": {
     "W1": "W1-24",
     "W2": "W2-39",
-    "W3": "W3-32",
+    "W3": "W3-33",
     "L1": "L1-20",
-    "L2": "L2-63",
+    "L2": "L2-65",
     "LP": "LP-25",
     "R": "R-38",
     "V": "V-17",
@@ -26,7 +26,7 @@
     "G": 6,
     "L1": 19,
     "L1 (alias)": 1,
-    "L2": 62,
+    "L2": 64,
     "LP": 24,
     "M": 7,
     "P": 3,
@@ -34,7 +34,7 @@
     "V": 16,
     "W1": 23,
     "W2": 38,
-    "W3": 31
+    "W3": 32
   },
   "entries": [
     {
@@ -3506,6 +3506,45 @@
       "file": "./lotties/回复灵感/reply-inspiration-popups.lottie",
       "notes": "2026-12-28 新增。由 1440×900 裁剪至 861×356 仅弹窗区域的 dotLottie（6.1 KB）。",
       "related": "W3-31",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "W3-32",
+      "alias_of": null,
+      "title": "回复灵感 · 手机端弹窗动效 (Motion)",
+      "id": "sipplay-reply-inspiration-popups-mobile",
+      "window": "Web v3",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/releases/v3/reply-inspiration-popups-mobile/index.html",
+      "file": "./releases/v3/reply-inspiration-popups-mobile/index.html",
+      "notes": "2026-12-28 新增。手机端回复灵感弹窗动效（341×48 候选卡 + 淡紫剩余次数胶囊 + 圆形触发灯泡，不含聊天框），支持生成弹出、常态置灰、提示闪动三态。",
+      "related": "W3-31",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "L2-63",
+      "alias_of": null,
+      "title": "回复灵感 · 手机端弹窗精简版 (JSON)",
+      "id": "lottie-reply-inspiration-popups-mobile-json",
+      "window": "Lottie",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/#lottie",
+      "file": "./lotties/回复灵感/reply-inspiration-popups-mobile.json",
+      "notes": "2026-12-28 新增。由 375×812 裁剪至 357×300 仅手机端弹窗区域的纯矢量 Lottie JSON。",
+      "related": "W3-32",
+      "editable_in_tuner": false
+    },
+    {
+      "number": "L2-64",
+      "alias_of": null,
+      "title": "回复灵感 · 手机端弹窗精简版 (.lottie)",
+      "id": "lottie-reply-inspiration-popups-mobile-dotlottie",
+      "window": "Lottie",
+      "status": "正式",
+      "preview_url": "https://a1m0nd-bao.github.io/loci-motion-preview/#lottie",
+      "file": "./lotties/回复灵感/reply-inspiration-popups-mobile.lottie",
+      "notes": "2026-12-28 新增。由 375×812 裁剪至 357×300 仅手机端弹窗区域的 dotLottie。",
+      "related": "W3-32",
       "editable_in_tuner": false
     }
   ]
