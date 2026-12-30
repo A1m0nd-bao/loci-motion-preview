@@ -311,7 +311,6 @@
     }
 
     function renderWebBg(t) {
-      const w = W;
       const dpr = canvas.width / W;
       const c = target;
       currentCtx = c;
@@ -325,12 +324,14 @@
       c.fillStyle = bg;
       c.fillRect(0, 0, W, H);
 
-      // Map 156px design height into the lower 156px (or full 240px scaled cleanly)
-      const scaleY = H / 156;
+      // Uniform (isotropic) scale so butterflies, stars and glows have ZERO vertical stretching
+      const sUniform = H / 156;
+      const w = W / sUniform;
       c.save();
-      c.scale(1, scaleY);
+      c.scale(sUniform, sUniform);
 
-      if (sides.width !== w * 2) { sides.width = w * 2; sides.height = 312; }
+      const sw = Math.ceil(w * 2);
+      if (sides.width !== sw) { sides.width = sw; sides.height = 312; }
       currentCtx = jewel;
       jewel.setTransform(2, 0, 0, 2, 0, 0);
       jewel.clearRect(0, 0, w, 156);
@@ -424,10 +425,10 @@
       jewel.restore();
 
       currentCtx = c;
-      c.drawImage(sides, 0, 0, w, 156);
+      c.drawImage(sides, 0, 0, sides.width / 2, 156);
 
       // Ambient silk strands & 2 mid-air background butterflies (safe in middle/right)
-      const L = 363, R = w - 164, D = R - L;
+      const L = Math.round(w * 0.34), R = Math.round(w * 0.84), D = R - L;
       const energy = sm((D - 125) / 254);
       const sx = 0.68 + 0.32 * sm((D - 120) / 355);
       const drift = (q, z, offset = 0) => {
