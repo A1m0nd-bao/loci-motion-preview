@@ -523,7 +523,7 @@
         pr.butterfly(b.x, b.y, b.l, b.r, b.f, 0.2, b.pal, v * 2 + 1.45 * (i + 1));
       }
       c.restore();
-      pr.drawButterflyBorder(390, 260, true, v, borderOpacity * 0.75);
+      pr.drawButterflyBorder(390, 294, true, v, borderOpacity * 0.75);
     }
 
     resize();
