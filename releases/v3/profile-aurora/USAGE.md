@@ -1,60 +1,7 @@
-# Sipplay 个人主页动效 · 极光微澜【月费会员 · $15.99】
+# W3-20 · 个人主页动效 · 极光微澜（Aurora Veil · 3 层解耦架构）
 
-> **预览与开发彻底分离**：
-> - 动效站预览页（`index.html`）含完整模拟主页 UI（头像、昵称、作品列表、手机背景切换与三端兼容模式模拟）；
-> - **下载源码包与透明叠层 HTML（`sipplay-profile-aurora-transparent.html`）零模拟页面元素**，研发可直接接入。
+已对齐至 Sipplay 个人主页标准 3 层架构：
 
----
-
-## 1. React + Motion 业务接入
-
-依赖：`react`、`react-dom`、`motion`（兼容 `motion/react`）。
-
-```tsx
-import { AuroraProfileFx } from './src';
-
-export function ProfileHeader({ isMobileLayout = false }: { isMobileLayout?: boolean }) {
-  return (
-    <div style={{ position: 'relative', height: isMobileLayout ? 230 : 156, overflow: 'hidden' }}>
-      {/* 你的真实业务 UI 放在 zIndex: 2 */}
-      <AuroraProfileFx
-        platform="auto"      // 自动探测 web / ios / android
-        layout={isMobileLayout ? 'mobile' : 'web'}
-        compatMode="auto"    // 自动选优：Canvas 2D -> 透明视频 -> 静态 PNG 降级
-        assetsBaseUrl="/fx"
-        knockout={true}      // 可选传 safeZones 自定义避让区，或 false 关闭
-      />
-    </div>
-  );
-}
-```
-
----
-
-## 2. 三端兼容模式矩阵
-
-| 运行端 | 首选渲染模式 | 备选透明视频 | 静态兜底 |
-|---|---|---|---|
-| **Web（桌面/移动浏览器）** | Canvas 2D（`156px` 顶栏自适应宽） | `assets/web/aurora.webm`（VP9 Alpha） | `fallback/web-aurora.png` |
-| **iOS（Native / WKWebView）** | Native `AVPlayerLooper` 播 `assets/mobile/aurora.mov`（HEVC Alpha）；WebView 内走 Canvas 2D | `assets/mobile/aurora.mov` | `fallback/mobile-aurora.png` |
-| **Android（Native / WebView）** | WebView 内走 Canvas 2D（规避部分机型硬解 VP9 丢 Alpha 变黑底）；Native 用 Media3 + `TextureView`（`isOpaque = false`） | `assets/mobile/aurora.webm`（VP9 Alpha） | `fallback/mobile-aurora.png` |
-
----
-
-## 3. 非 React / iframe / WebView 透明叠层
-
-```html
-<iframe
-  src="./sipplay-profile-aurora-transparent.html?platform=web"
-  allowtransparency="true"
-  style="position:absolute;inset:0;width:100%;height:156px;border:0;background:transparent;pointer-events:none"
-></iframe>
-```
-
----
-
-## 4. 三端示例代码
-
-- React 接入示例：`examples/react/ProfileHeaderExample.tsx`
-- iOS 原生 SwiftUI / UIKit：`examples/ios/ProfileFxOverlayView.swift`
-- Android 原生 Kotlin（Media3 TextureView + WebView 兜底）：`examples/android/ProfileFxOverlayView.kt`
+- **Layer 1 · 纯背景层 (`z-index: 1`)**：`bg-layer.html` / `SipplayProfileLayeredFX.mountBackground(cv, { theme: 'aurora' })` — 1:1 等比无拉伸纯氛围背景，不含头像框。
+- **Layer 2 · 业务头像与 UI (`z-index: 2`)**：真实圆形头像、昵称、UID、关注按钮。
+- **Layer 3 · 独立透明头像框 (`z-index: 3`)**：`avatar-frame.html` / `SipplayProfileLayeredFX.mountAvatarFrame(cv, { theme: 'aurora' })` — 绑定在 `.avatar-wrap` 正中（`width: 181.82%; height: 181.82%`），前景流光与装饰永远压在头像边缘前方，支持聊天/评论/资料卡多尺寸复用。

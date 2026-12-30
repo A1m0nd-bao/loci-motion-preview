@@ -1,25 +1,7 @@
-# Sipplay · 心动涂鸦【月费会员 · $15.99】
+# W3-24 · 个人主页动效 · 心动涂鸦（Love Notes · 3 层解耦架构）
 
-Love Notes · 玫粉手绘双心、霓虹笔迹与头像角标。8 秒无声循环，30 fps。权益由业务系统判断，界面使用独立透明层。
+已对齐至 Sipplay 个人主页标准 3 层架构：
 
-## React + Motion
-
-将 src 置于项目内，安装 react、react-dom、motion。将 fallback 复制到静态资源目录 /fx 下。
-
-```tsx
-import { ProfileFxOverlay } from './src';
-export function ProfileDecoration({ mobile = false }) {
-  return <div style={{position:'absolute', inset:0, pointerEvents:'none',
-    height:mobile ? 'auto' : 156, aspectRatio:mobile ? '390 / 230' : undefined, bottom:'auto'}}>
-    <ProfileFxOverlay effect="loveletter" layout={mobile ? 'mobile' : 'web'} assetsBaseUrl="/fx" compatMode="canvas" />
-  </div>;
-}
-```
-
-## 预览与适配
-
-预览用 index.html。生产包内 standalone/sipplay-profile-loveletter-transparent.html 为独立透明层，手机端加 ?platform=mobile。请置于人像和头像上层、昵称及关注按钮下层。头像中心与半径在 Web 为 (76,76,44)，手机为 (48,148,32)，布局变化时通过 safeZones 调整。手机使用 390 × 230 设计比例，Web 使用 1060 × 156 设计基准。预留区域基于布局坐标，不追踪照片人脸。
-
-## 播放资源
-
-网站源码包采用 Canvas 2D 透明层，支持 Web、iOS 和 Android WebView。减少动态效果或无法使用 Canvas 时使用 fallback 目录下对应的 PNG。
+- **Layer 1 · 纯背景层 (`z-index: 1`)**：`bg-layer.html` / `SipplayProfileLayeredFX.mountBackground(cv, { theme: 'loveletter' })` — 1:1 等比无拉伸纯氛围背景，不含头像框。
+- **Layer 2 · 业务头像与 UI (`z-index: 2`)**：真实圆形头像、昵称、UID、关注按钮。
+- **Layer 3 · 独立透明头像框 (`z-index: 3`)**：`avatar-frame.html` / `SipplayProfileLayeredFX.mountAvatarFrame(cv, { theme: 'loveletter' })` — 绑定在 `.avatar-wrap` 正中（`width: 181.82%; height: 181.82%`），前景流光与装饰永远压在头像边缘前方，支持聊天/评论/资料卡多尺寸复用。
