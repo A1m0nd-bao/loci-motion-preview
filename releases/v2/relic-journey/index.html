@@ -2419,7 +2419,7 @@ html>body{padding:0}</style>
 <style>
 #relic-spotlight {display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 0;background-color:transparent;}
 #relic-spotlight .relic-phone {width:min(375px,100%);aspect-ratio:375/812;position:relative;overflow:hidden;background:#1b111b;border-radius:24px;isolation:isolate;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#f8e6c4;container-type:inline-size;}
-#relic-spotlight .relic-scroll {position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;}
+#relic-spotlight .relic-scroll {position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:#0e080f;}
 #relic-spotlight .relic-scroll::-webkit-scrollbar {display:none;}
 #relic-spotlight .relic-scroll-content {position:relative;overflow:hidden;}
 #relic-spotlight .relic-scene {position:relative;width:100%;aspect-ratio:375/2200;}
@@ -2510,12 +2510,13 @@ html>body{padding:0}</style>
   color: #ffe8fa;
 }
 #relic-spotlight .relic-scene {
-  z-index: 2;
+  z-index: 4;
 }
 #relic-spotlight .relic-smoke {
   top: 196cqw;
   height: 245cqw;
-  z-index: 6;
+  z-index: 1;
+  pointer-events: none;
   mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 18%, #000 35%);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 18%, #000 35%);
   transition: opacity 1.15s cubic-bezier(.22,1,.36,1), transform 1.25s cubic-bezier(.22,1,.36,1);
@@ -2728,9 +2729,16 @@ html>body{padding:0}</style>
   color: #ffdfef;
   text-shadow: 0 1px 6px #000;
 }
-/* Pre-Lv20 scroll limit so user rests right inside the mist wall below Lv20 */
+/* Pre-Lv20 elastic resistance zone: shows Lv1–20 + full mist wall & hint; pulling deeper meets progressive resistance and springs back */
+#relic-spotlight .relic-scroll-content {
+  will-change: transform;
+  transform: translate3d(0, calc(var(--mist-pull, 0px) * -1), 0);
+}
+#relic-spotlight .relic-scroll-content.is-rebounding {
+  transition: transform 0.58s cubic-bezier(.18, .88, .32, 1.04);
+}
 #relic-spotlight .relic-phone:not(.is-mist-cleared) .relic-scroll-content {
-  max-height: 368cqw;
+  max-height: 378cqw;
   overflow: hidden;
 }
 #relic-spotlight .relic-phone.is-mist-cleared .relic-scroll-content {
@@ -2855,11 +2863,14 @@ html>body{padding:0}</style>
   position: absolute;
   left: 0;
   right: 0;
-  top: 24cqw;
+  top: 28cqw;
+  z-index: 4;
   text-align: center;
   padding: 0 24px;
   pointer-events: none;
-  transition: transform 0.9s cubic-bezier(.22,1,.36,1), opacity 0.8s ease, filter 0.85s ease;
+  transform: translate3d(0, calc(var(--mist-pull-ratio, 0) * -10px), 0) scale(calc(1 + var(--mist-pull-ratio, 0) * 0.05));
+  filter: brightness(calc(1 + var(--mist-pull-ratio, 0) * 0.35));
+  transition: transform 0.45s cubic-bezier(.22,1,.36,1), opacity 0.8s ease, filter 0.45s ease;
 }
 #relic-spotlight .relic-scene:not(.is-fogged) .ext-fog-hint {
   transform: translateY(-28px) scale(1.06);
@@ -2961,6 +2972,7 @@ html.compact .relic-phone { width:375px; border-radius:0; }
 (() => {
  const SCENE_H = 2200;
  const STEPS = 2000;
+ let _releaseMistPull = null;
  const root = document.getElementById('relic-spotlight');
  const phone = root.querySelector('.relic-phone');
  const scene = root.querySelector('#relic-scene');
@@ -3297,6 +3309,7 @@ html.compact .relic-phone { width:375px; border-radius:0; }
    const fogCleared = currentLevel >= window.RELIC_JOURNEY_CONFIG.fogClearLevel;
    scene.classList.toggle('is-fogged', !fogCleared);
    phone.classList.toggle('is-mist-cleared', fogCleared);
+   if (fogCleared && typeof _releaseMistPull === 'function') _releaseMistPull();
 
    const latestUnlocked = allItems.reduce((last, item, i) => item.level <= currentLevel ? i : last, -1);
    const focus = selected >= 0 ? selected : latestUnlocked;
@@ -3577,6 +3590,76 @@ html.compact .relic-phone { width:375px; border-radius:0; }
      if (!cfgPanel.hidden) renderConfigRows();
    },
  };
+
+
+ // Progressive rubber-band resistance when pulling down into the locked Lv21–40 mist
+ const scrollContent = root.querySelector('.relic-scroll-content');
+ const MAX_PULL = 140;
+ let rawPull = 0, pullPx = 0, wheelResetTimer = 0, touchStartY = null, isTouching = false;
+ function applyMistPull(nextRaw, animateRebound = false) {
+   rawPull = Math.max(0, nextRaw);
+   // Asymptotic exponential resistance: easy at first, exponentially heavier the deeper you pull
+   pullPx = rawPull <= 0 ? 0 : MAX_PULL * (1 - Math.exp(-rawPull / 220));
+   const ratio = Math.min(1, pullPx / MAX_PULL);
+   scrollContent.classList.toggle('is-rebounding', animateRebound);
+   scrollContent.style.setProperty('--mist-pull', pullPx.toFixed(2) + 'px');
+   scene.style.setProperty('--mist-pull-ratio', ratio.toFixed(3));
+ }
+ function releaseMistPull() {
+   if (rawPull <= 0 && pullPx <= 0) return;
+   applyMistPull(0, true);
+ }
+ function isAtLockedBottom() {
+   if (currentLevel >= window.RELIC_JOURNEY_CONFIG.fogClearLevel) return false;
+   const maxScroll = Math.max(0, scroll.scrollHeight - scroll.clientHeight);
+   return scroll.scrollTop >= maxScroll - 2;
+ }
+ scroll.addEventListener('wheel', (e) => {
+   if (currentLevel >= window.RELIC_JOURNEY_CONFIG.fogClearLevel) {
+     if (pullPx > 0) releaseMistPull();
+     return;
+   }
+   if (e.deltaY > 0 && isAtLockedBottom()) {
+     e.preventDefault();
+     clearTimeout(wheelResetTimer);
+     applyMistPull(rawPull + e.deltaY * 0.72, false);
+     wheelResetTimer = setTimeout(releaseMistPull, 180);
+   } else if (e.deltaY < 0 && rawPull > 0) {
+     e.preventDefault();
+     clearTimeout(wheelResetTimer);
+     applyMistPull(rawPull + e.deltaY * 0.9, false);
+     if (rawPull > 0) wheelResetTimer = setTimeout(releaseMistPull, 180);
+   }
+ }, { passive: false });
+ scroll.addEventListener('touchstart', (e) => {
+   if (e.touches.length !== 1) return;
+   isTouching = true;
+   touchStartY = e.touches[0].clientY;
+   scrollContent.classList.remove('is-rebounding');
+ }, { passive: true });
+ scroll.addEventListener('touchmove', (e) => {
+   if (!isTouching || touchStartY === null || e.touches.length !== 1) return;
+   if (currentLevel >= window.RELIC_JOURNEY_CONFIG.fogClearLevel) return;
+   const y = e.touches[0].clientY;
+   const dy = touchStartY - y; // > 0 when dragging finger upward (scrolling down)
+   touchStartY = y;
+   if (dy > 0 && isAtLockedBottom()) {
+     e.preventDefault();
+     applyMistPull(rawPull + dy * 1.15, false);
+   } else if (dy < 0 && rawPull > 0) {
+     e.preventDefault();
+     applyMistPull(rawPull + dy * 1.35, false);
+   }
+ }, { passive: false });
+ const endTouchPull = () => {
+   if (!isTouching) return;
+   isTouching = false;
+   touchStartY = null;
+   releaseMistPull();
+ };
+ scroll.addEventListener('touchend', endTouchPull, { passive: true });
+ scroll.addEventListener('touchcancel', endTouchPull, { passive: true });
+ _releaseMistPull = releaseMistPull;
 
  if (globalThis.Tweak) {
    const tweak = new Tweak({ container: phone, onChange: () => render(false) });
