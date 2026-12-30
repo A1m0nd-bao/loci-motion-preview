@@ -2415,14 +2415,6 @@
         c.beginPath(); c.moveTo(mx, my); c.lineTo(mx + 22, my - 14); c.stroke();
         glimmer(mx, my, 3.2 * sa, "#87ddff");
       } else if (effect === "loveletter") {
-        drawOrbitAtCenter(
-          [
-            { r: 46, w: 1.35, alpha: 0.86, rot: 0, spin: 0.15, colors: ["#ff6ea8", "#ffe0ee", "#ff4d93aa", "#ffaad3"] },
-            { r: 50, w: 0.75, alpha: 0.52, rot: 0.2, spin: -0.2, dash: [2.5, 4.5], colors: ["#ffaad3", "#ff4d9388"] },
-          ],
-          2,
-          "#ffe0ee",
-        );
         const hx = 80 + 44 * 0.78, hy = 80 - 44 * 0.83;
         c.save();
         c.globalCompositeOperation = "source-over";
@@ -2551,8 +2543,8 @@
         const W = 1060, H = 240;
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
-        // Logical width 689 @ 156px height => exact 1060/240 ratio -> ZERO stretching!
-        const logicW = Math.round(1060 * 156 / 240);
+        // Full 1060px logical width @ 156px height (1:1 isotropic, vertically centered in 240px)
+        const logicW = 1060;
         player = mount(off, {
           platform: "web",
           effect: theme,
@@ -2583,7 +2575,8 @@
         if (mode === "mobile") {
           target.drawImage(off, 0, 0, 390, 230);
         } else {
-          target.drawImage(off, 0, 0, W, H);
+          // Draw 1060x156 centered vertically in 1060x240 (offsetY = 42px) -> 1:1 zero stretch & full detail
+          target.drawImage(off, 0, Math.round((H - 156) / 2), W, 156);
         }
       },
     };
